@@ -54137,8 +54137,11 @@
                     ]
                 },
                 "genome_build": {
-                    "$ref": "#/$defs/StrandEnum",
-                    "description": "The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens."
+                    "description": "The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "has_attribute": {
                     "description": "connects any entity to an attribute",

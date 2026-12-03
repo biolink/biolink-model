@@ -15333,9 +15333,6 @@
       "definition_uri": "https://w3id.org/biolink/vocab/genome_build",
       "description": "The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "exact_mappings": [
-        "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#strand"
-      ],
       "is_a": "sequence_localization_attribute",
       "domain": "GenomicSequenceLocalization",
       "slot_uri": "https://w3id.org/biolink/vocab/genome_build",
@@ -15343,7 +15340,7 @@
       "domain_of": [
         "GenomicSequenceLocalization"
       ],
-      "range": "StrandEnum",
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -47061,9 +47058,9 @@
   ],
   "metamodel_version": "1.11.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-03T23:12:33",
-  "source_file_size": 544905,
-  "generation_date": "2026-12-03T23:12:36",
+  "source_file_date": "2026-12-03T23:36:57",
+  "source_file_size": 544861,
+  "generation_date": "2026-12-03T23:37:02",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
