@@ -16,7 +16,6 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = REPO_ROOT / "src" / "biolink_model" / "schema" / "biolink_model.yaml"
-sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 
 def _generate_datamodel():
@@ -26,7 +25,7 @@ def _generate_datamodel():
     source = BiolinkPydanticGenerator(str(SCHEMA_PATH), metadata_mode=None).serialize()
     with TemporaryDirectory() as tmpdir:
         module_path = Path(tmpdir) / "pydanticmodel_v2.py"
-        module_path.write_text(source)
+        module_path.write_text(source, encoding="utf-8")
         spec = importlib.util.spec_from_file_location(
             "biolink_model_generated_v2", module_path
         )
