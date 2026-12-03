@@ -9,6 +9,9 @@ on:
 jobs:
   build-docs:
     runs-on: ubuntu-latest
+    # mkdocs gh-deploy pushes the built site to the gh-pages branch.
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
