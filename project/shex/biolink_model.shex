@@ -6260,8 +6260,7 @@ linkml:Sparqlpath xsd:string
           rdf:type [ <SequenceAssociation> ] ? ;
           <start_interbase_coordinate> @<Integer> ? ;
           <end_interbase_coordinate> @<Integer> ? ;
-          <genome_build> [ <https://w3id.org/biolink/vocab/StrandEnum#%2B> <https://w3id.org/biolink/vocab/StrandEnum#->
-             <https://w3id.org/biolink/vocab/StrandEnum#.> <https://w3id.org/biolink/vocab/StrandEnum#%3F> ] ? ;
+          <genome_build> @<String> ? ;
           <strand> [ <https://w3id.org/biolink/vocab/StrandEnum#%2B> <https://w3id.org/biolink/vocab/StrandEnum#->
              <https://w3id.org/biolink/vocab/StrandEnum#.> <https://w3id.org/biolink/vocab/StrandEnum#%3F> ] ? ;
           <phase> [ <https://w3id.org/biolink/vocab/PhaseEnum#0> <https://w3id.org/biolink/vocab/PhaseEnum#1>
