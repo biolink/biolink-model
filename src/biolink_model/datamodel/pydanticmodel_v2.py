@@ -13225,7 +13225,7 @@ class GenomicSequenceLocalization(SequenceAssociation):
     """
     start_interbase_coordinate: Optional[int] = Field(default=None, description="""The position at which the subject nucleic acid entity starts on the chromosome or other entity to which it is located on. (ie: the start of the sequence being referenced is 0).""")
     end_interbase_coordinate: Optional[int] = Field(default=None, description="""The position at which the subject nucleic acid entity ends on the chromosome or other entity to which it is located on.""")
-    genome_build: Optional[StrandEnum] = Field(default=None, description="""The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens.""")
+    genome_build: Optional[str] = Field(default=None, description="""The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens.""")
     strand: Optional[StrandEnum] = Field(default=None, description="""The strand on which a feature is located. Has a value of '+' (sense strand or forward strand) or '-' (anti-sense strand or reverse strand).""")
     phase: Optional[PhaseEnum] = Field(default=None, description="""The phase for a coding sequence entity. For example, phase of a CDS as represented in a GFF3 with a value of 0, 1 or 2.""")
     subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
