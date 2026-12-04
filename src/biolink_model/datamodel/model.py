@@ -1,5 +1,5 @@
 # Auto generated from biolink_model.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-03T23:37:20
+# Generation date: 2026-12-04T00:26:29
 # Schema: Biolink-Model
 #
 # id: https://w3id.org/biolink/vocab/
@@ -17861,6 +17861,9 @@ slots.related_to_at_instance_level = Slot(uri=BIOLINK.related_to_at_instance_lev
 
 slots.associated_with = Slot(uri=BIOLINK.associated_with, name="associated with", curie=BIOLINK.curie('associated_with'),
                    model_uri=BIOLINK.associated_with, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
+
+slots.functionally_associated_with = Slot(uri=BIOLINK.functionally_associated_with, name="functionally associated with", curie=BIOLINK.curie('functionally_associated_with'),
+                   model_uri=BIOLINK.functionally_associated_with, domain=BiologicalEntity, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
 
 slots.superclass_of = Slot(uri=BIOLINK.superclass_of, name="superclass of", curie=BIOLINK.curie('superclass_of'),
                    model_uri=BIOLINK.superclass_of, domain=None, range=Optional[Union[Union[str, OntologyClassId], list[Union[str, OntologyClassId]]]])
