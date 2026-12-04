@@ -22,4 +22,9 @@ def test_cob_prefix_mapping():
 
     assert schema["prefixes"]["COB"] == expected
     assert prefix_map["COB"] == expected
-    assert context["@context"]["COB"] == expected
+    cob_context = context["@context"]["COB"]
+    if isinstance(cob_context, dict):
+        assert cob_context["@id"] == expected
+        assert cob_context["@prefix"] is True
+    else:
+        assert cob_context == expected
