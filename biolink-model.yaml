@@ -13449,17 +13449,11 @@ classes:
     is_a: association
     description: >-
       An association between a macromolecular machine mixin (gene, gene product or
-      complex of gene products) and either a molecular activity, a biological
+      macromolecular complex) and either a molecular activity, a biological
       process or a cellular location in which a function is executed.
+    mixins:
+      - macromolecular machine to entity association mixin
     slot_usage:
-      subject:
-        range: macromolecular machine mixin
-        description: >-
-          gene, product or macromolecular complex that
-          has the function associated with the GO term
-        examples:
-          - value: ZFIN:ZDB-GENE-050417-357
-            description: twist1b
       object:
         range: ontology class
         description: >-
@@ -13485,6 +13479,12 @@ classes:
     slot_usage:
       subject:
         domain: macromolecular machine mixin
+      description: >-
+        gene, product or macromolecular complex that
+        has the function associated with the GO term
+      examples:
+        - value: ZFIN:ZDB-GENE-050417-357
+          description: twist1b
 
   macromolecular machine to molecular activity association:
     description: >-
