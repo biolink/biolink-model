@@ -5060,7 +5060,7 @@
    ]
   },
   "entity to disease association mixin": {
-   "_class": "mixin=Y abstract=N is_a=entity to disease or phenotypic feature association mixin",
+   "_class": "mixin=Y abstract=N is_a=-",
    "overrides": {},
    "slots": [
     "anatomical context qualifier",
@@ -5080,7 +5080,7 @@
    ]
   },
   "entity to disease or phenotypic feature association mixin": {
-   "_class": "mixin=Y abstract=N is_a=frequency qualifier mixin",
+   "_class": "mixin=Y abstract=N is_a=-",
    "overrides": {
     "object": "range=disease or phenotypic feature required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0017314,MP:0013229 desc=disease or phenotype"
    },
@@ -5194,7 +5194,7 @@
    ]
   },
   "entity to phenotypic feature association mixin": {
-   "_class": "mixin=Y abstract=N is_a=entity to disease or phenotypic feature association mixin",
+   "_class": "mixin=Y abstract=N is_a=-",
    "overrides": {
     "object": "range=phenotypic feature required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=disease or phenotype"
    },
@@ -5721,23 +5721,6 @@
     "update date"
    ]
   },
-  "feature or disease qualifiers to entity mixin": {
-   "_class": "mixin=Y abstract=N is_a=frequency qualifier mixin",
-   "overrides": {
-    "object": "range=named thing required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
-   },
-   "slots": [
-    "frequency qualifier",
-    "object",
-    "object aspect qualifier",
-    "object direction qualifier",
-    "predicate",
-    "qualified predicate",
-    "subject",
-    "subject aspect qualifier",
-    "subject direction qualifier"
-   ]
-  },
   "food": {
    "_class": "mixin=N abstract=N is_a=chemical mixture",
    "overrides": {},
@@ -5814,18 +5797,6 @@
     "trade name",
     "type",
     "xref"
-   ]
-  },
-  "frequency qualifier mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "object": "range=named thing required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
-   },
-   "slots": [
-    "frequency qualifier",
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "frequency quantifier": {
@@ -10781,7 +10752,7 @@
    ]
   },
   "phenotypic feature to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=feature or disease qualifiers to entity mixin",
+   "_class": "mixin=Y abstract=N is_a=-",
    "overrides": {
     "object": "range=named thing required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "subject": "range=phenotypic feature required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
