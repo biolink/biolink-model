@@ -8458,6 +8458,7 @@ classes:
     abstract: true
     mixins:
       - thing with taxon
+      - physical essence
     narrow_mappings:
       - WIKIDATA:Q28845870
        # UMLS Semantic Type "Experimental Model of Disease"
@@ -11868,7 +11869,8 @@ classes:
     description: >-
       Describes the relationship between an ligand and a macromolecular machine.
       The "ligand" can be a chemical, a gene product (polypeptide or RNA)
-      or possibly, a macromolecular complex.
+      or possibly, a macromolecular complex. This association is obviously 
+      mainly of interest when the ligand has a definitive impact on its target.
     slots:
       - subject form or variant qualifier
       - subject part qualifier
