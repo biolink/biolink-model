@@ -1752,7 +1752,7 @@ slots:
   aspect qualifier:
     is_a: qualifier
     abstract: true
-    range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     description: >-
       Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which
       the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that
@@ -1766,7 +1766,7 @@ slots:
     notes:
       - >-
         for good examples of aspects in the gene-> chemical space, please see the
-        GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum (below) which lists many aspects that can be used to qualify
+        GeneProductComplexChemicalAspectEnum (below) which lists many aspects that can be used to qualify
         the gene making the full subject a different ontological type.
         the qualifier ‘expression’ combines with a core concept of ‘Gene X’ to express the composed concept ‘expression of Gene X’ (Gene → Biological Process)
         the qualifier ‘exposure’ combines with a core concept of ‘Chemical X’ to express the composed concept ‘exposure to Chemical X’ (Chemical → Exposure Process)
@@ -1884,7 +1884,7 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
-    range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     in_subset:
       - translator_minimal
 
@@ -1980,7 +1980,7 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
-    range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     in_subset:
       - translator_minimal
 
@@ -11792,7 +11792,7 @@ classes:
       object direction qualifier:
         range: DirectionQualifierEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       object part qualifier:
@@ -11943,7 +11943,7 @@ classes:
       object:
         range: chemical entity or gene or gene product
       object aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
         required: true
         description: >-
           the aspect of the object gene or gene product that is being regulated, must be a descendant of
@@ -12011,7 +12011,7 @@ classes:
       subject derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject context qualifier:
         range: anatomical entity
       subject direction qualifier:
@@ -12027,7 +12027,7 @@ classes:
       object part qualifier:
         range: GeneOrGeneProductOrChemicalPartQualifierEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object context qualifier:
         range: anatomical entity
       object direction qualifier:
@@ -12146,7 +12146,7 @@ classes:
       subject derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject direction qualifier:
         range: DirectionQualifierEnum
       qualified predicate:
@@ -12158,7 +12158,7 @@ classes:
       object derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object direction qualifier:
         range: DirectionQualifierEnum
       anatomical context qualifier:
@@ -12235,7 +12235,7 @@ classes:
       subject part qualifier:
         range: GeneOrGeneProductOrChemicalPartQualifierEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject context qualifier:
         range: anatomical entity
       subject direction qualifier:
@@ -12253,7 +12253,7 @@ classes:
       object derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object context qualifier:
         range: anatomical entity
       object direction qualifier:
@@ -12916,7 +12916,7 @@ classes:
       subject form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object:
         range: phenotypic feature
       object direction qualifier:
@@ -12973,7 +12973,7 @@ classes:
       subject form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object direction qualifier:
         range: DirectionQualifierEnum
       object:
@@ -14543,10 +14543,10 @@ enums:
   GeneOrGeneProductOrChemicalEntityAspectEnum:
     deprecated: "true"
     description: >-
-      Renamed to GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum in order to
+      Renamed to GeneProductComplexChemicalAspectEnum in order to
       include macromolecular complexes as targets for aspect annotation.
 
-  GeneOrGeneProductOrMacromolecularComplexOrChemicalEntityAspectEnum:
+  GeneProductComplexChemicalAspectEnum:
     description: >-
       An enumeration used as a qualifier to indicate the specific aspect of a
       gene, gene product, or chemical entity that is affected or measured in
