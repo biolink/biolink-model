@@ -66,6 +66,10 @@
       "prefix_reference": "https://www.ncbi.nlm.nih.gov/research/cog-project/"
     },
     {
+      "prefix_prefix": "COB",
+      "prefix_reference": "http://purl.obolibrary.org/obo/COB_"
+    },
+    {
       "prefix_prefix": "ComplexPortal",
       "prefix_reference": "https://www.ebi.ac.uk/complexportal/complex/"
     },
@@ -2633,11 +2637,11 @@
         },
         {
           "text": "tbio",
-          "description": "These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below."
+          "description": "These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code"
         },
         {
           "text": "tchem",
-          "description": "These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code"
+          "description": "These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below."
         },
         {
           "text": "tdark",
@@ -31557,6 +31561,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MolecularEntity",
@@ -31640,6 +31645,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntity",
@@ -31732,6 +31738,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/SmallMolecule",
@@ -31825,6 +31832,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalMixture",
@@ -31908,6 +31916,7 @@
         "SIDER.DRUG",
         "BIGG.METABOLITE",
         "foodb.compound",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/NucleicAcidEntity",
@@ -32036,7 +32045,7 @@
         "atac-seq accessible region"
       ],
       "exact_mappings": [
-        "SO:0002231"
+        "SO:0002331"
       ],
       "is_a": "RegulatoryRegion",
       "mixins": [
@@ -32148,6 +32157,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MolecularMixture",
@@ -32221,6 +32231,7 @@
         "KEGG.DRUG",
         "KEGG",
         "KEGG.ENVIRON",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ComplexMolecularMixture",
@@ -32636,6 +32647,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ProcessedMaterial",
@@ -32715,7 +32727,8 @@
         "KEGG.GLYCAN",
         "KEGG.ENVIRON",
         "KEGG.ENVIRON",
-        "KEGG"
+        "KEGG",
+        "COMPTOX"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Drug",
       "description": "A substance intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease",
@@ -32808,6 +32821,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/EnvironmentalFoodContaminant",
@@ -32884,6 +32898,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/FoodAdditive",
@@ -32961,6 +32976,7 @@
         "KEGG.DRUG",
         "KEGG.ENVIRON",
         "KEGG",
+        "COMPTOX",
         "UMLS"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Food",
@@ -38842,10 +38858,9 @@
       "is_a": "ChemicalEntityToEntityAssociationMixin",
       "mixin": true,
       "slots": [
-        "subject",
+        "drug_to_entity_association_mixin_subject",
         "predicate",
-        "object",
-        "drug_to_entity_association_mixin_subject"
+        "object"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/DrugToEntityAssociationMixin",
@@ -38863,10 +38878,9 @@
       "is_a": "ChemicalEntityToEntityAssociationMixin",
       "mixin": true,
       "slots": [
-        "subject",
+        "chemical_to_entity_association_mixin_subject",
         "predicate",
-        "object",
-        "chemical_to_entity_association_mixin_subject"
+        "object"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/ChemicalToEntityAssociationMixin",
@@ -47088,11 +47102,10 @@
       "@type": "ClassDefinition"
     }
   ],
-  "metamodel_version": "1.11.0",
+  "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-04T00:26:05",
-  "source_file_size": 548345,
-  "generation_date": "2026-12-04T00:26:10",
+  "source_file_date": "2026-12-05T01:42:13",
+  "source_file_size": 548582,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
