@@ -12209,16 +12209,6 @@ classes:
       - subject
       - object
 
-  frequency qualifier mixin:
-    mixin: true
-    description: >-
-      Qualifier for frequency type associations
-    slots:
-      - frequency qualifier
-      - subject
-      - predicate
-      - object
-
   entity to feature or disease qualifiers mixin:
     description: >-
       DEPRECATED. An accidental duplicate of 'entity to disease or phenotypic
@@ -12244,28 +12234,29 @@ classes:
       - regulatory approvals
       - number of cases
 
-  feature or disease qualifiers to entity mixin:
-    description: >-
-      Qualifiers for disease or phenotype to entity associations.
-    mixin: true
-    is_a: frequency qualifier mixin
-    slots:
-      - subject aspect qualifier
-      - subject direction qualifier
-      - object aspect qualifier
-      - object direction qualifier
-      - qualified predicate
-
   entity to phenotypic feature association mixin:
     description: >-
       A mixin applied to any association whose object (target node)
       is a phenotypic feature.
     mixin: true
-    is_a: entity to disease or phenotypic feature association mixin
     mixins:
       - frequency quantifier
     slots:
+      - subject
+      - predicate
+      - object
       - sex qualifier
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
+      - disease context qualifier
+      - subject specialization qualifier
+      - object specialization qualifier
+      - anatomical context qualifier
+      - population context qualifier
     defining_slots:
       - subject
       - predicate
@@ -12273,6 +12264,7 @@ classes:
     slot_usage:
       object:
         range: phenotypic feature
+        description: "disease or phenotype"
         values_from: ['upheno', 'hp', 'mp', 'wbphenotype']
         examples:
           - value: HP:0002487
@@ -12287,7 +12279,6 @@ classes:
       A mixin applied to any association whose subject (source node)
       is a phenotypic feature.
     mixin: true
-    is_a: feature or disease qualifiers to entity mixin
     mixins:
       - frequency quantifier
     defining_slots:
@@ -12304,7 +12295,16 @@ classes:
           - value: MP:0001569
             description: abnormal circulating bilirubin level
     slots:
+      - subject
+      - predicate
+      - object
       - sex qualifier
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
 
   phenotypic feature to phenotypic feature association:
     description: >-
@@ -12347,7 +12347,21 @@ classes:
     description: >-
       mixin class for any association whose object (target node) is a disease
     mixin: true
-    is_a: entity to disease or phenotypic feature association mixin
+    slots:
+      - subject
+      - predicate
+      - object
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
+      - disease context qualifier
+      - subject specialization qualifier
+      - object specialization qualifier
+      - anatomical context qualifier
+      - population context qualifier
     defining_slots:
       - object
     slot_usage:
@@ -12411,8 +12425,11 @@ classes:
       statements; subtypes narrow the object range to a disease or to a
       phenotypic feature specifically.
     mixin: true
-    is_a: frequency qualifier mixin
     slots:
+      - subject
+      - predicate
+      - object
+      - frequency qualifier
       - subject aspect qualifier
       - subject direction qualifier
       - object aspect qualifier
@@ -12872,7 +12889,8 @@ classes:
       - object
     mixins:
       - frequency quantifier
-      - frequency qualifier mixin
+    slots:
+      - frequency qualifier
     slot_usage:
       subject:
         range: sequence variant
