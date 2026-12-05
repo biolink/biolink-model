@@ -2637,11 +2637,11 @@
         },
         {
           "text": "tbio",
-          "description": "These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below."
+          "description": "These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code"
         },
         {
           "text": "tchem",
-          "description": "These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code"
+          "description": "These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below."
         },
         {
           "text": "tdark",
@@ -47106,9 +47106,9 @@
   ],
   "metamodel_version": "1.11.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-05T00:44:27",
+  "source_file_date": "2026-12-05T01:05:20",
   "source_file_size": 548582,
-  "generation_date": "2026-12-05T00:44:30",
+  "generation_date": "2026-12-05T01:05:23",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

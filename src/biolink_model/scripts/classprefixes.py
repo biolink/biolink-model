@@ -1,5 +1,5 @@
 # Auto generated from class_prefixes.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-05T00:45:20
+# Generation date: 2026-12-05T01:06:13
 # Schema: BiolinkClassPrefixes
 #
 # id: biolink-model-class-prefixes
