@@ -1752,7 +1752,7 @@ slots:
   aspect qualifier:
     is_a: qualifier
     abstract: true
-    range: GeneOrGeneProductOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     description: >-
       Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which
       the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that
@@ -1766,7 +1766,7 @@ slots:
     notes:
       - >-
         for good examples of aspects in the gene-> chemical space, please see the
-        GeneOrGeneProductOrChemicalEntityAspectEnum (below) which lists many aspects that can be used to qualify
+        GeneProductComplexChemicalAspectEnum (below) which lists many aspects that can be used to qualify
         the gene making the full subject a different ontological type.
         the qualifier ‘expression’ combines with a core concept of ‘Gene X’ to express the composed concept ‘expression of Gene X’ (Gene → Biological Process)
         the qualifier ‘exposure’ combines with a core concept of ‘Chemical X’ to express the composed concept ‘exposure to Chemical X’ (Chemical → Exposure Process)
@@ -1884,7 +1884,7 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
-    range: GeneOrGeneProductOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     in_subset:
       - translator_minimal
 
@@ -1980,7 +1980,7 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
-    range: GeneOrGeneProductOrChemicalEntityAspectEnum
+    range: GeneProductComplexChemicalAspectEnum
     in_subset:
       - translator_minimal
 
@@ -8459,6 +8459,7 @@ classes:
     abstract: true
     mixins:
       - thing with taxon
+      - physical essence
     narrow_mappings:
       - WIKIDATA:Q28845870
        # UMLS Semantic Type "Experimental Model of Disease"
@@ -8542,7 +8543,7 @@ classes:
       - physical essence
       - chemical or drug or treatment  # issue 701
       - chemical entity or gene or gene product
-      - chemical entity or protein or polypeptide
+      - chemical entity or gene product or macromolecular complex
     description: >-
       A chemical entity is a physical entity that pertains to chemistry or
       biochemistry.
@@ -9756,15 +9757,25 @@ classes:
   chemical entity or gene or gene product:
     description: >-
       A union of chemical entities and children, and gene or gene product.
-      This mixin is helpful to use when searching across
-      chemical entities that must include genes and their children as chemical entities.
+      This mixin is helpful to use when searching across chemical entities
+      that must include genes and their children as chemical entities.
     mixin: true
 
   chemical entity or protein or polypeptide:
+    deprecated: "true"
     description: >-
-      A union of chemical entities and children, and protein and polypeptide.
-      This mixin is helpful to use when searching across
-      chemical entities that must include genes and their children as chemical entities.
+      Simplified nomenclature since a protein "is_a" polypeptide, 
+      RNA targets are also relevant, so using 'gene product' is better.
+      Finally, 'macromolecular complexes' are relevant in most use cases.
+      Use "chemical entity or gene product or macromolecular complex" instead.
+    mixin: true
+  
+  chemical entity or gene product or macromolecular complex:
+    description: >-
+      A union of chemical entities and children; gene products like polypeptides
+      (which include proteins), bioactive RNA; and macromolecular complexes.
+      This mixin is helpful to use when searching across chemical entities that must also
+      include gene products or macromolecular complexes and their children, treated as chemical entities.
     mixin: true
 
   macromolecular machine mixin:
@@ -9890,6 +9901,7 @@ classes:
     is_a: biological entity
     mixins:
       - macromolecular machine mixin
+      - chemical entity or gene product or macromolecular complex
     exact_mappings:
       - GO:0032991
       - WIKIDATA:Q22325163
@@ -9979,7 +9991,7 @@ classes:
       represent a physical molecule.
     mixins:
       - chemical entity or gene or gene product
-      - chemical entity or protein or polypeptide
+      - chemical entity or gene product or macromolecular complex
     id_prefixes:
       - UniProtKB
       - PR
@@ -10002,6 +10014,8 @@ classes:
     is_a: polypeptide
     mixins:
       - gene product mixin
+      - chemical entity or gene or gene product
+      - chemical entity or gene product or macromolecular complex
     id_prefixes:
       - UniProtKB
       - PR
@@ -10109,6 +10123,8 @@ classes:
       - value: mirbase:MI0000060
     mixins:
       - gene product mixin
+      - chemical entity or gene or gene product
+      - chemical entity or gene product or macromolecular complex
     exact_mappings:
       - CHEBI:33697        # ribonucleic acid
       - WIKIDATA:Q11053    # RNA
@@ -11776,7 +11792,7 @@ classes:
       object direction qualifier:
         range: DirectionQualifierEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       object part qualifier:
@@ -11817,7 +11833,8 @@ classes:
     description: >-
       Describes the relationship between an enzyme (usually a macromolecular
       complex or gene product) and the molecules it acts on (substrate).
-      The substrate can be a chemical, a polypeptide, or a protein.
+      The substrate can be a chemical, gene product (polypeptide or RNA) or
+      macromolecular complex.
     notes:
       - >-
         Using macromolecular machine should cover cases of gene-protein conflation.
@@ -11843,7 +11860,7 @@ classes:
       predicate:
         subproperty_of: has substrate
       object:
-        range: chemical entity or protein or polypeptide
+        range: chemical entity or gene product or macromolecular complex
     examples:
       - object:
           subject: NCBIGene:6530  # SLC6A2
@@ -11859,6 +11876,54 @@ classes:
           category: biolink:MacromolecularMachineHasSubstrateAssociation
           knowledge_level: knowledge_assertion
           agent_type: manual_agent
+
+  ligand has macromolecular machine association:
+    is_a: association
+    description: >-
+      Describes the relationship between an ligand and a macromolecular machine.
+      The "ligand" can be a chemical, a gene product (polypeptide or RNA)
+      or possibly, a macromolecular complex. This association is obviously 
+      mainly of interest when the ligand has a definitive impact on its target.
+    slots:
+      - subject form or variant qualifier
+      - subject part qualifier
+      - subject aspect qualifier
+      - subject context qualifier
+      - causal mechanism qualifier
+      - object form or variant qualifier
+      - object part qualifier
+      - object aspect qualifier
+      - object context qualifier
+      - object direction qualifier
+      - anatomical context qualifier
+      - qualified predicate
+      - species context qualifier
+    slot_usage:
+      subject:
+        range: chemical entity or gene product or macromolecular complex
+      predicate:
+        subproperty_of: affects
+        description: >-
+          The 'regulates' predicate is a child of affects and
+          can be used to imply a stronger regulatory impact of
+          ligand binding upon the target macromolecular machine.
+      object:
+        range: macromolecular machine mixin
+      causal mechanism qualifier:
+        range: CausalMechanismQualifierEnum
+      examples:
+        - object:
+            subject: UniProtKB:P06881 # α-CGRP
+            predicate: biolink:regulates
+            object: IUPHARobj:49 # AM1 receptor
+            category: biolink:LigandHasMacromolecularMachineAssociation
+            causal mechanism qualifier: activation
+        - object:
+            subject: UniProtKB:P85092 # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
+            predicate: biolink:affects
+            object: UniProtKB:P35348 # α1A-adrenoceptor
+            category: biolink:LigandHasMacromolecularMachineAssociation
+            causal mechanism qualifier: irreversible_inhibition
 
   gene regulates gene association:
     is_a: association
@@ -11878,7 +11943,7 @@ classes:
       object:
         range: chemical entity or gene or gene product
       object aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
         required: true
         description: >-
           the aspect of the object gene or gene product that is being regulated, must be a descendant of
@@ -11946,7 +12011,7 @@ classes:
       subject derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject context qualifier:
         range: anatomical entity
       subject direction qualifier:
@@ -11962,7 +12027,7 @@ classes:
       object part qualifier:
         range: GeneOrGeneProductOrChemicalPartQualifierEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object context qualifier:
         range: anatomical entity
       object direction qualifier:
@@ -12081,7 +12146,7 @@ classes:
       subject derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject direction qualifier:
         range: DirectionQualifierEnum
       qualified predicate:
@@ -12093,7 +12158,7 @@ classes:
       object derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object direction qualifier:
         range: DirectionQualifierEnum
       anatomical context qualifier:
@@ -12170,7 +12235,7 @@ classes:
       subject part qualifier:
         range: GeneOrGeneProductOrChemicalPartQualifierEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       subject context qualifier:
         range: anatomical entity
       subject direction qualifier:
@@ -12188,7 +12253,7 @@ classes:
       object derivative qualifier:
         range: ChemicalEntityDerivativeEnum
       object aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object context qualifier:
         range: anatomical entity
       object direction qualifier:
@@ -12851,7 +12916,7 @@ classes:
       subject form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object:
         range: phenotypic feature
       object direction qualifier:
@@ -12908,7 +12973,7 @@ classes:
       subject form or variant qualifier:
         range: ChemicalOrGeneOrGeneProductFormOrVariantEnum
       subject aspect qualifier:
-        range: GeneOrGeneProductOrChemicalEntityAspectEnum
+        range: GeneProductComplexChemicalAspectEnum
       object direction qualifier:
         range: DirectionQualifierEnum
       object:
@@ -13462,17 +13527,11 @@ classes:
     is_a: association
     description: >-
       An association between a macromolecular machine mixin (gene, gene product or
-      complex of gene products) and either a molecular activity, a biological
+      macromolecular complex) and either a molecular activity, a biological
       process or a cellular location in which a function is executed.
+    mixins:
+      - macromolecular machine to entity association mixin
     slot_usage:
-      subject:
-        range: macromolecular machine mixin
-        description: >-
-          gene, product or macromolecular complex that
-          has the function associated with the GO term
-        examples:
-          - value: ZFIN:ZDB-GENE-050417-357
-            description: twist1b
       object:
         range: ontology class
         description: >-
@@ -13498,6 +13557,12 @@ classes:
     slot_usage:
       subject:
         domain: macromolecular machine mixin
+      description: >-
+        gene, product or macromolecular complex that
+        has the function associated with the GO term
+      examples:
+        - value: ZFIN:ZDB-GENE-050417-357
+          description: twist1b
 
   macromolecular machine to molecular activity association:
     description: >-
@@ -14476,6 +14541,12 @@ enums:
       intron:
 
   GeneOrGeneProductOrChemicalEntityAspectEnum:
+    deprecated: "true"
+    description: >-
+      Renamed to GeneProductComplexChemicalAspectEnum in order to
+      include macromolecular complexes as targets for aspect annotation.
+
+  GeneProductComplexChemicalAspectEnum:
     description: >-
       An enumeration used as a qualifier to indicate the specific aspect of a
       gene, gene product, or chemical entity that is affected or measured in
