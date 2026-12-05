@@ -6373,7 +6373,7 @@ message GenomicSequenceLocalization
  repeated  uriorcurie category = 0
   integer startInterbaseCoordinate = 0
   integer endInterbaseCoordinate = 0
-  strandEnum genomeBuild = 0
+  string genomeBuild = 0
   strandEnum strand = 0
   phaseEnum phase = 0
   nucleicAcidEntity subject = 0

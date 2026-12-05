@@ -16,11 +16,23 @@ jobs:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
+    # The push below authenticates with the REGEN_DEPLOY_KEY deploy key, which
+    # is the DeployKey bypass actor of the "master protection" ruleset. The
+    # workflow token itself only needs to read the repo.
+    permissions:
+      contents: read
+
+    # Deploy-key pushes (unlike GITHUB_TOKEN pushes) trigger workflows, so skip
+    # the run this workflow's own push triggers, or it would loop forever.
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'Regenerate artifacts from biolink-model.yaml')
+
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.REGEN_DEPLOY_KEY }}
 
       - name: Setup Python Environment
         uses: actions/setup-python@v7.1.0

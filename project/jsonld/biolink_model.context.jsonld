@@ -65,7 +65,10 @@
          "@prefix": true
       },
       "COAR_RESOURCE": "http://purl.org/coar/resource_type/",
-      "COB": "http://example.org/UNKNOWN/COB/",
+      "COB": {
+         "@id": "http://purl.obolibrary.org/obo/COB_",
+         "@prefix": true
+      },
       "COG": "https://www.ncbi.nlm.nih.gov/research/cog-project/",
       "CPT": "https://www.ama-assn.org/practice-management/cpt/",
       "CTD": "http://ctdbase.org/",
@@ -1343,6 +1346,10 @@
       "full_name": {
          "@id": "full_name"
       },
+      "functionally_associated_with": {
+         "@type": "@id",
+         "@id": "functionally_associated_with"
+      },
       "gene_associated_with_condition": {
          "@type": "@id",
          "@id": "gene_associated_with_condition"
@@ -1375,11 +1382,6 @@
          "@id": "genetically_interacts_with"
       },
       "genome_build": {
-         "@context": {
-            "text": "skos:notation",
-            "description": "skos:prefLabel",
-            "meaning": "@id"
-         },
          "@id": "genome_build"
       },
       "has_active_component": {
