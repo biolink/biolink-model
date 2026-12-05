@@ -11885,32 +11885,32 @@ classes:
       - anatomical context qualifier
       - qualified predicate
       - species context qualifier
-  slot_usage:
-    subject:
-      range: chemical entity or gene product or macromolecular complex
-    predicate:
-      subproperty_of: affects
-      description: >-
-        The 'regulates' predicate is a child of affects and
-        can be used to imply a stronger regulatory impact of
-        ligand binding upon the target macromolecular machine.
-    object:
-      range: macromolecular machine mixin
-    causal mechanism qualifier:
-      range: CausalMechanismQualifierEnum
-    examples:
-      - object:
-          subject: UniProtKB:P06881 # α-CGRP
-          predicate: biolink:regulates
-          object: IUPHARobj:49 # AM1 receptor
-          category: biolink:LigandHasMacromolecularMachineAssociation
-          causal mechanism qualifier: activation
-      - object:
-          subject: UniProtKB:P85092 # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
-          predicate: biolink:affects
-          object: UniProtKB:P35348 # α1A-adrenoceptor
-          category: biolink:LigandHasMacromolecularMachineAssociation
-          causal mechanism qualifier: irreversible_inhibition
+    slot_usage:
+      subject:
+        range: chemical entity or gene product or macromolecular complex
+      predicate:
+        subproperty_of: affects
+        description: >-
+          The 'regulates' predicate is a child of affects and
+          can be used to imply a stronger regulatory impact of
+          ligand binding upon the target macromolecular machine.
+      object:
+        range: macromolecular machine mixin
+      causal mechanism qualifier:
+        range: CausalMechanismQualifierEnum
+      examples:
+        - object:
+            subject: UniProtKB:P06881 # α-CGRP
+            predicate: biolink:regulates
+            object: IUPHARobj:49 # AM1 receptor
+            category: biolink:LigandHasMacromolecularMachineAssociation
+            causal mechanism qualifier: activation
+        - object:
+            subject: UniProtKB:P85092 # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
+            predicate: biolink:affects
+            object: UniProtKB:P35348 # α1A-adrenoceptor
+            category: biolink:LigandHasMacromolecularMachineAssociation
+            causal mechanism qualifier: irreversible_inhibition
 
   gene regulates gene association:
     is_a: association
