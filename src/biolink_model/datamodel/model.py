@@ -1,5 +1,5 @@
 # Auto generated from biolink_model.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-03T23:12:50
+# Generation date: 2026-12-05T00:14:06
 # Schema: Biolink-Model
 #
 # id: https://w3id.org/biolink/vocab/
@@ -91,7 +91,7 @@ CLINICALTRIALS = CurieNamespace('CLINICALTRIALS', 'http://identifiers.org/clinic
 CLINVAR = CurieNamespace('CLINVAR', 'http://identifiers.org/clinvar')
 CLO = CurieNamespace('CLO', 'http://purl.obolibrary.org/obo/CLO_')
 COAR_RESOURCE = CurieNamespace('COAR_RESOURCE', 'http://purl.org/coar/resource_type/')
-COB = CurieNamespace('COB', 'http://example.org/UNKNOWN/COB/')
+COB = CurieNamespace('COB', 'http://purl.obolibrary.org/obo/COB_')
 COG = CurieNamespace('COG', 'https://www.ncbi.nlm.nih.gov/research/cog-project/')
 CPT = CurieNamespace('CPT', 'https://www.ama-assn.org/practice-management/cpt/')
 CTD = CurieNamespace('CTD', 'http://ctdbase.org/')
@@ -15375,7 +15375,7 @@ class GenomicSequenceLocalization(SequenceAssociation):
     predicate: Union[str, URIorCURIE] = None
     start_interbase_coordinate: Optional[int] = None
     end_interbase_coordinate: Optional[int] = None
-    genome_build: Optional[Union[str, "StrandEnum"]] = None
+    genome_build: Optional[str] = None
     strand: Optional[Union[str, "StrandEnum"]] = None
     phase: Optional[Union[str, "PhaseEnum"]] = None
 
@@ -15406,8 +15406,8 @@ class GenomicSequenceLocalization(SequenceAssociation):
         if self.end_interbase_coordinate is not None and not isinstance(self.end_interbase_coordinate, int):
             self.end_interbase_coordinate = int(self.end_interbase_coordinate)
 
-        if self.genome_build is not None and not isinstance(self.genome_build, StrandEnum):
-            self.genome_build = StrandEnum(self.genome_build)
+        if self.genome_build is not None and not isinstance(self.genome_build, str):
+            self.genome_build = str(self.genome_build)
 
         if self.strand is not None and not isinstance(self.strand, StrandEnum):
             self.strand = StrandEnum(self.strand)
@@ -17862,6 +17862,9 @@ slots.related_to_at_instance_level = Slot(uri=BIOLINK.related_to_at_instance_lev
 slots.associated_with = Slot(uri=BIOLINK.associated_with, name="associated with", curie=BIOLINK.curie('associated_with'),
                    model_uri=BIOLINK.associated_with, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
+slots.functionally_associated_with = Slot(uri=BIOLINK.functionally_associated_with, name="functionally associated with", curie=BIOLINK.curie('functionally_associated_with'),
+                   model_uri=BIOLINK.functionally_associated_with, domain=BiologicalEntity, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
+
 slots.superclass_of = Slot(uri=BIOLINK.superclass_of, name="superclass of", curie=BIOLINK.curie('superclass_of'),
                    model_uri=BIOLINK.superclass_of, domain=None, range=Optional[Union[Union[str, OntologyClassId], list[Union[str, OntologyClassId]]]])
 
@@ -18872,7 +18875,7 @@ slots.end_coordinate = Slot(uri=BIOLINK.end_coordinate, name="end coordinate", c
                    model_uri=BIOLINK.end_coordinate, domain=GenomicSequenceLocalization, range=Optional[int])
 
 slots.genome_build = Slot(uri=BIOLINK.genome_build, name="genome build", curie=BIOLINK.curie('genome_build'),
-                   model_uri=BIOLINK.genome_build, domain=GenomicSequenceLocalization, range=Optional[Union[str, "StrandEnum"]])
+                   model_uri=BIOLINK.genome_build, domain=GenomicSequenceLocalization, range=Optional[str])
 
 slots.strand = Slot(uri=BIOLINK.strand, name="strand", curie=BIOLINK.curie('strand'),
                    model_uri=BIOLINK.strand, domain=GenomicSequenceLocalization, range=Optional[Union[str, "StrandEnum"]])
