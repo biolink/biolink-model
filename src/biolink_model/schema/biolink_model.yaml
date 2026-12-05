@@ -37,6 +37,7 @@ prefixes:
   CLINVAR: 'http://identifiers.org/clinvar'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
+  COB: 'http://purl.obolibrary.org/obo/COB_'
   ComplexPortal: 'https://www.ebi.ac.uk/complexportal/complex/'
   CPT: 'https://www.ama-assn.org/practice-management/cpt/'
   CTD.CHEMICAL: 'http://ctdbase.org/detail.go?type=chem&acc='
@@ -111,6 +112,7 @@ prefixes:
   NDDF: 'http://purl.bioontology.org/ontology/NDDF/'
   NLMID: 'https://www.ncbi.nlm.nih.gov/nlmcatalog/?term='
   OBAN: 'http://purl.org/oban/'
+  OBA: 'http://purl.obolibrary.org/obo/OBA_'
   OMIM.PS: 'https://www.omim.org/phenotypicSeries/'
   ORCID: 'https://orcid.org/'
   ORDO: 'http://www.orpha.net/ORDO/'
@@ -153,6 +155,7 @@ prefixes:
   VANDF: 'https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/'
   UO-PROPERTY: 'http://purl.obolibrary.org/obo/uo#'
   VMC: 'https://github.com/ga4gh/vr-spec/'
+  VT: 'http://purl.obolibrary.org/obo/VT_'
   WBls: 'http://purl.obolibrary.org/obo/WBls_'
   WBbt: 'http://purl.obolibrary.org/obo/WBbt_'
   WBVocab: 'http://bio2rdf.org/wormbase_vocabulary'
@@ -2466,6 +2469,52 @@ slots:
     narrow_mappings:
       - RO:0004029
       - SNOMEDCT:47429007
+
+  functionally associated with:
+    is_a: associated with
+    description: >-
+      Holds between two biological entities whose activities, roles, or contributions are coordinated or complementary
+      within a common biological process, pathway, molecular system, or outcome, without requiring that a particular
+      mechanism connecting them be known. The entities need not jointly participate in the same event or process, and
+      the relationship does not by itself imply physical or genetic interaction, directional influence, regulation, or
+      causation.
+    notes:
+      - >-
+        Use functionally_associated_with when the asserted relationship is specifically one of functional coupling or
+        coordinated biological roles between two entities, but the available knowledge does not justify a more specific
+        mechanistic predicate such as interacts_with, affects, or causes.
+      - >-
+        A functional association should reflect how the biological roles or contributions of two entities relate to one another,
+        rather than merely that both entities are independently associated with the same broad context. Mere co-annotation to the
+        same biological process, pathway, phenotype, disease, tissue, or cellular location is therefore not sufficient. The source
+        or analysis should support a more specific claim that the entities make coordinated or complementary contributions within
+        that context.
+      - >-
+        Unlike interacts_with, functionally_associated_with does not require that the two entities jointly participate in the same
+        event or process. For example, two enzymes acting at different steps of a tightly coupled pathway may be functionally
+        associated because their contributions are coordinated within the pathway, even if they never directly participate together
+        in a single interaction event.
+      - >-
+        Functionally associated entities may also physically or genetically interact or influence one another, but those relationships
+        should be represented with the corresponding predicates when they are actually asserted. Conversely, an interaction, influence,
+        correlation, or other relationship may provide evidence for functional association, but does not by itself entail a
+        functionally_associated_with relationship.
+      - >-
+        Functional associations may be supported by diverse forms of evidence, including coordinated pathway participation, evolutionary
+        relationships, coordinated expression, genomic context, experimental observations, literature evidence, or integrated
+        computational predictions.
+      - |-
+        Examples and Non-Examples:
+        Yes - two proteins are predicted to participate in the same functional module in coordinated or complementary roles.
+        Yes - two enzymes perform coordinated steps in a tightly coupled pathway.
+        No - both genes are independently annotated to a broad process such as "immune response."
+        No - the genes are merely coexpressed, unless source additionally asserts that their biological roles or contributions are coordinated.
+        No - the proteins physically interact, unless the source also supports a relationship between their biological roles or contributions.
+    annotations:
+      canonical_predicate: true
+    symmetric: true
+    domain: biological entity
+    range: biological entity
 
   superclass of:
     is_a: related to at concept level
@@ -6971,9 +7020,7 @@ slots:
     description: >-
       The version of the genome on which a feature is located.
       For example, GRCh38 for Homo sapiens.
-    range: StrandEnum
-    exact_mappings:
-      - gff3:strand
+    range: string
 
   strand:
     is_a: sequence localization attribute
@@ -7412,6 +7459,53 @@ classes:
     examples:
       - value: CHEBI:35469
         description: antidepressant role
+
+  biological attribute:
+    aliases: ['trait', 'biological trait', 'organismal attribute']
+    is_a: attribute
+    description: >-
+      A measurable or observable characteristic of a biological entity, organism, or part of an
+      organism that describes an inherent or acquired feature without reference to a specific
+      abnormal or pathological state. Biological attributes can include anatomical properties
+      (e.g., size, shape, color), physiological measurements (e.g., blood glucose level, metabolic
+      rate), or behavioral characteristics. Unlike phenotypic features, which may emphasize deviation
+      from normal states, biological attributes represent neutral descriptors that can be measured
+      or observed across populations. These attributes form the basis for quantitative trait loci
+      (QTL) and genome-wide association studies (GWAS), where they serve as the traits being mapped
+      to genetic variants.
+    comments:
+      - >-
+        Biological attributes differ from phenotypic features in that they represent
+        generic, measurable characteristics without an inherent notion of abnormality.
+        For example, 'lysine in blood amount' is a biological attribute, while 'hypolysinemia'
+        (decreased blood lysine) is a phenotypic feature that denotes deviation from normal.
+      - >-
+        OBA terms use the Entity-Quality (EQ) pattern, combining entities (from ontologies
+        like UBERON, ChEBI, GO, CL) with qualities (from PATO) to create composite biological
+        attributes.
+    examples:
+      - value: OBA:2020005
+        description: lysine in blood amount
+      - value: OBA:0002360
+        description: trochanter size
+      - value: OBA:VT0000188
+        description: blood glucose amount
+      - value: OBA:VT0000047
+        description: head circumference
+      - value: OBA:0002294
+        description: brain ventricle size
+    exact_mappings:
+      - OBA:0000001  # biological attribute (root term)
+    broad_mappings:
+      - PATO:0000001  # characteristic
+    related_mappings:
+      - SIO:000614  # attribute (already mapped to parent class)
+    id_prefixes:
+      - OBA
+      - VT  # Vertebrate Trait Ontology (integrated into OBA)
+    see_also:
+      - https://github.com/obophenotype/bio-attribute-ontology
+      - https://pubmed.ncbi.nlm.nih.gov/36747660/
 
   biological sex:
     description: >-
@@ -8722,7 +8816,7 @@ classes:
       - physical essence
       - ontology class
     exact_mappings:
-      - SO:0002231
+      - SO:0002331
 
   transcription factor binding site:
     aliases: ['tf binding site', 'binding site']
@@ -9553,6 +9647,7 @@ classes:
       - WBbt:0000100  # c. elegans anatomical entity
       - NCIT:C12219  # human anatomical entity
       - GO:0110165  # cellular anatomical entity, also used directly in CL
+      - PO:0025131  # plant anatomical entity
       - STY:T031  # Body Substance
     related_mappings:
       - SNOMEDCT:123037004  # body structure
@@ -9568,6 +9663,7 @@ classes:
       - FBbt
       - WBbt
       - FMA
+      - PO
     in_subset:
       - model_organism_database
 
