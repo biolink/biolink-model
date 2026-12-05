@@ -1,5 +1,5 @@
 # Auto generated from biolink_model.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-04T00:26:29
+# Generation date: 2026-12-05T00:14:06
 # Schema: Biolink-Model
 #
 # id: https://w3id.org/biolink/vocab/
@@ -91,7 +91,7 @@ CLINICALTRIALS = CurieNamespace('CLINICALTRIALS', 'http://identifiers.org/clinic
 CLINVAR = CurieNamespace('CLINVAR', 'http://identifiers.org/clinvar')
 CLO = CurieNamespace('CLO', 'http://purl.obolibrary.org/obo/CLO_')
 COAR_RESOURCE = CurieNamespace('COAR_RESOURCE', 'http://purl.org/coar/resource_type/')
-COB = CurieNamespace('COB', 'http://example.org/UNKNOWN/COB/')
+COB = CurieNamespace('COB', 'http://purl.obolibrary.org/obo/COB_')
 COG = CurieNamespace('COG', 'https://www.ncbi.nlm.nih.gov/research/cog-project/')
 CPT = CurieNamespace('CPT', 'https://www.ama-assn.org/practice-management/cpt/')
 CTD = CurieNamespace('CTD', 'http://ctdbase.org/')
