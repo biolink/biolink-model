@@ -66,6 +66,10 @@
       "prefix_reference": "https://www.ncbi.nlm.nih.gov/research/cog-project/"
     },
     {
+      "prefix_prefix": "COB",
+      "prefix_reference": "http://purl.obolibrary.org/obo/COB_"
+    },
+    {
       "prefix_prefix": "ComplexPortal",
       "prefix_reference": "https://www.ebi.ac.uk/complexportal/complex/"
     },
@@ -6927,6 +6931,36 @@
       "owner": "associated_with",
       "symmetric": true,
       "range": "NamedThing",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "functionally_associated_with",
+      "definition_uri": "https://w3id.org/biolink/vocab/functionally_associated_with",
+      "annotations": [
+        {
+          "tag": "canonical_predicate",
+          "value": true,
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Holds between two biological entities whose activities, roles, or contributions are coordinated or complementary within a common biological process, pathway, molecular system, or outcome, without requiring that a particular mechanism connecting them be known. The entities need not jointly participate in the same event or process, and the relationship does not by itself imply physical or genetic interaction, directional influence, regulation, or causation.",
+      "notes": [
+        "Use functionally_associated_with when the asserted relationship is specifically one of functional coupling or coordinated biological roles between two entities, but the available knowledge does not justify a more specific mechanistic predicate such as interacts_with, affects, or causes.",
+        "A functional association should reflect how the biological roles or contributions of two entities relate to one another, rather than merely that both entities are independently associated with the same broad context. Mere co-annotation to the same biological process, pathway, phenotype, disease, tissue, or cellular location is therefore not sufficient. The source or analysis should support a more specific claim that the entities make coordinated or complementary contributions within that context.",
+        "Unlike interacts_with, functionally_associated_with does not require that the two entities jointly participate in the same event or process. For example, two enzymes acting at different steps of a tightly coupled pathway may be functionally associated because their contributions are coordinated within the pathway, even if they never directly participate together in a single interaction event.",
+        "Functionally associated entities may also physically or genetically interact or influence one another, but those relationships should be represented with the corresponding predicates when they are actually asserted. Conversely, an interaction, influence, correlation, or other relationship may provide evidence for functional association, but does not by itself entail a functionally_associated_with relationship.",
+        "Functional associations may be supported by diverse forms of evidence, including coordinated pathway participation, evolutionary relationships, coordinated expression, genomic context, experimental observations, literature evidence, or integrated computational predictions.",
+        "Examples and Non-Examples:\nYes - two proteins are predicted to participate in the same functional module in coordinated or complementary roles.\nYes - two enzymes perform coordinated steps in a tightly coupled pathway.\nNo - both genes are independently annotated to a broad process such as \"immune response.\"\nNo - the genes are merely coexpressed, unless source additionally asserts that their biological roles or contributions are coordinated.\nNo - the proteins physically interact, unless the source also supports a relationship between their biological roles or contributions."
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "associated_with",
+      "domain": "BiologicalEntity",
+      "slot_uri": "https://w3id.org/biolink/vocab/functionally_associated_with",
+      "inherited": true,
+      "owner": "functionally_associated_with",
+      "symmetric": true,
+      "range": "BiologicalEntity",
       "multivalued": true,
       "@type": "SlotDefinition"
     },
@@ -15333,9 +15367,6 @@
       "definition_uri": "https://w3id.org/biolink/vocab/genome_build",
       "description": "The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "exact_mappings": [
-        "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#strand"
-      ],
       "is_a": "sequence_localization_attribute",
       "domain": "GenomicSequenceLocalization",
       "slot_uri": "https://w3id.org/biolink/vocab/genome_build",
@@ -15343,7 +15374,7 @@
       "domain_of": [
         "GenomicSequenceLocalization"
       ],
-      "range": "StrandEnum",
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -32009,7 +32040,7 @@
         "atac-seq accessible region"
       ],
       "exact_mappings": [
-        "SO:0002231"
+        "SO:0002331"
       ],
       "is_a": "RegulatoryRegion",
       "mixins": [
@@ -33976,7 +34007,8 @@
         "ZFA",
         "FBbt",
         "WBbt",
-        "FMA"
+        "FMA",
+        "PO"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/AnatomicalEntity",
       "description": "A part of a cellular organism at or above the granularity of a protein complex. This is a grouping class with three concrete subclasses that should be preferred when applicable: \"biolink:Cell\" for whole cells, \"biolink:CellularComponent\" for subcellular and intracellular structures (organelles, membranes, bacterial flagella, etc.), and \"biolink:GrossAnatomcialStructure\" for multicellular parts (tissues, organs, body parts). Excludes viral and other acellular biological entities.",
@@ -34019,6 +34051,7 @@
         "WBbt:0000100",
         "NCIT:C12219",
         "GO:0110165",
+        "PO:0025131",
         "STY:T031"
       ],
       "is_a": "OrganismalEntity",
@@ -47061,9 +47094,9 @@
   ],
   "metamodel_version": "1.11.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-11-13T21:49:59",
-  "source_file_size": 544905,
-  "generation_date": "2026-11-13T21:50:04",
+  "source_file_date": "2026-12-05T00:13:53",
+  "source_file_size": 548390,
+  "generation_date": "2026-12-05T00:13:56",
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
