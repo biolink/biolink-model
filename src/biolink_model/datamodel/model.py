@@ -1,5 +1,4 @@
 # Auto generated from biolink_model.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-12-05T00:44:42
 # Schema: Biolink-Model
 #
 # id: https://w3id.org/biolink/vocab/
@@ -59,7 +58,7 @@ from rdflib import (
 from linkml_runtime.linkml_model.types import Boolean, Date, Double, Float, Integer, String, Time, Uriorcurie
 from linkml_runtime.utils.metamodelcore import Bool, URIorCURIE, XSDDate, XSDTime
 
-metamodel_version = "1.11.0"
+metamodel_version = "1.12.0"
 version = "4.4.6"
 
 # Namespaces
@@ -9399,15 +9398,15 @@ class DrugToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
     class_name: ClassVar[str] = "drug to entity association mixin"
     class_model_uri: ClassVar[URIRef] = BIOLINK.DrugToEntityAssociationMixin
 
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, DrugId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, DrugId):
+            self.subject = DrugId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -9418,11 +9417,6 @@ class DrugToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
-
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, DrugId):
-            self.subject = DrugId(self.subject)
 
         super().__post_init__(**kwargs)
 
@@ -9439,15 +9433,15 @@ class ChemicalToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
     class_name: ClassVar[str] = "chemical to entity association mixin"
     class_model_uri: ClassVar[URIRef] = BIOLINK.ChemicalToEntityAssociationMixin
 
-    subject: Union[str, NamedThingId] = None
+    subject: Union[dict, ChemicalEntityOrGeneOrGeneProduct] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, ChemicalEntityOrGeneOrGeneProduct):
+            self.subject = ChemicalEntityOrGeneOrGeneProduct()
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -9458,11 +9452,6 @@ class ChemicalToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
-
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, ChemicalEntityOrGeneOrGeneProduct):
-            self.subject = ChemicalEntityOrGeneOrGeneProduct()
 
         super().__post_init__(**kwargs)
 
@@ -17069,10 +17058,10 @@ class DruggableGeneCategoryEnum(EnumDefinitionImpl):
         description="""These targets have activities in DrugCentral (ie. approved drugs) with known mechanism of action.""")
     tbio = PermissibleValue(
         text="tbio",
-        description="""These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below.""")
+        description="""These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code""")
     tchem = PermissibleValue(
         text="tchem",
-        description="""These targets do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy one or more of the following criteria: target is above the cutoff criteria for the target is annotated with a Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code""")
+        description="""These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy the activity thresholds detailed below.""")
     tdark = PermissibleValue(
         text="tdark",
         description="""These are targets about which virtually nothing is known. They do not have known drug or small molecule activities that satisfy the activity thresholds detailed below AND satisfy two or more of the following criteria: A PubMed text-mining score from Jensen Lab less than 5, greater than or equal TO 3 Gene RIFs, or less than or equal to 50 Antibodies available according to http://antibodypedia.com.""")
