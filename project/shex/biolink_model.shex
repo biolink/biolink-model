@@ -1002,11 +1002,9 @@ linkml:Sparqlpath xsd:string
     CLOSED {
        (  $<CellLineToDiseaseOrPhenotypicFeatureAssociation_tes> (  &<Association_tes> ;
              rdf:type [ <Association> ] ? ;
-             &<CellLineToEntityAssociationMixin_tes> ;
-             rdf:type [ <CellLineToEntityAssociationMixin> ] ? ;
              &<EntityToDiseaseOrPhenotypicFeatureAssociationMixin_tes> ;
              rdf:type [ <EntityToDiseaseOrPhenotypicFeatureAssociationMixin> ] ? ;
-             rdf:subject @<DiseaseOrPhenotypicFeature> ;
+             rdf:subject @<CellLine> ;
              <frequency_qualifier> @<FrequencyValue> ? ;
              <subject_aspect_qualifier> [
                 <https://w3id.org/biolink/vocab/GeneOrGeneProductOrChemicalEntityAspectEnum#activity_or_abundance>
@@ -1143,15 +1141,6 @@ linkml:Sparqlpath xsd:string
        )
     } OR @<CellLineAsAModelOfDiseaseAssociation>
 )
-
-<CellLineToEntityAssociationMixin> {
-    (  $<CellLineToEntityAssociationMixin_tes> (  rdf:subject @<CellLine> ;
-          rdf:predicate @<Uriorcurie> ;
-          rdf:object @<NamedThing>
-       ) ;
-       rdf:type [ <CellLineToEntityAssociationMixin> ] ?
-    )
-}
 
 <CellularComponent> CLOSED {
     (  $<CellularComponent_tes> (  &<AnatomicalEntity_tes> ;
@@ -1776,17 +1765,6 @@ linkml:Sparqlpath xsd:string
        rdf:type [ <ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation> ]
     )
 }
-
-<ChemicalEntityToEntityAssociationMixin>  (
-    {
-       (  $<ChemicalEntityToEntityAssociationMixin_tes> (  rdf:subject @<ChemicalEntityOrGeneOrGeneProduct> ;
-             rdf:predicate @<Uriorcurie> ;
-             rdf:object @<NamedThing>
-          ) ;
-          rdf:type [ <ChemicalEntityToEntityAssociationMixin> ] ?
-       )
-    } OR @<DrugToEntityAssociationMixin>
-)
 
 <ChemicalEntityToPathwayAssociation> CLOSED {
     (  $<ChemicalEntityToPathwayAssociation_tes> (  &<Association_tes> ;
@@ -3395,8 +3373,7 @@ linkml:Sparqlpath xsd:string
           rdf:type [ <Association> ] ? ;
           &<DiseaseToEntityAssociationMixin_tes> ;
           rdf:type [ <DiseaseToEntityAssociationMixin> ] ? ;
-          &<EntityToExposureEventAssociationMixin_tes> ;
-          rdf:type [ <EntityToExposureEventAssociationMixin> ] ?
+          rdf:object @<ExposureEvent>
        ) ;
        rdf:type [ <DiseaseToExposureEventAssociation> ]
     )
@@ -3585,20 +3562,10 @@ linkml:Sparqlpath xsd:string
     )
 }
 
-<DrugToEntityAssociationMixin> {
-    (  $<DrugToEntityAssociationMixin_tes> (  &<ChemicalEntityToEntityAssociationMixin_tes> ;
-          rdf:type [ <ChemicalEntityToEntityAssociationMixin> ] ? ;
-          rdf:subject @<Drug>
-       ) ;
-       rdf:type [ <DrugToEntityAssociationMixin> ] ?
-    )
-}
-
 <DrugToGeneAssociation> CLOSED {
     (  $<DrugToGeneAssociation_tes> (  &<Association_tes> ;
           rdf:type [ <Association> ] ? ;
-          &<DrugToEntityAssociationMixin_tes> ;
-          rdf:type [ <DrugToEntityAssociationMixin> ] ? ;
+          rdf:subject @<Drug> ;
           rdf:object @<GeneOrGeneProduct>
        ) ;
        rdf:type [ <DrugToGeneAssociation> ]
@@ -3971,27 +3938,9 @@ linkml:Sparqlpath xsd:string
     )
 }
 
-<EntityToExposureEventAssociationMixin> {
-    (  $<EntityToExposureEventAssociationMixin_tes> (  rdf:subject @<NamedThing> ;
-          rdf:predicate @<Uriorcurie> ;
-          rdf:object @<ExposureEvent>
-       ) ;
-       rdf:type [ <EntityToExposureEventAssociationMixin> ] ?
-    )
-}
-
 <EntityToFeatureOrDiseaseQualifiersMixin> CLOSED {
     (  $<EntityToFeatureOrDiseaseQualifiersMixin_tes> rdf:type . * ;
        rdf:type [ <EntityToFeatureOrDiseaseQualifiersMixin> ] ?
-    )
-}
-
-<EntityToOutcomeAssociationMixin> {
-    (  $<EntityToOutcomeAssociationMixin_tes> (  rdf:subject @<NamedThing> ;
-          rdf:predicate @<Uriorcurie> ;
-          rdf:object @<Outcome>
-       ) ;
-       rdf:type [ <EntityToOutcomeAssociationMixin> ] ?
     )
 }
 
@@ -4298,10 +4247,9 @@ linkml:Sparqlpath xsd:string
 <ExposureEventToOutcomeAssociation> CLOSED {
     (  $<ExposureEventToOutcomeAssociation_tes> (  &<Association_tes> ;
           rdf:type [ <Association> ] ? ;
-          &<EntityToOutcomeAssociationMixin_tes> ;
-          rdf:type [ <EntityToOutcomeAssociationMixin> ] ? ;
           <population_context_qualifier> @<PopulationOfIndividualOrganisms> ? ;
-          <temporal_context_qualifier> @<TimeType> ?
+          <temporal_context_qualifier> @<TimeType> ? ;
+          rdf:object @<Outcome>
        ) ;
        rdf:type [ <ExposureEventToOutcomeAssociation> ]
     )
@@ -6908,10 +6856,9 @@ linkml:Sparqlpath xsd:string
 <MaterialSampleToDiseaseOrPhenotypicFeatureAssociation> CLOSED {
     (  $<MaterialSampleToDiseaseOrPhenotypicFeatureAssociation_tes> (  &<Association_tes> ;
           rdf:type [ <Association> ] ? ;
-          &<MaterialSampleToEntityAssociationMixin_tes> ;
-          rdf:type [ <MaterialSampleToEntityAssociationMixin> ] ? ;
           &<EntityToDiseaseOrPhenotypicFeatureAssociationMixin_tes> ;
           rdf:type [ <EntityToDiseaseOrPhenotypicFeatureAssociationMixin> ] ? ;
+          rdf:subject @<MaterialSample> ;
           <frequency_qualifier> @<FrequencyValue> ? ;
           <subject_aspect_qualifier> [
              <https://w3id.org/biolink/vocab/GeneOrGeneProductOrChemicalEntityAspectEnum#activity_or_abundance>
@@ -7045,15 +6992,6 @@ linkml:Sparqlpath xsd:string
           <population_context_qualifier> @<PopulationOfIndividualOrganisms> ?
        ) ;
        rdf:type [ <MaterialSampleToDiseaseOrPhenotypicFeatureAssociation> ]
-    )
-}
-
-<MaterialSampleToEntityAssociationMixin> {
-    (  $<MaterialSampleToEntityAssociationMixin_tes> (  rdf:subject @<MaterialSample> ;
-          rdf:predicate @<Uriorcurie> ;
-          rdf:object @<NamedThing>
-       ) ;
-       rdf:type [ <MaterialSampleToEntityAssociationMixin> ] ?
     )
 }
 
