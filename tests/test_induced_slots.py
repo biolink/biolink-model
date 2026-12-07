@@ -2,8 +2,9 @@
 
 Guards refactors (mixin removal/inlining, is_a reshuffling, slot_usage moves)
 against silently changing what classes actually expose: for every class, the
-full set of induced slots - range, requiredness, subproperty_of, values_from,
-examples and description - must match the committed snapshot exactly.
+full set of induced slots - range (including any_of/exactly_one_of union
+ranges), requiredness, subproperty_of, values_from, examples and description -
+must match the committed snapshot exactly.
 
 When a schema change is intentional, regenerate the snapshot and commit it
 alongside the change, so the snapshot diff documents the semantic impact:
@@ -35,12 +36,22 @@ def build_snapshot(schema_path=SCHEMA_PATH):
         }
         for s in sv.class_induced_slots(cname):
             desc = " ".join((s.description or "").split()) or "-"
+            # Union ranges: a slot's effective range can also be widened via
+            # any_of / exactly_one_of expressions, so losing one silently
+            # narrows what downstream data may use as a value.
+            unions = []
+            for label, group in (("any_of", s.any_of), ("exactly_one_of", s.exactly_one_of)):
+                ranges = sorted(str(e.range) for e in (group or []) if e.range)
+                if ranges:
+                    unions.append(f"{label}({'|'.join(ranges)})")
+            union = ",".join(unions) or "-"
             values_from = (
                 ",".join(sorted(str(v) for v in s.values_from)) if s.values_from else "-"
             )
             examples = ",".join(sorted(e.value or "" for e in (s.examples or []))) or "-"
             entry[s.name] = (
                 f"range={s.range} "
+                f"union={union} "
                 f"required={'Y' if s.required else 'N'} "
                 f"multivalued={'Y' if s.multivalued else 'N'} "
                 f"subproperty_of={s.subproperty_of or '-'} "
