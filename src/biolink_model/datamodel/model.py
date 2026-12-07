@@ -9422,41 +9422,6 @@ class DrugToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
 
 
 @dataclass(repr=False)
-class ChemicalToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
-    """
-    An interaction between a chemical entity and another entity
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["ChemicalToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:ChemicalToEntityAssociationMixin"
-    class_name: ClassVar[str] = "chemical to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.ChemicalToEntityAssociationMixin
-
-    subject: Union[dict, ChemicalEntityOrGeneOrGeneProduct] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, ChemicalEntityOrGeneOrGeneProduct):
-            self.subject = ChemicalEntityOrGeneOrGeneProduct()
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class CaseToEntityAssociationMixin(YAMLRoot):
     """
     An abstract association for use where the case is the subject
@@ -11571,86 +11536,6 @@ class ClinicalTrialAndRegulatoryApprovalContextMixin(YAMLRoot):
 
         if self.number_of_cases is not None and not isinstance(self.number_of_cases, int):
             self.number_of_cases = int(self.number_of_cases)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class EntityToFeatureOrVariantQualifiersMixin(FrequencyQualifierMixin):
-    """
-    Qualifiers for entity to variant associations.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["EntityToFeatureOrVariantQualifiersMixin"]
-    class_class_curie: ClassVar[str] = "biolink:EntityToFeatureOrVariantQualifiersMixin"
-    class_name: ClassVar[str] = "entity to feature or variant qualifiers mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.EntityToFeatureOrVariantQualifiersMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-    subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
-    subject_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
-    object_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
-    object_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
-    qualified_predicate: Optional[Union[str, URIorCURIE]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.subject_aspect_qualifier is not None and not isinstance(self.subject_aspect_qualifier, GeneOrGeneProductOrChemicalEntityAspectEnum):
-            self.subject_aspect_qualifier = GeneOrGeneProductOrChemicalEntityAspectEnum(self.subject_aspect_qualifier)
-
-        if self.subject_direction_qualifier is not None and not isinstance(self.subject_direction_qualifier, DirectionQualifierEnum):
-            self.subject_direction_qualifier = DirectionQualifierEnum(self.subject_direction_qualifier)
-
-        if self.object_aspect_qualifier is not None and not isinstance(self.object_aspect_qualifier, GeneOrGeneProductOrChemicalEntityAspectEnum):
-            self.object_aspect_qualifier = GeneOrGeneProductOrChemicalEntityAspectEnum(self.object_aspect_qualifier)
-
-        if self.object_direction_qualifier is not None and not isinstance(self.object_direction_qualifier, DirectionQualifierEnum):
-            self.object_direction_qualifier = DirectionQualifierEnum(self.object_direction_qualifier)
-
-        if self.qualified_predicate is not None and not isinstance(self.qualified_predicate, URIorCURIE):
-            self.qualified_predicate = URIorCURIE(self.qualified_predicate)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class EntityToFeatureOrGeneQualifiersMixin(FrequencyQualifierMixin):
-    """
-    Qualifiers for entity to gene associations.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["EntityToFeatureOrGeneQualifiersMixin"]
-    class_class_curie: ClassVar[str] = "biolink:EntityToFeatureOrGeneQualifiersMixin"
-    class_name: ClassVar[str] = "entity to feature or gene qualifiers mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.EntityToFeatureOrGeneQualifiersMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-    subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
-    subject_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
-    object_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
-    object_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
-    qualified_predicate: Optional[Union[str, URIorCURIE]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self.subject_aspect_qualifier is not None and not isinstance(self.subject_aspect_qualifier, GeneOrGeneProductOrChemicalEntityAspectEnum):
-            self.subject_aspect_qualifier = GeneOrGeneProductOrChemicalEntityAspectEnum(self.subject_aspect_qualifier)
-
-        if self.subject_direction_qualifier is not None and not isinstance(self.subject_direction_qualifier, DirectionQualifierEnum):
-            self.subject_direction_qualifier = DirectionQualifierEnum(self.subject_direction_qualifier)
-
-        if self.object_aspect_qualifier is not None and not isinstance(self.object_aspect_qualifier, GeneOrGeneProductOrChemicalEntityAspectEnum):
-            self.object_aspect_qualifier = GeneOrGeneProductOrChemicalEntityAspectEnum(self.object_aspect_qualifier)
-
-        if self.object_direction_qualifier is not None and not isinstance(self.object_direction_qualifier, DirectionQualifierEnum):
-            self.object_direction_qualifier = DirectionQualifierEnum(self.object_direction_qualifier)
-
-        if self.qualified_predicate is not None and not isinstance(self.qualified_predicate, URIorCURIE):
-            self.qualified_predicate = URIorCURIE(self.qualified_predicate)
 
         super().__post_init__(**kwargs)
 
@@ -19307,9 +19192,6 @@ slots.chemical_entity_to_entity_association_mixin_subject = Slot(uri=RDF.subject
 
 slots.drug_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="drug to entity association mixin_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.drug_to_entity_association_mixin_subject, domain=None, range=Union[str, DrugId])
-
-slots.chemical_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="chemical to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.chemical_to_entity_association_mixin_subject, domain=None, range=Union[dict, ChemicalEntityOrGeneOrGeneProduct])
 
 slots.case_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="case to entity association mixin_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.case_to_entity_association_mixin_subject, domain=None, range=Union[str, CaseId])
