@@ -35,7 +35,7 @@ jobs:
           ssh-key: ${{ secrets.REGEN_DEPLOY_KEY }}
 
       - name: Setup Python Environment
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.11"
 
@@ -62,7 +62,12 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add project/* src/*
-          if git diff --cached --quiet; then
+          # The JSON-LD generator embeds the schema file's mtime as
+          # "source_file_date", and a fresh checkout stamps the file with
+          # checkout time — so that line differs on every run even when the
+          # schema is untouched. Ignore it when deciding whether to commit,
+          # or every merge to master is followed by a noise-only regen commit.
+          if git diff --cached --quiet -I '"source_file_date"'; then
             echo "Artifacts are already up to date; nothing to commit."
             exit 0
           fi

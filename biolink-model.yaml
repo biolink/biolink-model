@@ -8533,6 +8533,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   chemical entity:
@@ -8595,6 +8596,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   small molecule:
@@ -8644,6 +8646,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
     in_subset:
       - model_organism_database
@@ -8686,6 +8689,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
     close_mappings:
       - dcid:ChemicalCompound
@@ -8737,6 +8741,7 @@ classes:
       - SIDER.DRUG
       - BIGG.METABOLITE
       - foodb.compound
+      - COMPTOX
       - UMLS
 
   regulatory region:
@@ -8814,6 +8819,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   complex molecular mixture:
@@ -8846,6 +8852,7 @@ classes:
       - KEGG.DRUG     ## D number
       - KEGG
       - KEGG.ENVIRON  ## E number
+      - COMPTOX
       - UMLS
 
   biological process or activity:
@@ -9036,6 +9043,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   drug:
@@ -9089,6 +9097,7 @@ classes:
       - KEGG.ENVIRON
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
 
    ## Food
 
@@ -9127,6 +9136,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   food additive:
@@ -9163,6 +9173,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   food:
@@ -9200,6 +9211,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
    ## Biology and Biomedical Sciences
@@ -15336,14 +15348,14 @@ enums:
           These targets have activities in DrugCentral (ie. approved drugs) with known mechanism of action.
       "tbio":
         description: >-
-          These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy
-          the activity thresholds detailed below.
-      "tchem":
-        description: >-
           These targets do not have known drug or small molecule activities that satisfy the activity
           thresholds detailed below AND satisfy one or more of the following criteria:
           target is above the cutoff criteria for the target is annotated with a
           Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code
+      "tchem":
+        description: >-
+          These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy
+          the activity thresholds detailed below.
       "tdark":
         description: >-
           These are targets about which virtually nothing is known. They do not have known drug or small
