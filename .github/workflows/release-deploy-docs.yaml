@@ -9,16 +9,19 @@ on:
 jobs:
   build-docs:
     runs-on: ubuntu-latest
+    # mkdocs gh-deploy pushes the built site to the gh-pages branch.
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0  # otherwise, you will fail to push refs to dest repo
 
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v7.0.0
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7.1.0
         with:
-          python-version: "3.10"
+          python-version: "3.11"
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
