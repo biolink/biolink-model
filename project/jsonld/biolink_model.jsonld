@@ -5178,6 +5178,8 @@
       "domain_of": [
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "ExposureEventToOutcomeAssociation",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "PopulationOfIndividualOrganisms",
@@ -5755,7 +5757,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "FeatureOrDiseaseQualifiersToEntityMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
         "GeneToPhenotypicFeatureAssociation",
         "GeneToDiseaseAssociation",
@@ -5778,6 +5782,8 @@
       "slot_uri": "https://w3id.org/biolink/vocab/subject_specialization_qualifier",
       "owner": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
       "domain_of": [
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "uriorcurie",
@@ -5982,7 +5988,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "FeatureOrDiseaseQualifiersToEntityMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "DirectionQualifierEnum",
@@ -6028,7 +6036,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "FeatureOrDiseaseQualifiersToEntityMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "GeneOrGeneProductOrChemicalEntityAspectEnum",
@@ -6047,6 +6057,8 @@
       "slot_uri": "https://w3id.org/biolink/vocab/object_specialization_qualifier",
       "owner": "GeneToExpressionSiteAssociation",
       "domain_of": [
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
         "GeneToExpressionSiteAssociation"
       ],
@@ -6247,7 +6259,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "FeatureOrDiseaseQualifiersToEntityMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
         "GeneToPhenotypicFeatureAssociation",
         "GeneToDiseaseAssociation",
@@ -6287,7 +6301,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "FeatureOrDiseaseQualifiersToEntityMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
         "GeneToDiseaseAssociation",
         "CausalGeneToDiseaseAssociation",
@@ -6385,6 +6401,8 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "string",
@@ -6462,6 +6480,8 @@
       "slot_uri": "https://w3id.org/biolink/vocab/disease_context_qualifier",
       "owner": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
       "domain_of": [
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
         "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       ],
       "range": "Disease",
@@ -6564,9 +6584,13 @@
       "is_a": "qualifier",
       "domain": "Association",
       "slot_uri": "https://w3id.org/biolink/vocab/frequency_qualifier",
-      "owner": "FrequencyQualifierMixin",
+      "owner": "VariantToPopulationAssociation",
       "domain_of": [
-        "FrequencyQualifierMixin"
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
+        "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
+        "VariantToPopulationAssociation"
       ],
       "range": "frequency_value",
       "@type": "SlotDefinition"
@@ -6598,10 +6622,11 @@
       "is_a": "qualifier",
       "domain": "Association",
       "slot_uri": "https://w3id.org/biolink/vocab/sex_qualifier",
-      "owner": "PhenotypicFeatureToEntityAssociationMixin",
+      "owner": "EntityToDiseaseAssociationMixin",
       "domain_of": [
         "EntityToPhenotypicFeatureAssociationMixin",
-        "PhenotypicFeatureToEntityAssociationMixin"
+        "PhenotypicFeatureToEntityAssociationMixin",
+        "EntityToDiseaseAssociationMixin"
       ],
       "range": "BiologicalSex",
       "@type": "SlotDefinition"
@@ -13909,7 +13934,7 @@
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "FrequencyQualifierMixin",
+        "PhenotypicFeatureToEntityAssociationMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
         "CaseToGeneAssociation"
@@ -13952,7 +13977,9 @@
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "FrequencyQualifierMixin",
+        "EntityToPhenotypicFeatureAssociationMixin",
+        "EntityToDiseaseAssociationMixin",
+        "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
         "CaseToGeneAssociation"
@@ -13996,7 +14023,6 @@
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "FrequencyQualifierMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
         "CaseToGeneAssociation"
@@ -23136,7 +23162,7 @@
           "local_name_value": "node with incoming relationship"
         }
       },
-      "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+      "description": "disease or phenotype",
       "examples": [
         {
           "value": "HP:0002487",
@@ -41293,22 +41319,6 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "FrequencyQualifierMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/FrequencyQualifierMixin",
-      "description": "Qualifier for frequency type associations",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "frequency_qualifier",
-        "subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/FrequencyQualifierMixin",
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "EntityToFeatureOrDiseaseQualifiersMixin",
       "definition_uri": "https://w3id.org/biolink/vocab/EntityToFeatureOrDiseaseQualifiersMixin",
       "description": "DEPRECATED. An accidental duplicate of 'entity to disease or phenotypic feature association mixin' - \"feature\" here was shorthand for \"phenotypic feature\", so the two classes named the same scope while carrying disjoint slots. Use 'entity to disease or phenotypic feature association mixin' instead; this class now inherits from it and adds nothing.",
@@ -41335,41 +41345,18 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "FeatureOrDiseaseQualifiersToEntityMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/FeatureOrDiseaseQualifiersToEntityMixin",
-      "description": "Qualifiers for disease or phenotype to entity associations.",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "FrequencyQualifierMixin",
-      "mixin": true,
-      "slots": [
-        "frequency_qualifier",
-        "subject",
-        "predicate",
-        "object",
-        "subject_aspect_qualifier",
-        "subject_direction_qualifier",
-        "object_aspect_qualifier",
-        "object_direction_qualifier",
-        "qualified_predicate"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/FeatureOrDiseaseQualifiersToEntityMixin",
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "EntityToPhenotypicFeatureAssociationMixin",
       "definition_uri": "https://w3id.org/biolink/vocab/EntityToPhenotypicFeatureAssociationMixin",
       "description": "A mixin applied to any association whose object (target node) is a phenotypic feature.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
       "mixin": true,
       "mixins": [
         "FrequencyQuantifier"
       ],
       "slots": [
+        "entity_to_phenotypic_feature_association_mixin_object",
+        "sex_qualifier",
         "frequency_qualifier",
-        "subject",
-        "predicate",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -41380,8 +41367,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
-        "entity_to_phenotypic_feature_association_mixin_object",
         "has_count",
         "has_total",
         "has_quotient",
@@ -41389,11 +41374,6 @@
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/EntityToPhenotypicFeatureAssociationMixin",
-      "defining_slots": [
-        "subject",
-        "predicate",
-        "object"
-      ],
       "@type": "ClassDefinition"
     },
     {
@@ -41401,22 +41381,19 @@
       "definition_uri": "https://w3id.org/biolink/vocab/PhenotypicFeatureToEntityAssociationMixin",
       "description": "A mixin applied to any association whose subject (source node) is a phenotypic feature.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "FeatureOrDiseaseQualifiersToEntityMixin",
       "mixin": true,
       "mixins": [
         "FrequencyQuantifier"
       ],
       "slots": [
+        "phenotypic_feature_to_entity_association_mixin_subject",
+        "sex_qualifier",
         "frequency_qualifier",
-        "predicate",
-        "object",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
         "object_direction_qualifier",
         "qualified_predicate",
-        "sex_qualifier",
-        "phenotypic_feature_to_entity_association_mixin_subject",
         "has_count",
         "has_total",
         "has_quotient",
@@ -41424,9 +41401,6 @@
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/PhenotypicFeatureToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
       "@type": "ClassDefinition"
     },
     {
@@ -41497,13 +41471,13 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
         "object_direction_qualifier",
         "qualified_predicate",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -41604,12 +41578,14 @@
       "definition_uri": "https://w3id.org/biolink/vocab/EntityToDiseaseAssociationMixin",
       "description": "mixin class for any association whose object (target node) is a disease",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
       "mixin": true,
+      "mixins": [
+        "FrequencyQuantifier"
+      ],
       "slots": [
+        "entity_to_disease_association_mixin_object",
+        "sex_qualifier",
         "frequency_qualifier",
-        "subject",
-        "predicate",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -41620,13 +41596,13 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "entity_to_disease_association_mixin_object"
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/EntityToDiseaseAssociationMixin",
-      "defining_slots": [
-        "object"
-      ],
       "@type": "ClassDefinition"
     },
     {
@@ -41772,12 +41748,10 @@
       "definition_uri": "https://w3id.org/biolink/vocab/EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
       "description": "A mixin applied to any association whose object (target node) is a disease or a phenotypic feature. Provides the shared qualifier vocabulary for such statements; subtypes narrow the object range to a disease or to a phenotypic feature specifically.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "FrequencyQualifierMixin",
       "mixin": true,
       "slots": [
+        "entity_to_disease_or_phenotypic_feature_association_mixin_object",
         "frequency_qualifier",
-        "subject",
-        "predicate",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -41787,16 +41761,10 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier",
-        "entity_to_disease_or_phenotypic_feature_association_mixin_object"
+        "population_context_qualifier"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
-      "defining_slots": [
-        "subject",
-        "predicate",
-        "object"
-      ],
       "@type": "ClassDefinition"
     },
     {
@@ -41866,6 +41834,7 @@
         "association_category",
         "genotype_to_phenotypic_feature_association_predicate",
         "genotype_to_phenotypic_feature_association_subject",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -41877,7 +41846,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -41958,6 +41926,7 @@
         "association_type",
         "association_category",
         "exposure_event_to_phenotypic_feature_association_subject",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -41969,7 +41938,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -42059,6 +42027,7 @@
         "has_total",
         "has_quotient",
         "has_percentage",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -42069,8 +42038,7 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier",
-        "sex_qualifier"
+        "population_context_qualifier"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/DiseaseToPhenotypicFeatureAssociation",
@@ -42147,6 +42115,7 @@
         "disease_to_disease_association_subject",
         "disease_to_disease_association_object",
         "disease_to_disease_association_predicate",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -42157,7 +42126,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/DiseaseToDiseaseAssociation",
@@ -42235,6 +42208,7 @@
         "negated",
         "onset_qualifier",
         "case_to_phenotypic_feature_association_subject",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -42246,7 +42220,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -42537,6 +42510,7 @@
         "association_category",
         "behavior_to_behavioral_feature_association_subject",
         "behavior_to_behavioral_feature_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -42548,7 +42522,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -42645,6 +42618,7 @@
         "gene_to_phenotypic_feature_association_subject",
         "gene_to_phenotypic_feature_association_object",
         "gene_to_phenotypic_feature_association_predicate",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -42654,7 +42628,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -42777,6 +42750,7 @@
         "gene_to_disease_association_subject",
         "gene_to_disease_association_object",
         "gene_to_disease_association_predicate",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -42784,7 +42758,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/GeneToDiseaseAssociation",
@@ -42970,6 +42948,7 @@
         "correlated_gene_to_disease_association_subject",
         "correlated_gene_to_disease_association_object",
         "correlated_gene_to_disease_association_predicate",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -42977,7 +42956,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/CorrelatedGeneToDiseaseAssociation",
@@ -43060,6 +43043,7 @@
         "diseases_confidence_score",
         "gene2phenotype_confidence_category",
         "gene_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -43068,6 +43052,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "druggable_gene_category",
         "druggable_gene_to_disease_association_subject",
         "druggable_gene_to_disease_association_predicate"
@@ -43149,6 +43137,7 @@
         "association_type",
         "association_category",
         "phenotypic_feature_to_disease_association_predicate",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -43160,7 +43149,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -43337,8 +43325,7 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "FrequencyQuantifier",
-        "FrequencyQualifierMixin"
+        "FrequencyQuantifier"
       ],
       "slots": [
         "id",
@@ -43396,13 +43383,13 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "frequency_qualifier",
         "variant_to_population_association_subject",
         "variant_to_population_association_object",
         "variant_to_population_association_has_quotient",
         "variant_to_population_association_has_count",
         "variant_to_population_association_has_total",
-        "has_percentage",
-        "frequency_qualifier"
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/VariantToPopulationAssociation",
@@ -43552,6 +43539,7 @@
         "association_type",
         "association_category",
         "variant_to_phenotypic_feature_association_subject",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -43563,7 +43551,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -43647,6 +43634,7 @@
         "variant_to_disease_association_subject",
         "variant_to_disease_association_predicate",
         "variant_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -43657,7 +43645,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/VariantToDiseaseAssociation",
@@ -43737,6 +43729,7 @@
         "genotype_to_disease_association_subject",
         "genotype_to_disease_association_predicate",
         "genotype_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -43747,7 +43740,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/GenotypeToDiseaseAssociation",
@@ -43829,6 +43826,7 @@
         "diseases_confidence_score",
         "gene2phenotype_confidence_category",
         "gene_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -43837,6 +43835,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "gene_as_a_model_of_disease_association_predicate",
         "gene_as_a_model_of_disease_association_subject"
       ],
@@ -43914,6 +43916,7 @@
         "association_type",
         "association_category",
         "variant_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -43925,6 +43928,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "variant_as_a_model_of_disease_association_predicate",
         "variant_as_a_model_of_disease_association_subject"
       ],
@@ -44002,6 +44009,7 @@
         "association_type",
         "association_category",
         "genotype_to_disease_association_object",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -44013,6 +44021,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "genotype_as_a_model_of_disease_association_predicate",
         "genotype_as_a_model_of_disease_association_subject"
       ],
@@ -44102,7 +44114,12 @@
         "anatomical_context_qualifier",
         "population_context_qualifier",
         "cell_line_as_a_model_of_disease_association_predicate",
-        "cell_line_as_a_model_of_disease_association_subject"
+        "cell_line_as_a_model_of_disease_association_subject",
+        "sex_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/CellLineAsAModelOfDiseaseAssociation",
@@ -44180,6 +44197,7 @@
         "association_category",
         "organismal_entity_as_a_model_of_disease_association_predicate",
         "organismal_entity_as_a_model_of_disease_association_subject",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -44190,7 +44208,11 @@
         "subject_specialization_qualifier",
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
-        "population_context_qualifier"
+        "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage"
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/OrganismalEntityAsAModelOfDiseaseAssociation",
@@ -44416,6 +44438,7 @@
         "qualified_predicate",
         "diseases_confidence_score",
         "gene2phenotype_confidence_category",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -44424,6 +44447,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "subject_form_or_variant_qualifier",
         "gene_has_variant_that_contributes_to_disease_association_subject",
         "gene_has_variant_that_contributes_to_disease_association_object",
@@ -45326,6 +45353,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -45337,6 +45365,10 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "has_count",
+        "has_total",
+        "has_quotient",
+        "has_percentage",
         "clinical_approval_status",
         "max_research_phase",
         "regulatory_approvals",
@@ -45460,6 +45492,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "sex_qualifier",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -45471,7 +45504,6 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
-        "sex_qualifier",
         "has_count",
         "has_total",
         "has_quotient",
@@ -46804,8 +46836,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-07T20:20:19",
-  "source_file_size": 542846,
+  "source_file_date": "2026-12-07T22:38:52",
+  "source_file_size": 543010,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

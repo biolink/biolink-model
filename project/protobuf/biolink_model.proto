@@ -1150,30 +1150,30 @@ message BehaviorToBehavioralFeatureAssociation {
   Behavior subject = 56;
   // behavioral feature that is the object of the association
   BehavioralFeature object = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -2440,30 +2440,30 @@ message CaseToPhenotypicFeatureAssociation {
   Onset onset_qualifier = 57;
   // the case (e.g. patient) that has the property
   Case subject = 58;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 59;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 61;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 63;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 64;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 66;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 67;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 68;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 70;
+  BiologicalSex sex_qualifier = 59;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 60;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 61;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 62;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 63;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 64;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 65;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 67;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 68;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 69;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 70;
   // number of things with a particular property
   int32 has_count = 71;
   // total number of things in a particular reference set
@@ -2948,6 +2948,15 @@ message CellLineAsAModelOfDiseaseAssociation {
   string predicate = 67;
   // A cell line derived from an organismal entity with a disease state that is used as a model of that disease.
   CellLine subject = 68;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
 }
 // An relationship between a cell line and a disease or a phenotype, where the cell line is derived from an individual with that disease or phenotype.
 message CellLineToDiseaseOrPhenotypicFeatureAssociation {
@@ -6493,22 +6502,31 @@ message CorrelatedGeneToDiseaseAssociation {
   Disease object = 63;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 64;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 65;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 65;
+  string frequency_qualifier = 66;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 66;
+  DirectionQualifierEnum subject_direction_qualifier = 67;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 67;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 68;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 68;
+  Disease disease_context_qualifier = 69;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 69;
+  string subject_specialization_qualifier = 70;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 70;
+  string object_specialization_qualifier = 71;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 71;
+  repeated string anatomical_context_qualifier = 72;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 72;
+  PopulationOfIndividualOrganisms population_context_qualifier = 73;
+  // number of things with a particular property
+  int32 has_count = 74;
+  // total number of things in a particular reference set
+  int32 has_total = 75;
+  double has_quotient = 76;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 77;
 }
 // an item that refers to a collection of data from a data source.
 message Dataset {
@@ -7433,28 +7451,37 @@ message DiseaseToDiseaseAssociation {
   Disease object = 56;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 57;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
+  string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
+  DirectionQualifierEnum subject_direction_qualifier = 61;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
+  DirectionQualifierEnum object_direction_qualifier = 63;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
+  string qualified_predicate = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
 }
 // An association between an exposure event and a disease.
 message DiseaseToExposureEventAssociation {
@@ -7698,30 +7725,30 @@ message DiseaseToPhenotypicFeatureAssociation {
   double has_quotient = 61;
   // equivalent to has quotient multiplied by 100
   double has_percentage = 62;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 63;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 64;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 65;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 66;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 67;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 68;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 69;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 70;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 71;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 72;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 73;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 74;
+  BiologicalSex sex_qualifier = 63;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 64;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 65;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 66;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 67;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 68;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 69;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 70;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 71;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 72;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 73;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 74;
 }
 // A substance intended for use in the diagnosis, cure, mitigation, treatment, or prevention of disease
 message Drug {
@@ -8230,28 +8257,37 @@ message DruggableGeneToDiseaseAssociation {
   string gene2phenotype_confidence_category = 61;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Disease object = 62;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 63;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 63;
+  string frequency_qualifier = 64;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 64;
+  DirectionQualifierEnum subject_direction_qualifier = 65;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 65;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 66;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 66;
+  Disease disease_context_qualifier = 67;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 67;
+  string subject_specialization_qualifier = 68;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 68;
+  string object_specialization_qualifier = 69;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 69;
+  repeated string anatomical_context_qualifier = 70;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 70;
+  PopulationOfIndividualOrganisms population_context_qualifier = 71;
+  // number of things with a particular property
+  int32 has_count = 72;
+  // total number of things in a particular reference set
+  int32 has_total = 73;
+  double has_quotient = 74;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 75;
   // Classification of druggable genes based on knowledge about drug or small molecule activities.
-  DruggableGeneCategoryEnum druggable_gene_category = 71;
+  DruggableGeneCategoryEnum druggable_gene_category = 76;
   // gene in which variation is correlated with the disease in a protective manner, or if the product produced by the gene can be targeted by a small molecule and this leads to a protective or improving disease state.
-  GeneOrGeneProduct subject = 72;
+  GeneOrGeneProduct subject = 77;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  GeneToDiseasePredicateEnum predicate = 73;
+  GeneToDiseasePredicateEnum predicate = 78;
 }
 // A generic edge in a KGX-formatted knowledge graph, representing a directed relationship between a subject node and an object node qualified by a predicate. This class serves as the structural superclass for `association` in Biolink, providing the minimal KGX-compliant contract (subject, predicate, object, and associated metadata) that any biolink relationship participating in a knowledge graph must satisfy.
 message Edge {
@@ -8391,45 +8427,54 @@ message EntityToDiseaseAssociation {
   repeated string type = 56;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 57;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
+  string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
+  DirectionQualifierEnum subject_direction_qualifier = 61;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
+  DirectionQualifierEnum object_direction_qualifier = 63;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
+  string qualified_predicate = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
   // The clinical approval status of a chemical entity for treating a specific disease or condition, as captured in the context of the association between the chemical and the disease.
-  ClinicalApprovalStatusEnum clinical_approval_status = 69;
+  ClinicalApprovalStatusEnum clinical_approval_status = 74;
   // The maximum research phase reached for a specific chemical-disease pair, indicating the highest clinical trial phase achieved for the chemical entity's investigation as a treatment for the associated disease or condition.
-  ResearchPhaseEnum max_research_phase = 70;
+  ResearchPhaseEnum max_research_phase = 75;
   // Numbers or identifiers issued by regulatory agencies that identify specific drug applications or marketing authorizations. Values are application-number provenance and are not guaranteed to be verified identifiers from any particular agency; they may include FDA application numbers (for example, as seen with ranitidine having both ANADA200536 and ANDA200536) as well as identifiers from other regulatory agencies such as EMA marketing authorizations. Each drug can have multiple approval numbers.
-  repeated string regulatory_approvals = 71;
+  repeated string regulatory_approvals = 76;
   // The number of cases in a study or clinical trial, primarily used in conversion of drug approval data.
-  int32 number_of_cases = 72;
+  int32 number_of_cases = 77;
 }
 // mixin class for any association whose object (target node) is a disease
 message EntityToDiseaseAssociationMixin {
+  // disease
+  Disease object = 1;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 2;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 2;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 3;
+  string frequency_qualifier = 3;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
   GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 4;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
@@ -8450,39 +8495,40 @@ message EntityToDiseaseAssociationMixin {
   repeated string anatomical_context_qualifier = 12;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 13;
-  // disease
-  Disease object = 14;
+  // number of things with a particular property
+  int32 has_count = 14;
+  // total number of things in a particular reference set
+  int32 has_total = 15;
+  double has_quotient = 16;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 17;
 }
 // A mixin applied to any association whose object (target node) is a disease or a phenotypic feature. Provides the shared qualifier vocabulary for such statements; subtypes narrow the object range to a disease or to a phenotypic feature specifically.
 message EntityToDiseaseOrPhenotypicFeatureAssociationMixin {
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 2;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 3;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 4;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 5;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 6;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 7;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 8;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 9;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 10;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 11;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 12;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 13;
   // disease or phenotype
-  DiseaseOrPhenotypicFeature object = 14;
+  DiseaseOrPhenotypicFeature object = 1;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 2;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 3;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 4;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 5;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 6;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 7;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 8;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 9;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 10;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 11;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 12;
 }
 // DEPRECATED. An accidental duplicate of 'entity to disease or phenotypic feature association mixin' - "feature" here was shorthand for "phenotypic feature", so the two classes named the same scope while carrying disjoint slots. Use 'entity to disease or phenotypic feature association mixin' instead; this class now inherits from it and adds nothing.
 message EntityToFeatureOrDiseaseQualifiersMixin {
@@ -8603,30 +8649,30 @@ message EntityToPhenotypicFeatureAssociation {
   repeated string type = 56;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -8645,12 +8691,12 @@ message EntityToPhenotypicFeatureAssociation {
 }
 // A mixin applied to any association whose object (target node) is a phenotypic feature.
 message EntityToPhenotypicFeatureAssociationMixin {
+  // disease or phenotype
+  PhenotypicFeature object = 1;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 2;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 2;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 3;
+  string frequency_qualifier = 3;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
   GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 4;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
@@ -8671,17 +8717,13 @@ message EntityToPhenotypicFeatureAssociationMixin {
   repeated string anatomical_context_qualifier = 12;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 13;
-  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 14;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  PhenotypicFeature object = 15;
   // number of things with a particular property
-  int32 has_count = 16;
+  int32 has_count = 14;
   // total number of things in a particular reference set
-  int32 has_total = 17;
-  double has_quotient = 18;
+  int32 has_total = 15;
+  double has_quotient = 16;
   // equivalent to has quotient multiplied by 100
-  double has_percentage = 19;
+  double has_percentage = 17;
 }
 // A environmental exposure is a factor relating to abiotic processes in the environment including sunlight (UV-B), atmospheric (heat, cold, general pollution) and water-born contaminants.
 message EnvironmentalExposure {
@@ -9492,30 +9534,30 @@ message ExposureEventToPhenotypicFeatureAssociation {
   repeated string category = 56;
   // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   ExposureEvent subject = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -9523,27 +9565,6 @@ message ExposureEventToPhenotypicFeatureAssociation {
   double has_quotient = 72;
   // equivalent to has quotient multiplied by 100
   double has_percentage = 73;
-}
-// Qualifiers for disease or phenotype to entity associations.
-message FeatureOrDiseaseQualifiersToEntityMixin {
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 2;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 3;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 4;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 5;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 6;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 7;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 8;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 9;
 }
 // A substance of plant, animal, or artificial origin consumed by a living organism to provide essential nutrients, energy, and support growth and the processes of life, or to satisfy other health needs or provide a social or organoleptic experience.
 message Food {
@@ -9682,17 +9703,6 @@ message FoodAdditive {
   string chembl_chirality = 30;
   // Text describing warnings for use of chemicals as therapeutics.
   string chembl_drug_warning = 31;
-}
-// Qualifier for frequency type associations
-message FrequencyQualifierMixin {
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 2;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 3;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 4;
 }
 // A relationship quantifier that expresses how often a relationship holds, using count, total, quotient, or percentage measures.
 message FrequencyQuantifier {
@@ -10189,26 +10199,35 @@ message GeneAsAModelOfDiseaseAssociation {
   string gene2phenotype_confidence_category = 61;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Disease object = 62;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 63;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 63;
+  string frequency_qualifier = 64;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 64;
+  DirectionQualifierEnum subject_direction_qualifier = 65;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 65;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 66;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 66;
+  Disease disease_context_qualifier = 67;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 67;
+  string subject_specialization_qualifier = 68;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 68;
+  string object_specialization_qualifier = 69;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 69;
+  repeated string anatomical_context_qualifier = 70;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 70;
+  PopulationOfIndividualOrganisms population_context_qualifier = 71;
+  // number of things with a particular property
+  int32 has_count = 72;
+  // total number of things in a particular reference set
+  int32 has_total = 73;
+  double has_quotient = 74;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 75;
   // The relationship to the disease
-  GeneToDiseasePredicateEnum predicate = 71;
+  GeneToDiseasePredicateEnum predicate = 76;
   // A gene that has a role in modeling the disease. This may be a model organism ortholog of a known disease gene, or it may be a gene whose mutants recapitulate core features of the disease.
-  GeneOrGeneProduct subject = 72;
+  GeneOrGeneProduct subject = 77;
 }
 // Observed gene expression intensity, context (site, stage) and associated phenotypic status within which the expression occurs.
 message GeneExpressionMixin {
@@ -10512,30 +10531,39 @@ message GeneHasVariantThatContributesToDiseaseAssociation {
   float diseases_confidence_score = 59;
   // A term used by EBI Gene2Phenotype to describe the confidence that the association is real. GenCC confidence terms are used for different levels of confidence (enum).  See https://www.ebi.ac.uk/gene2phenotype/about/terminology#g2p-confidence-section.
   string gene2phenotype_confidence_category = 60;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 61;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 61;
+  string frequency_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 62;
+  DirectionQualifierEnum subject_direction_qualifier = 63;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 63;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
   // A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept ‘a mutation of Gene X’.  This qualifier specifies a change in the subject of an association (aka: statement).
-  string subject_form_or_variant_qualifier = 69;
+  string subject_form_or_variant_qualifier = 74;
   // A gene that has a role in modeling the disease. This may be a model organism ortholog of a known disease gene, or it may be a gene whose mutants recapitulate core features of the disease.
-  GeneOrGeneProduct subject = 70;
+  GeneOrGeneProduct subject = 75;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  Disease object = 71;
+  Disease object = 76;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  GeneToDiseasePredicateEnum predicate = 72;
+  GeneToDiseasePredicateEnum predicate = 77;
 }
 // A union of gene loci or gene products. Frequently an identifier for one will be used as proxy for another
 message GeneOrGeneProduct {
@@ -11054,22 +11082,31 @@ message GeneToDiseaseAssociation {
   Disease object = 63;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   GeneToDiseasePredicateEnum predicate = 64;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 65;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 65;
+  string frequency_qualifier = 66;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 66;
+  DirectionQualifierEnum subject_direction_qualifier = 67;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 67;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 68;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 68;
+  Disease disease_context_qualifier = 69;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 69;
+  string subject_specialization_qualifier = 70;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 70;
+  string object_specialization_qualifier = 71;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 71;
+  repeated string anatomical_context_qualifier = 72;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 72;
+  PopulationOfIndividualOrganisms population_context_qualifier = 73;
+  // number of things with a particular property
+  int32 has_count = 74;
+  // total number of things in a particular reference set
+  int32 has_total = 75;
+  double has_quotient = 76;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 77;
 }
 // An association between a gene and a gene expression site, possibly qualified by stage/timing info.
 message GeneToExpressionSiteAssociation {
@@ -12205,26 +12242,26 @@ message GeneToPhenotypicFeatureAssociation {
   PhenotypicFeature object = 60;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   GeneToPhenotypicFeaturePredicateEnum predicate = 61;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 62;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 63;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 64;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 65;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 66;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 67;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 68;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 69;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 70;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 71;
+  BiologicalSex sex_qualifier = 62;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 63;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 64;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 65;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 66;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 67;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 68;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 69;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 70;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 71;
   // number of things with a particular property
   int32 has_count = 72;
   // total number of things in a particular reference set
@@ -12691,32 +12728,41 @@ message GenotypeAsAModelOfDiseaseAssociation {
   repeated string category = 54;
   // a disease that is associated with that genotype
   NamedThing object = 55;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 56;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 56;
+  string frequency_qualifier = 57;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 57;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 58;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 58;
+  DirectionQualifierEnum subject_direction_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 60;
+  DirectionQualifierEnum object_direction_qualifier = 61;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 61;
+  string qualified_predicate = 62;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 62;
+  Disease disease_context_qualifier = 63;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 63;
+  string subject_specialization_qualifier = 64;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 64;
+  string object_specialization_qualifier = 65;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 65;
+  repeated string anatomical_context_qualifier = 66;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 66;
+  PopulationOfIndividualOrganisms population_context_qualifier = 67;
+  // number of things with a particular property
+  int32 has_count = 68;
+  // total number of things in a particular reference set
+  int32 has_total = 69;
+  double has_quotient = 70;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 71;
   // The relationship to the disease
-  string predicate = 67;
+  string predicate = 72;
   // A genotype that has a role in modeling the disease.
-  Genotype subject = 68;
+  Genotype subject = 73;
 }
 // An association between a genotype and a disease, in which the genotype (typically a combination of alleles at one or more loci) is linked to the disease state.
 message GenotypeToDiseaseAssociation {
@@ -12834,28 +12880,37 @@ message GenotypeToDiseaseAssociation {
   string predicate = 56;
   // a disease that is associated with that genotype
   NamedThing object = 57;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
+  string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
+  DirectionQualifierEnum subject_direction_qualifier = 61;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
+  DirectionQualifierEnum object_direction_qualifier = 63;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
+  string qualified_predicate = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
 }
 // Any association between a genotype and a gene. The genotype have have multiple variants in that gene or a single one. There is no assumption of cardinality
 message GenotypeToGeneAssociation {
@@ -13207,30 +13262,30 @@ message GenotypeToPhenotypicFeatureAssociation {
   string predicate = 56;
   // genotype that is associated with the phenotypic feature
   Genotype subject = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -17039,28 +17094,37 @@ message OrganismalEntityAsAModelOfDiseaseAssociation {
   string predicate = 56;
   // A organismal entity (strain, breed) with a predisposition to a disease, or bred/created specifically to model a disease.
   OrganismalEntity subject = 57;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
+  string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
+  DirectionQualifierEnum subject_direction_qualifier = 61;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
+  DirectionQualifierEnum object_direction_qualifier = 63;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
+  string qualified_predicate = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
 }
 // An entity that has the role of being the consequence of an exposure event. This is an abstract mixin grouping of various categories of possible biological or non-biological outcomes.
 message Outcome {
@@ -17896,30 +17960,30 @@ message PhenotypicFeatureToDiseaseAssociation {
   repeated string category = 56;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -17930,12 +17994,12 @@ message PhenotypicFeatureToDiseaseAssociation {
 }
 // A mixin applied to any association whose subject (source node) is a phenotypic feature.
 message PhenotypicFeatureToEntityAssociationMixin {
+  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
+  PhenotypicFeature subject = 1;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 2;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
+  string frequency_qualifier = 3;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
   GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 4;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
@@ -17946,17 +18010,13 @@ message PhenotypicFeatureToEntityAssociationMixin {
   DirectionQualifierEnum object_direction_qualifier = 7;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
   string qualified_predicate = 8;
-  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 9;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  PhenotypicFeature subject = 10;
   // number of things with a particular property
-  int32 has_count = 11;
+  int32 has_count = 9;
   // total number of things in a particular reference set
-  int32 has_total = 12;
-  double has_quotient = 13;
+  int32 has_total = 10;
+  double has_quotient = 11;
   // equivalent to has quotient multiplied by 100
-  double has_percentage = 14;
+  double has_percentage = 12;
 }
 // Association between two concept nodes of phenotypic character, qualified by the predicate used. This association may typically be used to specify 'similar_to' or 'member_of' relationships.
 message PhenotypicFeatureToPhenotypicFeatureAssociation {
@@ -18074,20 +18134,20 @@ message PhenotypicFeatureToPhenotypicFeatureAssociation {
   repeated string type = 56;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 64;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
   // number of things with a particular property
   int32 has_count = 65;
   // total number of things in a particular reference set
@@ -21414,32 +21474,41 @@ message VariantAsAModelOfDiseaseAssociation {
   repeated string category = 54;
   // a disease that is associated with that variant
   NamedThing object = 55;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 56;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 56;
+  string frequency_qualifier = 57;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 57;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 58;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 58;
+  DirectionQualifierEnum subject_direction_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 60;
+  DirectionQualifierEnum object_direction_qualifier = 61;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 61;
+  string qualified_predicate = 62;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 62;
+  Disease disease_context_qualifier = 63;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 63;
+  string subject_specialization_qualifier = 64;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 64;
+  string object_specialization_qualifier = 65;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 65;
+  repeated string anatomical_context_qualifier = 66;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 66;
+  PopulationOfIndividualOrganisms population_context_qualifier = 67;
+  // number of things with a particular property
+  int32 has_count = 68;
+  // total number of things in a particular reference set
+  int32 has_total = 69;
+  double has_quotient = 70;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 71;
   // The relationship to the disease
-  string predicate = 67;
+  string predicate = 72;
   // A variant that has a role in modeling the disease.
-  SequenceVariant subject = 68;
+  SequenceVariant subject = 73;
 }
 // An association between a sequence variant and a disease, in which the allele state of the variant is linked to the disease state.
 message VariantToDiseaseAssociation {
@@ -21557,28 +21626,37 @@ message VariantToDiseaseAssociation {
   string predicate = 56;
   // a disease that is associated with that variant
   NamedThing object = 57;
+  // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
+  BiologicalSex sex_qualifier = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
+  string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
+  DirectionQualifierEnum subject_direction_qualifier = 61;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
+  DirectionQualifierEnum object_direction_qualifier = 63;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
+  string qualified_predicate = 64;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
+  Disease disease_context_qualifier = 65;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
+  string subject_specialization_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
+  string object_specialization_qualifier = 67;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
+  repeated string anatomical_context_qualifier = 68;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
+  // number of things with a particular property
+  int32 has_count = 70;
+  // total number of things in a particular reference set
+  int32 has_total = 71;
+  double has_quotient = 72;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 73;
 }
 // An association between a variant and a gene, where the variant has a genetic association with the gene (i.e. is in linkage disequilibrium)
 message VariantToGeneAssociation {
@@ -21938,30 +22016,30 @@ message VariantToPhenotypicFeatureAssociation {
   repeated string category = 56;
   // a sequence variant in which the allele state is associated in some way with the phenotype state
   SequenceVariant subject = 57;
-  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 58;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 59;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 60;
-  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 61;
-  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 62;
-  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 63;
-  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 64;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 65;
-  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 66;
-  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 67;
-  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 68;
   // a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.
-  BiologicalSex sex_qualifier = 69;
+  BiologicalSex sex_qualifier = 58;
+  // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
+  string frequency_qualifier = 59;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 60;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
+  DirectionQualifierEnum subject_direction_qualifier = 61;
+  // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 62;
+  // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
+  DirectionQualifierEnum object_direction_qualifier = 63;
+  // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
+  string qualified_predicate = 64;
+  // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
+  Disease disease_context_qualifier = 65;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string subject_specialization_qualifier = 66;
+  // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
+  string object_specialization_qualifier = 67;
+  // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
+  repeated string anatomical_context_qualifier = 68;
+  // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
+  PopulationOfIndividualOrganisms population_context_qualifier = 69;
   // number of things with a particular property
   int32 has_count = 70;
   // total number of things in a particular reference set
@@ -22082,20 +22160,20 @@ message VariantToPopulationAssociation {
   repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 55;
-  // an allele that has a certain frequency in a given population
-  SequenceVariant subject = 56;
-  // the population that is observed to have the frequency
-  PopulationOfIndividualOrganisms object = 57;
-  // frequency of allele in population, expressed as a number with allele divided by number in reference population, aka allele frequency
-  double has_quotient = 58;
-  // number in object population that carry a particular allele, aka allele count
-  int32 has_count = 59;
-  // number all populations that carry a particular allele, aka allele number
-  int32 has_total = 60;
-  // equivalent to has quotient multiplied by 100
-  double has_percentage = 61;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 62;
+  string frequency_qualifier = 56;
+  // an allele that has a certain frequency in a given population
+  SequenceVariant subject = 57;
+  // the population that is observed to have the frequency
+  PopulationOfIndividualOrganisms object = 58;
+  // frequency of allele in population, expressed as a number with allele divided by number in reference population, aka allele frequency
+  double has_quotient = 59;
+  // number in object population that carry a particular allele, aka allele count
+  int32 has_count = 60;
+  // number all populations that carry a particular allele, aka allele number
+  int32 has_total = 61;
+  // equivalent to has quotient multiplied by 100
+  double has_percentage = 62;
 }
 message Vertebrate {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI

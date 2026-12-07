@@ -5841,9 +5841,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -12052,9 +12052,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -14069,6 +14069,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -14086,6 +14093,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -14114,6 +14134,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -14382,6 +14409,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -14596,9 +14630,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -15340,9 +15374,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -22536,9 +22570,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -26158,9 +26192,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -26905,9 +26939,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -27735,9 +27769,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -32778,6 +32812,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -32795,6 +32836,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -32823,6 +32877,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -33097,6 +33158,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -33332,9 +33400,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -37327,6 +37395,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -37344,6 +37419,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -37372,6 +37460,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -37664,6 +37759,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -37881,9 +37983,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -39283,9 +39385,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -41294,6 +41396,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -41311,6 +41420,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -41339,6 +41461,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -41607,6 +41736,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -41839,9 +41975,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -42229,6 +42365,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -42246,6 +42389,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -42274,6 +42430,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -42567,6 +42730,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -42781,9 +42951,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -42827,6 +42997,33 @@
                     "description": "a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject",
                     "type": [
                         "string",
+                        "null"
+                    ]
+                },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -42883,10 +43080,6 @@
                         "null"
                     ]
                 },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
                 "qualified_predicate": {
                     "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
                     "examples": [
@@ -42897,9 +43090,12 @@
                         "null"
                     ]
                 },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "subject_aspect_qualifier": {
                     "anyOf": [
@@ -42942,8 +43138,6 @@
                 }
             },
             "required": [
-                "subject",
-                "predicate",
                 "object"
             ],
             "title": "EntityToDiseaseAssociationMixin",
@@ -43042,10 +43236,6 @@
                         "null"
                     ]
                 },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
                 "qualified_predicate": {
                     "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
                     "examples": [
@@ -43055,10 +43245,6 @@
                         "string",
                         "null"
                     ]
-                },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
                 },
                 "subject_aspect_qualifier": {
                     "anyOf": [
@@ -43101,8 +43287,6 @@
                 }
             },
             "required": [
-                "subject",
-                "predicate",
                 "object"
             ],
             "title": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin",
@@ -43955,9 +44139,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -44086,10 +44270,6 @@
                         "null"
                     ]
                 },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
                 "qualified_predicate": {
                     "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
                     "examples": [
@@ -44106,10 +44286,6 @@
                         "string",
                         "null"
                     ]
-                },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
                 },
                 "subject_aspect_qualifier": {
                     "anyOf": [
@@ -44152,8 +44328,6 @@
                 }
             },
             "required": [
-                "subject",
-                "predicate",
                 "object"
             ],
             "title": "EntityToPhenotypicFeatureAssociationMixin",
@@ -48072,9 +48246,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -48092,112 +48266,6 @@
             ],
             "title": "FDAIDAAdverseEventEnum",
             "type": "string"
-        },
-        "FeatureOrDiseaseQualifiersToEntityMixin": {
-            "additionalProperties": false,
-            "description": "Qualifiers for disease or phenotype to entity associations.",
-            "properties": {
-                "frequency_qualifier": {
-                    "description": "a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "object_aspect_qualifier": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/GeneOrGeneProductOrChemicalEntityAspectEnum"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
-                    "examples": [
-                        "stability",
-                        "abundance",
-                        "expression",
-                        "exposure"
-                    ]
-                },
-                "object_direction_qualifier": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/DirectionQualifierEnum"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
-                    "examples": [
-                        "increased",
-                        "downregulated"
-                    ]
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "qualified_predicate": {
-                    "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
-                    "examples": [
-                        "biolink:causes"
-                    ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "subject_aspect_qualifier": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/GeneOrGeneProductOrChemicalEntityAspectEnum"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
-                    "examples": [
-                        "stability",
-                        "abundance",
-                        "expression",
-                        "exposure"
-                    ]
-                },
-                "subject_direction_qualifier": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/DirectionQualifierEnum"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).",
-                    "examples": [
-                        "increased",
-                        "downregulated"
-                    ]
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "FeatureOrDiseaseQualifiersToEntityMixin",
-            "type": "object"
         },
         "Food": {
             "additionalProperties": false,
@@ -48784,38 +48852,6 @@
                 "category"
             ],
             "title": "FoodAdditive",
-            "type": "object"
-        },
-        "FrequencyQualifierMixin": {
-            "additionalProperties": false,
-            "description": "Qualifier for frequency type associations",
-            "properties": {
-                "frequency_qualifier": {
-                    "description": "a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "FrequencyQualifierMixin",
             "type": "object"
         },
         "FrequencyQuantifier": {
@@ -50983,6 +51019,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -51000,6 +51043,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -51028,6 +51084,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -51296,6 +51359,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -51528,9 +51598,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -52651,6 +52721,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -52668,6 +52745,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -52696,6 +52786,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -52965,6 +53062,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -53197,9 +53301,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -55527,6 +55631,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -55544,6 +55655,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -55572,6 +55696,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -55837,6 +55968,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -56069,9 +56207,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -62313,9 +62451,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -64119,6 +64257,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -64136,6 +64281,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -64164,6 +64322,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -64432,6 +64597,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -64646,9 +64818,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -64865,6 +65037,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -64882,6 +65061,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -64910,6 +65102,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -65178,6 +65377,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -65392,9 +65598,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -67397,9 +67603,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -77534,9 +77740,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -86477,6 +86683,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -86494,6 +86707,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -86522,6 +86748,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -86790,6 +87023,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -87004,9 +87244,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -91196,9 +91436,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -91244,10 +91484,6 @@
                         "null"
                     ]
                 },
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
                 "object_aspect_qualifier": {
                     "anyOf": [
                         {
@@ -91279,10 +91515,6 @@
                         "increased",
                         "downregulated"
                     ]
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
                 },
                 "qualified_predicate": {
                     "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
@@ -91344,9 +91576,7 @@
                 }
             },
             "required": [
-                "subject",
-                "predicate",
-                "object"
+                "subject"
             ],
             "title": "PhenotypicFeatureToEntityAssociationMixin",
             "type": "object"
@@ -92126,8 +92356,8 @@
             },
             "required": [
                 "subject",
-                "predicate",
                 "object",
+                "predicate",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -107479,6 +107709,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -107496,6 +107733,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -107524,6 +107774,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -107792,6 +108049,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -108009,9 +108273,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -108228,6 +108492,13 @@
                         "null"
                     ]
                 },
+                "has_count": {
+                    "description": "number of things with a particular property",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
                 "has_evidence": {
                     "description": "Connects an association to detailed information providing supporting evidence.",
                     "items": {
@@ -108245,6 +108516,19 @@
                     },
                     "type": [
                         "array",
+                        "null"
+                    ]
+                },
+                "has_percentage": {
+                    "description": "equivalent to has quotient multiplied by 100",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "has_quotient": {
+                    "type": [
+                        "number",
                         "null"
                     ]
                 },
@@ -108273,6 +108557,13 @@
                     "description": "Studies that produced information used as evidence to generate the knowledge expressed in an Association.",
                     "type": [
                         "object",
+                        "null"
+                    ]
+                },
+                "has_total": {
+                    "description": "total number of things in a particular reference set",
+                    "type": [
+                        "integer",
                         "null"
                     ]
                 },
@@ -108541,6 +108832,13 @@
                         "null"
                     ]
                 },
+                "sex_qualifier": {
+                    "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "sources": {
                     "description": "A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).",
                     "items": {
@@ -108758,9 +109056,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
@@ -110817,9 +111115,9 @@
                 }
             },
             "required": [
+                "object",
                 "subject",
                 "predicate",
-                "object",
                 "knowledge_level",
                 "agent_type",
                 "id"
