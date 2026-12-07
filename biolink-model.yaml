@@ -11894,19 +11894,19 @@ classes:
         range: macromolecular machine mixin
       causal mechanism qualifier:
         range: CausalMechanismQualifierEnum
-      examples:
-        - object:
-            subject: UniProtKB:P06881 # α-CGRP
-            predicate: biolink:regulates
-            object: IUPHARobj:49 # AM1 receptor
-            category: biolink:LigandHasMacromolecularMachineAssociation
-            causal mechanism qualifier: activation
-        - object:
-            subject: UniProtKB:P85092 # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
-            predicate: biolink:affects
-            object: UniProtKB:P35348 # α1A-adrenoceptor
-            category: biolink:LigandHasMacromolecularMachineAssociation
-            causal mechanism qualifier: irreversible_inhibition
+    examples:
+      - object:
+          subject: UniProtKB:P06881 # α-CGRP
+          predicate: biolink:regulates
+          object: IUPHARobj:49 # AM1 receptor
+          category: biolink:LigandHasMacromolecularMachineAssociation
+          causal mechanism qualifier: activation
+      - object:
+          subject: UniProtKB:P85092 # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
+          predicate: biolink:affects
+          object: UniProtKB:P35348 # α1A-adrenoceptor
+          category: biolink:LigandHasMacromolecularMachineAssociation
+          causal mechanism qualifier: irreversible_inhibition
 
   gene regulates gene association:
     is_a: association
@@ -13516,9 +13516,9 @@ classes:
     slot_usage:
       subject:
         domain: macromolecular machine mixin
-      description: >-
-        gene, product or macromolecular complex that
-        has the function associated with the GO term
+        description: >-
+          gene, product or macromolecular complex that
+          has the function associated with the GO term
       examples:
         - value: ZFIN:ZDB-GENE-050417-357
           description: twist1b
