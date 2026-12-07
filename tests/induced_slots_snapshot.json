@@ -547,6 +547,7 @@
    "_class": "mixin=N abstract=N is_a=entity",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
    },
    "slots": [
@@ -1400,17 +1401,6 @@
     "update date"
    ]
   },
-  "case to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=case union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=the case (e.g. patient) that has the property"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
-   ]
-  },
   "case to gene association": {
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
@@ -1770,7 +1760,6 @@
    "_class": "mixin=N abstract=N is_a=cell line to disease or phenotypic feature association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
     "subject": "range=cell line union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=A cell line derived from an organismal entity with a disease state that is used as a model of that disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -2198,6 +2187,7 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=was tested for effect on values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=chemical entity union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -3870,7 +3860,6 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=correlated with values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=gene in which variation is shown to correlate with the disease.",
     "subject form or variant qualifier": "range=string union=- required=N multivalued=N subproperty_of=- values_from=- examples=chemical analog,late stage,mutation,severe,transplant desc=A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019. This qualifier specifies a change in the subject of an association (aka: statement).",
@@ -4294,17 +4283,6 @@
    "overrides": {},
    "slots": []
   },
-  "disease or phenotypic feature to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=disease or phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0017314,MP:0013229 desc=disease or phenotype"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
-   ]
-  },
   "disease or phenotypic feature to genetic inheritance association": {
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
@@ -4520,17 +4498,6 @@
     "timepoint",
     "type",
     "update date"
-   ]
-  },
-  "disease to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=ORDO,doid,mondo,ncit,omim examples=MONDO:0017314 desc=disease class"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "disease to exposure event association": {
@@ -4915,7 +4882,6 @@
    "_class": "mixin=N abstract=N is_a=gene to disease association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=GeneToDiseasePredicateEnum union=- required=Y multivalued=N subproperty_of=target for values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=gene in which variation is correlated with the disease in a protective manner, or if the product produced by the gene can be targeted by a small molecule and this leads to a protective or improving disease state.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -5016,7 +4982,6 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
    },
    "slots": [
@@ -5096,9 +5061,7 @@
   },
   "entity to disease association mixin": {
    "_class": "mixin=Y abstract=N is_a=entity to disease or phenotypic feature association mixin",
-   "overrides": {
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease"
-   },
+   "overrides": {},
    "slots": [
     "anatomical context qualifier",
     "disease context qualifier",
@@ -5760,7 +5723,9 @@
   },
   "feature or disease qualifiers to entity mixin": {
    "_class": "mixin=Y abstract=N is_a=frequency qualifier mixin",
-   "overrides": {},
+   "overrides": {
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
+   },
    "slots": [
     "frequency qualifier",
     "object",
@@ -5853,7 +5818,9 @@
   },
   "frequency qualifier mixin": {
    "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {},
+   "overrides": {
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
+   },
    "slots": [
     "frequency qualifier",
     "object",
@@ -6091,7 +6058,6 @@
    "_class": "mixin=N abstract=N is_a=gene to disease association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=GeneToDiseasePredicateEnum union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
     "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=A gene that has a role in modeling the disease. This may be a model organism ortholog of a known disease gene, or it may be a gene whose mutants recapitulate core features of the disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -6291,7 +6257,6 @@
    "_class": "mixin=N abstract=N is_a=gene to disease association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=GeneToDiseasePredicateEnum union=- required=Y multivalued=N subproperty_of=contributes to values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=A gene that has a role in modeling the disease. This may be a model organism ortholog of a known disease gene, or it may be a gene whose mutants recapitulate core features of the disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -6628,7 +6593,6 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=GeneToDiseasePredicateEnum union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=gene in which variation is correlated with the disease",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -6706,17 +6670,6 @@
     "timepoint",
     "type",
     "update date"
-   ]
-  },
-  "gene to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=gene or gene product union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=gene that is the subject of the association"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "gene to expression site association": {
@@ -7612,7 +7565,6 @@
    "_class": "mixin=N abstract=N is_a=genotype to disease association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
     "subject": "range=genotype union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=A genotype that has a role in modeling the disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -7766,17 +7718,6 @@
     "timepoint",
     "type",
     "update date"
-   ]
-  },
-  "genotype to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=genotype union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=genotype that is the subject of the association"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "genotype to gene association": {
@@ -8407,6 +8348,7 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=mentions values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
    },
@@ -8869,16 +8811,6 @@
     "update date"
    ]
   },
-  "macromolecular machine to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {},
-   "slots": [
-    "object",
-    "predicate",
-    "species context qualifier",
-    "subject"
-   ]
-  },
   "macromolecular machine to molecular activity association": {
    "_class": "mixin=N abstract=N is_a=functional association",
    "overrides": {
@@ -9183,18 +9115,6 @@
     "taxon",
     "type",
     "xref"
-   ]
-  },
-  "model to disease association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
-    "subject": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=The entity that serves as the model of the disease. This may be an organism, a strain of organism, a genotype or variant that exhibits similar features, or a gene that when mutated exhibits features of the disease"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "molecular activity": {
@@ -9551,6 +9471,7 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "object context qualifier": "range=ontology class union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=A qualifier describing the context in which the object of an association holds.",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=associated with values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject context qualifier": "range=ontology class union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=A qualifier describing the context in which the subject of an association holds.",
@@ -9873,17 +9794,6 @@
     "taxon",
     "type",
     "xref"
-   ]
-  },
-  "organism taxon to entity association": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=organism taxon union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=organism taxon that is the subject of the association"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "organism taxon to environment association": {
@@ -10263,7 +10173,6 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
     "subject": "range=organismal entity union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=A organismal entity (strain, breed) with a predisposition to a disease, or bred/created specifically to model a disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -10791,7 +10700,6 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=associated with values_from=- examples=- desc=Has a value from the Biolink 'related_to' hierarchy. In RDF, this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
     "subject": "range=phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -10875,6 +10783,7 @@
   "phenotypic feature to entity association mixin": {
    "_class": "mixin=Y abstract=N is_a=feature or disease qualifiers to entity mixin",
    "overrides": {
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "subject": "range=phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
    },
    "slots": [
@@ -12000,6 +11909,7 @@
    "_class": "mixin=N abstract=N is_a=association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
    },
    "slots": [
@@ -12892,7 +12802,6 @@
    "_class": "mixin=N abstract=N is_a=variant to disease association",
    "overrides": {
     "category": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-    "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
     "predicate": "range=uriorcurie union=- required=Y multivalued=N subproperty_of=model of values_from=- examples=- desc=The relationship to the disease",
     "subject": "range=sequence variant union=- required=Y multivalued=N subproperty_of=- values_from=- examples=CLINVAR:52241 desc=A variant that has a role in modeling the disease.",
     "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=rdf:type of biolink:Association should be fixed at rdf:Statement"
@@ -13046,17 +12955,6 @@
     "timepoint",
     "type",
     "update date"
-   ]
-  },
-  "variant to entity association mixin": {
-   "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "subject": "range=sequence variant union=- required=Y multivalued=N subproperty_of=- values_from=- examples=CLINVAR:38077,ClinGen:CA024716 desc=a sequence variant in which the allele state is associated with some other entity"
-   },
-   "slots": [
-    "object",
-    "predicate",
-    "subject"
    ]
   },
   "variant to gene association": {
@@ -13634,7 +13532,7 @@
   "negated": "range=boolean union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=if set to true, then the association is negated i.e. is not true",
   "nodes": "range=entity union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=A list of entities that can be a subject or object of an association",
   "number of cases": "range=integer union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The number of cases in a study or clinical trial, primarily used in conversion of drug approval data.",
-  "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+  "object": "range=disease union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0020066 desc=disease",
   "object activity qualifier": "range=molecular activity union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=-",
   "object aspect qualifier": "range=GeneOrGeneProductOrChemicalEntityAspectEnum union=- required=N multivalued=N subproperty_of=- values_from=- examples=abundance,exposure,expression,stability desc=Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept. The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association. This qualifier specifies a change in the object of an association (aka: statement).",
   "object category": "range=ontology class union=- required=N multivalued=N subproperty_of=- values_from=- examples=biolink:Disease desc=Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.",
