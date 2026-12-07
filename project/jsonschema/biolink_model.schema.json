@@ -10666,31 +10666,6 @@
             "title": "CaseToDiseaseAssociation",
             "type": "object"
         },
-        "CaseToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "An abstract association for use where the case is the subject",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "the case (e.g. patient) that has the property",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "CaseToEntityAssociationMixin",
-            "type": "object"
-        },
         "CaseToGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
@@ -35906,35 +35881,6 @@
             "title": "DiseaseOrPhenotypicFeatureOutcome",
             "type": "object"
         },
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "disease or phenotype",
-                    "examples": [
-                        "MONDO:0017314",
-                        "MP:0013229"
-                    ],
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-            "type": "object"
-        },
         "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation": {
             "additionalProperties": false,
             "allOf": [
@@ -37943,34 +37889,6 @@
                 "id"
             ],
             "title": "DiseaseToDiseaseAssociation",
-            "type": "object"
-        },
-        "DiseaseToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "A mixin applied to any association whose subject (source node) is a disease.",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "disease class",
-                    "examples": [
-                        "MONDO:0017314"
-                    ],
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "DiseaseToEntityAssociationMixin",
             "type": "object"
         },
         "DiseaseToExposureEventAssociation": {
@@ -56171,31 +56089,6 @@
             "title": "GeneToDiseasePredicateEnum",
             "type": "string"
         },
-        "GeneToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "$ref": "#/$defs/GeneOrGeneProduct",
-                    "description": "gene that is the subject of the association"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "GeneToEntityAssociationMixin",
-            "type": "object"
-        },
         "GeneToExpressionSiteAssociation": {
             "additionalProperties": false,
             "allOf": [
@@ -65507,31 +65400,6 @@
                 "id"
             ],
             "title": "GenotypeToDiseaseAssociation",
-            "type": "object"
-        },
-        "GenotypeToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "genotype that is the subject of the association",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "GenotypeToEntityAssociationMixin",
             "type": "object"
         },
         "GenotypeToGeneAssociation": {
@@ -75314,42 +75182,6 @@
             "title": "MacromolecularMachineToCellularComponentAssociation",
             "type": "object"
         },
-        "MacromolecularMachineToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "an association which has a macromolecular machine mixin as a subject",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "species_context_qualifier": {
-                    "description": "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.",
-                    "examples": [
-                        "NCBITaxon:7955",
-                        "NCBITaxon:9606"
-                    ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "subject": {
-                    "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "MacromolecularMachineToEntityAssociationMixin",
-            "type": "object"
-        },
         "MacromolecularMachineToMolecularActivityAssociation": {
             "additionalProperties": false,
             "allOf": [
@@ -77903,34 +77735,6 @@
                 "category"
             ],
             "title": "MicroRNA",
-            "type": "object"
-        },
-        "ModelToDiseaseAssociationMixin": {
-            "additionalProperties": false,
-            "description": "This mixin is used for any association class for which the subject (source node) plays the role of a 'model', in that it recapitulates some features of the disease in a way that is useful for studying the disease outside a patient carrying the disease",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "The relationship to the disease",
-                    "enum": [
-                        "biolink:model_of"
-                    ],
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "The entity that serves as the model of the disease. This may be an organism, a strain of organism, a genotype or variant that exhibits similar features, or a gene that when mutated exhibits features of the disease",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "ModelToDiseaseAssociationMixin",
             "type": "object"
         },
         "MolecularActivity": {
@@ -83197,31 +83001,6 @@
                 "category"
             ],
             "title": "OrganismTaxon",
-            "type": "object"
-        },
-        "OrganismTaxonToEntityAssociation": {
-            "additionalProperties": false,
-            "description": "An association between an organism taxon and another entity",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "organism taxon that is the subject of the association",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "OrganismTaxonToEntityAssociation",
             "type": "object"
         },
         "OrganismTaxonToEnvironmentAssociation": {
@@ -108987,35 +108766,6 @@
                 "id"
             ],
             "title": "VariantToDiseaseAssociation",
-            "type": "object"
-        },
-        "VariantToEntityAssociationMixin": {
-            "additionalProperties": false,
-            "description": "",
-            "properties": {
-                "object": {
-                    "description": "connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-                    "type": "string"
-                },
-                "predicate": {
-                    "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
-                    "type": "string"
-                },
-                "subject": {
-                    "description": "a sequence variant in which the allele state is associated with some other entity",
-                    "examples": [
-                        "CLINVAR:38077",
-                        "ClinGen:CA024716"
-                    ],
-                    "type": "string"
-                }
-            },
-            "required": [
-                "subject",
-                "predicate",
-                "object"
-            ],
-            "title": "VariantToEntityAssociationMixin",
             "type": "object"
         },
         "VariantToGeneAssociation": {
