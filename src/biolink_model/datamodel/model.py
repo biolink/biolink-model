@@ -9225,41 +9225,6 @@ class PairwiseMolecularInteraction(PairwiseGeneToGeneInteraction):
 
 
 @dataclass(repr=False)
-class CellLineToEntityAssociationMixin(YAMLRoot):
-    """
-    An relationship between a cell line and another entity
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["CellLineToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:CellLineToEntityAssociationMixin"
-    class_name: ClassVar[str] = "cell line to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.CellLineToEntityAssociationMixin
-
-    subject: Union[str, CellLineId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, CellLineId):
-            self.subject = CellLineId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class CellLineToDiseaseOrPhenotypicFeatureAssociation(Association):
     """
     An relationship between a cell line and a disease or a phenotype, where the cell line is derived from an
@@ -9277,7 +9242,7 @@ class CellLineToDiseaseOrPhenotypicFeatureAssociation(Association):
     object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, DiseaseOrPhenotypicFeatureId] = None
+    subject: Union[str, CellLineId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
     subject_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
@@ -9308,8 +9273,8 @@ class CellLineToDiseaseOrPhenotypicFeatureAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, DiseaseOrPhenotypicFeatureId):
-            self.subject = DiseaseOrPhenotypicFeatureId(self.subject)
+        if not isinstance(self.subject, CellLineId):
+            self.subject = CellLineId(self.subject)
 
         if self.frequency_qualifier is not None and not isinstance(self.frequency_qualifier, FrequencyValue):
             self.frequency_qualifier = FrequencyValue(self.frequency_qualifier)
@@ -9349,111 +9314,6 @@ class CellLineToDiseaseOrPhenotypicFeatureAssociation(Association):
         if not isinstance(self.category, list):
             self.category = [self.category] if self.category is not None else []
         self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
-
-
-@dataclass(repr=False)
-class ChemicalEntityToEntityAssociationMixin(YAMLRoot):
-    """
-    An interaction between a chemical entity and another entity
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["ChemicalEntityToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:ChemicalEntityToEntityAssociationMixin"
-    class_name: ClassVar[str] = "chemical entity to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.ChemicalEntityToEntityAssociationMixin
-
-    subject: Union[dict, ChemicalEntityOrGeneOrGeneProduct] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, ChemicalEntityOrGeneOrGeneProduct):
-            self.subject = ChemicalEntityOrGeneOrGeneProduct()
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class DrugToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
-    """
-    An interaction between a drug and another entity
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["DrugToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:DrugToEntityAssociationMixin"
-    class_name: ClassVar[str] = "drug to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.DrugToEntityAssociationMixin
-
-    subject: Union[str, DrugId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, DrugId):
-            self.subject = DrugId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class CaseToEntityAssociationMixin(YAMLRoot):
-    """
-    An abstract association for use where the case is the subject
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["CaseToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:CaseToEntityAssociationMixin"
-    class_name: ClassVar[str] = "case to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.CaseToEntityAssociationMixin
-
-    subject: Union[str, CaseId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, CaseId):
-            self.subject = CaseId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -10068,11 +9928,6 @@ class GeneToPathwayAssociation(Association):
             self.MissingRequiredField("id")
         if not isinstance(self.id, GeneToPathwayAssociationId):
             self.id = GeneToPathwayAssociationId(self.id)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -11038,10 +10893,10 @@ class DrugToGeneAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.DrugToGeneAssociation
 
     id: Union[str, DrugToGeneAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, DrugId] = None
     object: Union[dict, GeneOrGeneProduct] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -11052,13 +10907,8 @@ class DrugToGeneAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if not isinstance(self.subject, DrugId):
+            self.subject = DrugId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -11069,41 +10919,6 @@ class DrugToGeneAssociation(Association):
         if not isinstance(self.category, list):
             self.category = [self.category] if self.category is not None else []
         self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
-
-
-@dataclass(repr=False)
-class MaterialSampleToEntityAssociationMixin(YAMLRoot):
-    """
-    An association between a material sample and something.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["MaterialSampleToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:MaterialSampleToEntityAssociationMixin"
-    class_name: ClassVar[str] = "material sample to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.MaterialSampleToEntityAssociationMixin
-
-    subject: Union[str, MaterialSampleId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, MaterialSampleId):
-            self.subject = MaterialSampleId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -11165,11 +10980,11 @@ class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.MaterialSampleToDiseaseOrPhenotypicFeatureAssociation
 
     id: Union[str, MaterialSampleToDiseaseOrPhenotypicFeatureAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, MaterialSampleId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
     subject_direction_qualifier: Optional[Union[str, "DirectionQualifierEnum"]] = None
@@ -11188,11 +11003,6 @@ class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(Association):
         if not isinstance(self.id, MaterialSampleToDiseaseOrPhenotypicFeatureAssociationId):
             self.id = MaterialSampleToDiseaseOrPhenotypicFeatureAssociationId(self.id)
 
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
         if not isinstance(self.predicate, URIorCURIE):
@@ -11202,6 +11012,11 @@ class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(Association):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
+
+        if self._is_empty(self.subject):
+            self.MissingRequiredField("subject")
+        if not isinstance(self.subject, MaterialSampleId):
+            self.subject = MaterialSampleId(self.subject)
 
         if self.frequency_qualifier is not None and not isinstance(self.frequency_qualifier, FrequencyValue):
             self.frequency_qualifier = FrequencyValue(self.frequency_qualifier)
@@ -11244,76 +11059,6 @@ class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(Association):
 
 
 @dataclass(repr=False)
-class DiseaseToEntityAssociationMixin(YAMLRoot):
-    """
-    A mixin applied to any association whose subject (source node) is a disease.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["DiseaseToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:DiseaseToEntityAssociationMixin"
-    class_name: ClassVar[str] = "disease to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.DiseaseToEntityAssociationMixin
-
-    subject: Union[str, DiseaseId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, DiseaseId):
-            self.subject = DiseaseId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class EntityToExposureEventAssociationMixin(YAMLRoot):
-    """
-    An association between some entity and an exposure event.
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["EntityToExposureEventAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:EntityToExposureEventAssociationMixin"
-    class_name: ClassVar[str] = "entity to exposure event association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.EntityToExposureEventAssociationMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, ExposureEventId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, ExposureEventId):
-            self.object = ExposureEventId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class DiseaseToExposureEventAssociation(Association):
     """
     An association between an exposure event and a disease.
@@ -11326,11 +11071,11 @@ class DiseaseToExposureEventAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.DiseaseToExposureEventAssociation
 
     id: Union[str, DiseaseToExposureEventAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, DiseaseId] = None
+    object: Union[str, ExposureEventId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -11340,58 +11085,18 @@ class DiseaseToExposureEventAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if not isinstance(self.subject, DiseaseId):
+            self.subject = DiseaseId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
+        if not isinstance(self.object, ExposureEventId):
+            self.object = ExposureEventId(self.object)
 
         super().__post_init__(**kwargs)
         if not isinstance(self.category, list):
             self.category = [self.category] if self.category is not None else []
         self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
-
-
-@dataclass(repr=False)
-class EntityToOutcomeAssociationMixin(YAMLRoot):
-    """
-    An association between some entity and an outcome
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["EntityToOutcomeAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:EntityToOutcomeAssociationMixin"
-    class_name: ClassVar[str] = "entity to outcome association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.EntityToOutcomeAssociationMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[dict, Outcome] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, Outcome):
-            self.object = Outcome()
-
-        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -11409,9 +11114,9 @@ class ExposureEventToOutcomeAssociation(Association):
     id: Union[str, ExposureEventToOutcomeAssociationId] = None
     subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    object: Union[dict, Outcome] = None
     population_context_qualifier: Optional[Union[str, PopulationOfIndividualOrganismsId]] = None
     temporal_context_qualifier: Optional[Union[str, TimeType]] = None
 
@@ -11421,20 +11126,10 @@ class ExposureEventToOutcomeAssociation(Association):
         if not isinstance(self.id, ExposureEventToOutcomeAssociationId):
             self.id = ExposureEventToOutcomeAssociationId(self.id)
 
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
+        if not isinstance(self.object, Outcome):
+            self.object = Outcome()
 
         if self.population_context_qualifier is not None and not isinstance(self.population_context_qualifier, PopulationOfIndividualOrganismsId):
             self.population_context_qualifier = PopulationOfIndividualOrganismsId(self.population_context_qualifier)
@@ -11773,38 +11468,6 @@ class InformationContentEntityToNamedThingAssociation(Association):
 
 
 @dataclass(repr=False)
-class DiseaseOrPhenotypicFeatureToEntityAssociationMixin(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["DiseaseOrPhenotypicFeatureToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:DiseaseOrPhenotypicFeatureToEntityAssociationMixin"
-    class_name: ClassVar[str] = "disease or phenotypic feature to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.DiseaseOrPhenotypicFeatureToEntityAssociationMixin
-
-    subject: Union[str, DiseaseOrPhenotypicFeatureId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, DiseaseOrPhenotypicFeatureId):
-            self.subject = DiseaseOrPhenotypicFeatureId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class DiseaseOrPhenotypicFeatureToLocationAssociation(Association):
     """
     An association between either a disease or a phenotypic feature and an anatomical entity, where the
@@ -11818,10 +11481,10 @@ class DiseaseOrPhenotypicFeatureToLocationAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.DiseaseOrPhenotypicFeatureToLocationAssociation
 
     id: Union[str, DiseaseOrPhenotypicFeatureToLocationAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, DiseaseOrPhenotypicFeatureId] = None
     object: Union[str, AnatomicalEntityId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -11832,13 +11495,8 @@ class DiseaseOrPhenotypicFeatureToLocationAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if not isinstance(self.subject, DiseaseOrPhenotypicFeatureId):
+            self.subject = DiseaseOrPhenotypicFeatureId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -11864,9 +11522,9 @@ class DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation
 
     id: Union[str, DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, DiseaseOrPhenotypicFeatureId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, GeneticInheritanceId] = None
 
@@ -11878,8 +11536,8 @@ class DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, DiseaseOrPhenotypicFeatureId):
+            self.subject = DiseaseOrPhenotypicFeatureId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -12031,38 +11689,6 @@ class EntityToDiseaseAssociationMixin(EntityToDiseaseOrPhenotypicFeatureAssociat
             self.MissingRequiredField("object")
         if not isinstance(self.object, DiseaseId):
             self.object = DiseaseId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class GenotypeToEntityAssociationMixin(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["GenotypeToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:GenotypeToEntityAssociationMixin"
-    class_name: ClassVar[str] = "genotype to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.GenotypeToEntityAssociationMixin
-
-    subject: Union[str, GenotypeId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, GenotypeId):
-            self.subject = GenotypeId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
 
         super().__post_init__(**kwargs)
 
@@ -12485,11 +12111,11 @@ class CaseToPhenotypicFeatureAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.CaseToPhenotypicFeatureAssociation
 
     id: Union[str, CaseToPhenotypicFeatureAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, CaseId] = None
     negated: Optional[Union[bool, Bool]] = None
     onset_qualifier: Optional[Union[str, OnsetId]] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
@@ -12511,11 +12137,6 @@ class CaseToPhenotypicFeatureAssociation(Association):
         if not isinstance(self.id, CaseToPhenotypicFeatureAssociationId):
             self.id = CaseToPhenotypicFeatureAssociationId(self.id)
 
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
         if not isinstance(self.predicate, URIorCURIE):
@@ -12525,6 +12146,11 @@ class CaseToPhenotypicFeatureAssociation(Association):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
+
+        if self._is_empty(self.subject):
+            self.MissingRequiredField("subject")
+        if not isinstance(self.subject, CaseId):
+            self.subject = CaseId(self.subject)
 
         if self.negated is not None and not isinstance(self.negated, Bool):
             self.negated = Bool(self.negated)
@@ -12590,7 +12216,7 @@ class CaseToDiseaseAssociation(Association):
     id: Union[str, CaseToDiseaseAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, CaseId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, DiseaseId] = None
     onset_qualifier: Optional[Union[str, OnsetId]] = None
@@ -12603,8 +12229,8 @@ class CaseToDiseaseAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, CaseId):
+            self.subject = CaseId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -12640,7 +12266,7 @@ class CaseToVariantAssociation(Association):
     id: Union[str, CaseToVariantAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, CaseId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, SequenceVariantId] = None
     has_zygosity: Optional[Union[str, ZygosityId]] = None
@@ -12653,8 +12279,8 @@ class CaseToVariantAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, CaseId):
+            self.subject = CaseId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -12690,7 +12316,7 @@ class CaseToGeneAssociation(Association):
     id: Union[str, CaseToGeneAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, CaseId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[dict, GeneOrGeneProduct] = None
 
@@ -12702,8 +12328,8 @@ class CaseToGeneAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, CaseId):
+            self.subject = CaseId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -12815,70 +12441,6 @@ class BehaviorToBehavioralFeatureAssociation(Association):
         if not isinstance(self.category, list):
             self.category = [self.category] if self.category is not None else []
         self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
-
-
-@dataclass(repr=False)
-class GeneToEntityAssociationMixin(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["GeneToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:GeneToEntityAssociationMixin"
-    class_name: ClassVar[str] = "gene to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.GeneToEntityAssociationMixin
-
-    subject: Union[dict, GeneOrGeneProduct] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, GeneOrGeneProduct):
-            self.subject = GeneOrGeneProduct(**as_dict(self.subject))
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
-class VariantToEntityAssociationMixin(YAMLRoot):
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["VariantToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:VariantToEntityAssociationMixin"
-    class_name: ClassVar[str] = "variant to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.VariantToEntityAssociationMixin
-
-    subject: Union[str, SequenceVariantId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, SequenceVariantId):
-            self.subject = SequenceVariantId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
@@ -13123,11 +12685,6 @@ class CausalGeneToDiseaseAssociation(Association):
             self.MissingRequiredField("id")
         if not isinstance(self.id, CausalGeneToDiseaseAssociationId):
             self.id = CausalGeneToDiseaseAssociationId(self.id)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -13462,9 +13019,9 @@ class VariantToGeneAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.VariantToGeneAssociation
 
     id: Union[str, VariantToGeneAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, SequenceVariantId] = None
     object: Union[str, GeneId] = None
     predicate: Union[str, URIorCURIE] = None
 
@@ -13476,8 +13033,8 @@ class VariantToGeneAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, SequenceVariantId):
+            self.subject = SequenceVariantId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -13508,9 +13065,9 @@ class VariantToGeneExpressionAssociation(VariantToGeneAssociation):
     class_model_uri: ClassVar[URIRef] = BIOLINK.VariantToGeneExpressionAssociation
 
     id: Union[str, VariantToGeneExpressionAssociationId] = None
-    subject: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    subject: Union[str, SequenceVariantId] = None
     object: Union[str, GeneId] = None
     predicate: Union[str, URIorCURIE] = None
     quantifier_qualifier: Optional[Union[str, OntologyClassId]] = None
@@ -13771,7 +13328,7 @@ class VariantToDiseaseAssociation(Association):
     id: Union[str, VariantToDiseaseAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, SequenceVariantId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
@@ -13794,8 +13351,8 @@ class VariantToDiseaseAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, SequenceVariantId):
+            self.subject = SequenceVariantId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -13863,7 +13420,7 @@ class GenotypeToDiseaseAssociation(Association):
     id: Union[str, GenotypeToDiseaseAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[str, NamedThingId] = None
+    subject: Union[str, GenotypeId] = None
     predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
@@ -13886,8 +13443,8 @@ class GenotypeToDiseaseAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
+        if not isinstance(self.subject, GenotypeId):
+            self.subject = GenotypeId(self.subject)
 
         if self._is_empty(self.predicate):
             self.MissingRequiredField("predicate")
@@ -13940,43 +13497,6 @@ class GenotypeToDiseaseAssociation(Association):
 
 
 @dataclass(repr=False)
-class ModelToDiseaseAssociationMixin(YAMLRoot):
-    """
-    This mixin is used for any association class for which the subject (source node) plays the role of a 'model', in
-    that it recapitulates some features of the disease in a way that is useful for studying the disease outside a
-    patient carrying the disease
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["ModelToDiseaseAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:ModelToDiseaseAssociationMixin"
-    class_name: ClassVar[str] = "model to disease association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.ModelToDiseaseAssociationMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class GeneAsAModelOfDiseaseAssociation(GeneToDiseaseAssociation):
     """
     An association in which a gene (e.g., a model-organism ortholog of a known disease gene) serves as a model of a
@@ -14010,6 +13530,11 @@ class GeneAsAModelOfDiseaseAssociation(GeneToDiseaseAssociation):
             self.MissingRequiredField("id")
         if not isinstance(self.id, GeneAsAModelOfDiseaseAssociationId):
             self.id = GeneAsAModelOfDiseaseAssociationId(self.id)
+
+        if self._is_empty(self.predicate):
+            self.MissingRequiredField("predicate")
+        if not isinstance(self.predicate, GeneToDiseasePredicateEnum):
+            self.predicate = GeneToDiseasePredicateEnum(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -14066,8 +13591,8 @@ class VariantAsAModelOfDiseaseAssociation(VariantToDiseaseAssociation):
     id: Union[str, VariantAsAModelOfDiseaseAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
+    predicate: Union[str, URIorCURIE] = None
     subject: Union[str, SequenceVariantId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
@@ -14086,6 +13611,11 @@ class VariantAsAModelOfDiseaseAssociation(VariantToDiseaseAssociation):
             self.MissingRequiredField("id")
         if not isinstance(self.id, VariantAsAModelOfDiseaseAssociationId):
             self.id = VariantAsAModelOfDiseaseAssociationId(self.id)
+
+        if self._is_empty(self.predicate):
+            self.MissingRequiredField("predicate")
+        if not isinstance(self.predicate, URIorCURIE):
+            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -14148,8 +13678,8 @@ class GenotypeAsAModelOfDiseaseAssociation(GenotypeToDiseaseAssociation):
     id: Union[str, GenotypeAsAModelOfDiseaseAssociationId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
+    predicate: Union[str, URIorCURIE] = None
     subject: Union[str, GenotypeId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
@@ -14168,6 +13698,11 @@ class GenotypeAsAModelOfDiseaseAssociation(GenotypeToDiseaseAssociation):
             self.MissingRequiredField("id")
         if not isinstance(self.id, GenotypeAsAModelOfDiseaseAssociationId):
             self.id = GenotypeAsAModelOfDiseaseAssociationId(self.id)
+
+        if self._is_empty(self.predicate):
+            self.MissingRequiredField("predicate")
+        if not isinstance(self.predicate, URIorCURIE):
+            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -14228,10 +13763,10 @@ class CellLineAsAModelOfDiseaseAssociation(CellLineToDiseaseOrPhenotypicFeatureA
     class_model_uri: ClassVar[URIRef] = BIOLINK.CellLineAsAModelOfDiseaseAssociation
 
     id: Union[str, CellLineAsAModelOfDiseaseAssociationId] = None
-    predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    predicate: Union[str, URIorCURIE] = None
     subject: Union[str, CellLineId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
@@ -14251,15 +13786,15 @@ class CellLineAsAModelOfDiseaseAssociation(CellLineToDiseaseOrPhenotypicFeatureA
         if not isinstance(self.id, CellLineAsAModelOfDiseaseAssociationId):
             self.id = CellLineAsAModelOfDiseaseAssociationId(self.id)
 
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
+
+        if self._is_empty(self.predicate):
+            self.MissingRequiredField("predicate")
+        if not isinstance(self.predicate, URIorCURIE):
+            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -14320,10 +13855,10 @@ class OrganismalEntityAsAModelOfDiseaseAssociation(Association):
     class_model_uri: ClassVar[URIRef] = BIOLINK.OrganismalEntityAsAModelOfDiseaseAssociation
 
     id: Union[str, OrganismalEntityAsAModelOfDiseaseAssociationId] = None
-    predicate: Union[str, URIorCURIE] = None
     object: Union[str, NamedThingId] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
+    predicate: Union[str, URIorCURIE] = None
     subject: Union[str, OrganismalEntityId] = None
     frequency_qualifier: Optional[Union[str, FrequencyValue]] = None
     subject_aspect_qualifier: Optional[Union[str, "GeneOrGeneProductOrChemicalEntityAspectEnum"]] = None
@@ -14343,15 +13878,15 @@ class OrganismalEntityAsAModelOfDiseaseAssociation(Association):
         if not isinstance(self.id, OrganismalEntityAsAModelOfDiseaseAssociationId):
             self.id = OrganismalEntityAsAModelOfDiseaseAssociationId(self.id)
 
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
         if not isinstance(self.object, NamedThingId):
             self.object = NamedThingId(self.object)
+
+        if self._is_empty(self.predicate):
+            self.MissingRequiredField("predicate")
+        if not isinstance(self.predicate, URIorCURIE):
+            self.predicate = URIorCURIE(self.predicate)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
@@ -14671,45 +14206,6 @@ class FunctionalAssociation(Association):
 
 
 @dataclass(repr=False)
-class MacromolecularMachineToEntityAssociationMixin(YAMLRoot):
-    """
-    an association which has a macromolecular machine mixin as a subject
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["MacromolecularMachineToEntityAssociationMixin"]
-    class_class_curie: ClassVar[str] = "biolink:MacromolecularMachineToEntityAssociationMixin"
-    class_name: ClassVar[str] = "macromolecular machine to entity association mixin"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.MacromolecularMachineToEntityAssociationMixin
-
-    subject: Union[str, NamedThingId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-    species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, NamedThingId):
-            self.subject = NamedThingId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        if self.species_context_qualifier is not None and not isinstance(self.species_context_qualifier, OrganismTaxonId):
-            self.species_context_qualifier = OrganismTaxonId(self.species_context_qualifier)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class MacromolecularMachineToMolecularActivityAssociation(FunctionalAssociation):
     """
     A functional association between a macromolecular machine (gene, gene product or complex) and a molecular activity
@@ -14737,10 +14233,10 @@ class MacromolecularMachineToMolecularActivityAssociation(FunctionalAssociation)
         if not isinstance(self.id, MacromolecularMachineToMolecularActivityAssociationId):
             self.id = MacromolecularMachineToMolecularActivityAssociationId(self.id)
 
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if self._is_empty(self.subject):
+            self.MissingRequiredField("subject")
+        if not isinstance(self.subject, MacromolecularMachineMixin):
+            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -14784,10 +14280,10 @@ class MacromolecularMachineToBiologicalProcessAssociation(FunctionalAssociation)
         if not isinstance(self.id, MacromolecularMachineToBiologicalProcessAssociationId):
             self.id = MacromolecularMachineToBiologicalProcessAssociationId(self.id)
 
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if self._is_empty(self.subject):
+            self.MissingRequiredField("subject")
+        if not isinstance(self.subject, MacromolecularMachineMixin):
+            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -14831,10 +14327,10 @@ class MacromolecularMachineToCellularComponentAssociation(FunctionalAssociation)
         if not isinstance(self.id, MacromolecularMachineToCellularComponentAssociationId):
             self.id = MacromolecularMachineToCellularComponentAssociationId(self.id)
 
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
+        if self._is_empty(self.subject):
+            self.MissingRequiredField("subject")
+        if not isinstance(self.subject, MacromolecularMachineMixin):
+            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -15825,41 +15321,6 @@ class BiologicalProcessOrActivityToAnatomicalEntityAssociation(Association):
 
 
 @dataclass(repr=False)
-class OrganismTaxonToEntityAssociation(YAMLRoot):
-    """
-    An association between an organism taxon and another entity
-    """
-    _inherited_slots: ClassVar[list[str]] = []
-
-    class_class_uri: ClassVar[URIRef] = BIOLINK["OrganismTaxonToEntityAssociation"]
-    class_class_curie: ClassVar[str] = "biolink:OrganismTaxonToEntityAssociation"
-    class_name: ClassVar[str] = "organism taxon to entity association"
-    class_model_uri: ClassVar[URIRef] = BIOLINK.OrganismTaxonToEntityAssociation
-
-    subject: Union[str, OrganismTaxonId] = None
-    predicate: Union[str, URIorCURIE] = None
-    object: Union[str, NamedThingId] = None
-
-    def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.subject):
-            self.MissingRequiredField("subject")
-        if not isinstance(self.subject, OrganismTaxonId):
-            self.subject = OrganismTaxonId(self.subject)
-
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
-        if self._is_empty(self.object):
-            self.MissingRequiredField("object")
-        if not isinstance(self.object, NamedThingId):
-            self.object = NamedThingId(self.object)
-
-        super().__post_init__(**kwargs)
-
-
-@dataclass(repr=False)
 class OrganismTaxonToOrganismTaxonAssociation(Association):
     """
     A relationship between two organism taxon nodes
@@ -15879,11 +15340,6 @@ class OrganismTaxonToOrganismTaxonAssociation(Association):
     object: Union[str, OrganismTaxonId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.predicate):
-            self.MissingRequiredField("predicate")
-        if not isinstance(self.predicate, URIorCURIE):
-            self.predicate = URIorCURIE(self.predicate)
-
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
         if not isinstance(self.subject, OrganismTaxonId):
@@ -19181,20 +18637,8 @@ slots.pairwise_molecular_interaction_predicate = Slot(uri=RDF.predicate, name="p
 slots.pairwise_molecular_interaction_object = Slot(uri=RDF.object, name="pairwise molecular interaction_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.pairwise_molecular_interaction_object, domain=PairwiseMolecularInteraction, range=Union[str, MolecularEntityId])
 
-slots.cell_line_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="cell line to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.cell_line_to_entity_association_mixin_subject, domain=None, range=Union[str, CellLineId])
-
 slots.cell_line_to_disease_or_phenotypic_feature_association_subject = Slot(uri=RDF.subject, name="cell line to disease or phenotypic feature association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.cell_line_to_disease_or_phenotypic_feature_association_subject, domain=CellLineToDiseaseOrPhenotypicFeatureAssociation, range=Union[str, DiseaseOrPhenotypicFeatureId])
-
-slots.chemical_entity_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="chemical entity to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.chemical_entity_to_entity_association_mixin_subject, domain=None, range=Union[dict, ChemicalEntityOrGeneOrGeneProduct])
-
-slots.drug_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="drug to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.drug_to_entity_association_mixin_subject, domain=None, range=Union[str, DrugId])
-
-slots.case_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="case to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.case_to_entity_association_mixin_subject, domain=None, range=Union[str, CaseId])
+                   model_uri=BIOLINK.cell_line_to_disease_or_phenotypic_feature_association_subject, domain=CellLineToDiseaseOrPhenotypicFeatureAssociation, range=Union[str, CellLineId])
 
 slots.chemical_entity_to_chemical_entity_association_object = Slot(uri=RDF.object, name="chemical entity to chemical entity association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.chemical_entity_to_chemical_entity_association_object, domain=ChemicalEntityToChemicalEntityAssociation, range=Union[str, ChemicalEntityId])
@@ -19508,11 +18952,11 @@ slots.gene_affects_chemical_association_anatomical_context_qualifier = Slot(uri=
 slots.gene_affects_chemical_association_species_context_qualifier = Slot(uri=BIOLINK.species_context_qualifier, name="gene affects chemical association_species context qualifier", curie=BIOLINK.curie('species_context_qualifier'),
                    model_uri=BIOLINK.gene_affects_chemical_association_species_context_qualifier, domain=GeneAffectsChemicalAssociation, range=Optional[Union[str, OrganismTaxonId]])
 
+slots.drug_to_gene_association_subject = Slot(uri=RDF.subject, name="drug to gene association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.drug_to_gene_association_subject, domain=DrugToGeneAssociation, range=Union[str, DrugId])
+
 slots.drug_to_gene_association_object = Slot(uri=RDF.object, name="drug to gene association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.drug_to_gene_association_object, domain=DrugToGeneAssociation, range=Union[dict, GeneOrGeneProduct])
-
-slots.material_sample_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="material sample to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.material_sample_to_entity_association_mixin_subject, domain=None, range=Union[str, MaterialSampleId])
 
 slots.material_sample_derivation_association_subject = Slot(uri=RDF.subject, name="material sample derivation association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.material_sample_derivation_association_subject, domain=MaterialSampleDerivationAssociation, range=Union[str, MaterialSampleId])
@@ -19523,14 +18967,17 @@ slots.material_sample_derivation_association_object = Slot(uri=RDF.object, name=
 slots.material_sample_derivation_association_predicate = Slot(uri=RDF.predicate, name="material sample derivation association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.material_sample_derivation_association_predicate, domain=MaterialSampleDerivationAssociation, range=Union[str, URIorCURIE])
 
-slots.disease_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="disease to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.disease_to_entity_association_mixin_subject, domain=None, range=Union[str, DiseaseId])
+slots.material_sample_to_disease_or_phenotypic_feature_association_subject = Slot(uri=RDF.subject, name="material sample to disease or phenotypic feature association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.material_sample_to_disease_or_phenotypic_feature_association_subject, domain=MaterialSampleToDiseaseOrPhenotypicFeatureAssociation, range=Union[str, MaterialSampleId])
 
-slots.entity_to_exposure_event_association_mixin_object = Slot(uri=RDF.object, name="entity to exposure event association mixin_object", curie=RDF.curie('object'),
-                   model_uri=BIOLINK.entity_to_exposure_event_association_mixin_object, domain=None, range=Union[str, ExposureEventId])
+slots.disease_to_exposure_event_association_subject = Slot(uri=RDF.subject, name="disease to exposure event association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.disease_to_exposure_event_association_subject, domain=DiseaseToExposureEventAssociation, range=Union[str, DiseaseId])
 
-slots.entity_to_outcome_association_mixin_object = Slot(uri=RDF.object, name="entity to outcome association mixin_object", curie=RDF.curie('object'),
-                   model_uri=BIOLINK.entity_to_outcome_association_mixin_object, domain=None, range=Union[dict, Outcome])
+slots.disease_to_exposure_event_association_object = Slot(uri=RDF.object, name="disease to exposure event association_object", curie=RDF.curie('object'),
+                   model_uri=BIOLINK.disease_to_exposure_event_association_object, domain=DiseaseToExposureEventAssociation, range=Union[str, ExposureEventId])
+
+slots.exposure_event_to_outcome_association_object = Slot(uri=RDF.object, name="exposure event to outcome association_object", curie=RDF.curie('object'),
+                   model_uri=BIOLINK.exposure_event_to_outcome_association_object, domain=ExposureEventToOutcomeAssociation, range=Union[dict, Outcome])
 
 slots.entity_to_phenotypic_feature_association_mixin_object = Slot(uri=RDF.object, name="entity to phenotypic feature association mixin_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.entity_to_phenotypic_feature_association_mixin_object, domain=None, range=Union[str, PhenotypicFeatureId])
@@ -19550,11 +18997,14 @@ slots.information_content_entity_to_named_thing_association_predicate = Slot(uri
 slots.entity_to_disease_association_mixin_object = Slot(uri=RDF.object, name="entity to disease association mixin_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.entity_to_disease_association_mixin_object, domain=None, range=Union[str, DiseaseId])
 
-slots.disease_or_phenotypic_feature_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="disease or phenotypic feature to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.disease_or_phenotypic_feature_to_entity_association_mixin_subject, domain=None, range=Union[str, DiseaseOrPhenotypicFeatureId])
+slots.disease_or_phenotypic_feature_to_location_association_subject = Slot(uri=RDF.subject, name="disease or phenotypic feature to location association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.disease_or_phenotypic_feature_to_location_association_subject, domain=DiseaseOrPhenotypicFeatureToLocationAssociation, range=Union[str, DiseaseOrPhenotypicFeatureId])
 
 slots.disease_or_phenotypic_feature_to_location_association_object = Slot(uri=RDF.object, name="disease or phenotypic feature to location association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.disease_or_phenotypic_feature_to_location_association_object, domain=DiseaseOrPhenotypicFeatureToLocationAssociation, range=Union[str, AnatomicalEntityId])
+
+slots.disease_or_phenotypic_feature_to_genetic_inheritance_association_subject = Slot(uri=RDF.subject, name="disease or phenotypic feature to genetic inheritance association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.disease_or_phenotypic_feature_to_genetic_inheritance_association_subject, domain=DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation, range=Union[str, DiseaseOrPhenotypicFeatureId])
 
 slots.disease_or_phenotypic_feature_to_genetic_inheritance_association_predicate = Slot(uri=RDF.predicate, name="disease or phenotypic feature to genetic inheritance association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.disease_or_phenotypic_feature_to_genetic_inheritance_association_predicate, domain=DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation, range=Union[str, URIorCURIE])
@@ -19564,9 +19014,6 @@ slots.disease_or_phenotypic_feature_to_genetic_inheritance_association_object = 
 
 slots.entity_to_disease_or_phenotypic_feature_association_mixin_object = Slot(uri=RDF.object, name="entity to disease or phenotypic feature association mixin_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.entity_to_disease_or_phenotypic_feature_association_mixin_object, domain=None, range=Union[str, DiseaseOrPhenotypicFeatureId])
-
-slots.genotype_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="genotype to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.genotype_to_entity_association_mixin_subject, domain=None, range=Union[str, GenotypeId])
 
 slots.genotype_to_phenotypic_feature_association_predicate = Slot(uri=RDF.predicate, name="genotype to phenotypic feature association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.genotype_to_phenotypic_feature_association_predicate, domain=GenotypeToPhenotypicFeatureAssociation, range=Union[str, URIorCURIE])
@@ -19592,14 +19039,26 @@ slots.disease_to_disease_association_object = Slot(uri=RDF.object, name="disease
 slots.disease_to_disease_association_predicate = Slot(uri=RDF.predicate, name="disease to disease association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.disease_to_disease_association_predicate, domain=DiseaseToDiseaseAssociation, range=Union[str, URIorCURIE])
 
+slots.case_to_phenotypic_feature_association_subject = Slot(uri=RDF.subject, name="case to phenotypic feature association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.case_to_phenotypic_feature_association_subject, domain=CaseToPhenotypicFeatureAssociation, range=Union[str, CaseId])
+
+slots.case_to_disease_association_subject = Slot(uri=RDF.subject, name="case to disease association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.case_to_disease_association_subject, domain=CaseToDiseaseAssociation, range=Union[str, CaseId])
+
 slots.case_to_disease_association_object = Slot(uri=RDF.object, name="case to disease association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.case_to_disease_association_object, domain=CaseToDiseaseAssociation, range=Union[str, DiseaseId])
+
+slots.case_to_variant_association_subject = Slot(uri=RDF.subject, name="case to variant association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.case_to_variant_association_subject, domain=CaseToVariantAssociation, range=Union[str, CaseId])
 
 slots.case_to_variant_association_object = Slot(uri=RDF.object, name="case to variant association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.case_to_variant_association_object, domain=CaseToVariantAssociation, range=Union[str, SequenceVariantId])
 
 slots.case_to_variant_association_has_zygosity = Slot(uri=BIOLINK.has_zygosity, name="case to variant association_has zygosity", curie=BIOLINK.curie('has_zygosity'),
                    model_uri=BIOLINK.case_to_variant_association_has_zygosity, domain=CaseToVariantAssociation, range=Optional[Union[str, ZygosityId]])
+
+slots.case_to_gene_association_subject = Slot(uri=RDF.subject, name="case to gene association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.case_to_gene_association_subject, domain=CaseToGeneAssociation, range=Union[str, CaseId])
 
 slots.case_to_gene_association_object = Slot(uri=RDF.object, name="case to gene association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.case_to_gene_association_object, domain=CaseToGeneAssociation, range=Union[dict, GeneOrGeneProduct])
@@ -19609,12 +19068,6 @@ slots.behavior_to_behavioral_feature_association_subject = Slot(uri=RDF.subject,
 
 slots.behavior_to_behavioral_feature_association_object = Slot(uri=RDF.object, name="behavior to behavioral feature association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.behavior_to_behavioral_feature_association_object, domain=BehaviorToBehavioralFeatureAssociation, range=Union[str, BehavioralFeatureId])
-
-slots.gene_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="gene to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.gene_to_entity_association_mixin_subject, domain=None, range=Union[dict, GeneOrGeneProduct])
-
-slots.variant_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="variant to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.variant_to_entity_association_mixin_subject, domain=None, range=Union[str, SequenceVariantId])
 
 slots.gene_to_phenotypic_feature_association_subject = Slot(uri=RDF.subject, name="gene to phenotypic feature association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.gene_to_phenotypic_feature_association_subject, domain=GeneToPhenotypicFeatureAssociation, range=Union[dict, GeneOrGeneProduct])
@@ -19676,6 +19129,9 @@ slots.druggable_gene_to_disease_association_predicate = Slot(uri=RDF.predicate, 
 slots.phenotypic_feature_to_disease_association_predicate = Slot(uri=RDF.predicate, name="phenotypic feature to disease association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.phenotypic_feature_to_disease_association_predicate, domain=PhenotypicFeatureToDiseaseAssociation, range=Union[str, URIorCURIE])
 
+slots.variant_to_gene_association_subject = Slot(uri=RDF.subject, name="variant to gene association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.variant_to_gene_association_subject, domain=VariantToGeneAssociation, range=Union[str, SequenceVariantId])
+
 slots.variant_to_gene_association_object = Slot(uri=RDF.object, name="variant to gene association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.variant_to_gene_association_object, domain=VariantToGeneAssociation, range=Union[str, GeneId])
 
@@ -19713,7 +19169,7 @@ slots.variant_to_phenotypic_feature_association_subject = Slot(uri=RDF.subject, 
                    model_uri=BIOLINK.variant_to_phenotypic_feature_association_subject, domain=VariantToPhenotypicFeatureAssociation, range=Union[str, SequenceVariantId])
 
 slots.variant_to_disease_association_subject = Slot(uri=RDF.subject, name="variant to disease association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.variant_to_disease_association_subject, domain=VariantToDiseaseAssociation, range=Union[str, NamedThingId])
+                   model_uri=BIOLINK.variant_to_disease_association_subject, domain=VariantToDiseaseAssociation, range=Union[str, SequenceVariantId])
 
 slots.variant_to_disease_association_predicate = Slot(uri=RDF.predicate, name="variant to disease association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.variant_to_disease_association_predicate, domain=VariantToDiseaseAssociation, range=Union[str, URIorCURIE])
@@ -19722,7 +19178,7 @@ slots.variant_to_disease_association_object = Slot(uri=RDF.object, name="variant
                    model_uri=BIOLINK.variant_to_disease_association_object, domain=VariantToDiseaseAssociation, range=Union[str, NamedThingId])
 
 slots.genotype_to_disease_association_subject = Slot(uri=RDF.subject, name="genotype to disease association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.genotype_to_disease_association_subject, domain=GenotypeToDiseaseAssociation, range=Union[str, NamedThingId])
+                   model_uri=BIOLINK.genotype_to_disease_association_subject, domain=GenotypeToDiseaseAssociation, range=Union[str, GenotypeId])
 
 slots.genotype_to_disease_association_predicate = Slot(uri=RDF.predicate, name="genotype to disease association_predicate", curie=RDF.curie('predicate'),
                    model_uri=BIOLINK.genotype_to_disease_association_predicate, domain=GenotypeToDiseaseAssociation, range=Union[str, URIorCURIE])
@@ -19730,23 +19186,32 @@ slots.genotype_to_disease_association_predicate = Slot(uri=RDF.predicate, name="
 slots.genotype_to_disease_association_object = Slot(uri=RDF.object, name="genotype to disease association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.genotype_to_disease_association_object, domain=GenotypeToDiseaseAssociation, range=Union[str, NamedThingId])
 
-slots.model_to_disease_association_mixin_subject = Slot(uri=RDF.subject, name="model to disease association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.model_to_disease_association_mixin_subject, domain=None, range=Union[str, NamedThingId])
-
-slots.model_to_disease_association_mixin_predicate = Slot(uri=RDF.predicate, name="model to disease association mixin_predicate", curie=RDF.curie('predicate'),
-                   model_uri=BIOLINK.model_to_disease_association_mixin_predicate, domain=None, range=Union[str, URIorCURIE])
+slots.gene_as_a_model_of_disease_association_predicate = Slot(uri=RDF.predicate, name="gene as a model of disease association_predicate", curie=RDF.curie('predicate'),
+                   model_uri=BIOLINK.gene_as_a_model_of_disease_association_predicate, domain=GeneAsAModelOfDiseaseAssociation, range=Union[str, "GeneToDiseasePredicateEnum"])
 
 slots.gene_as_a_model_of_disease_association_subject = Slot(uri=RDF.subject, name="gene as a model of disease association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.gene_as_a_model_of_disease_association_subject, domain=GeneAsAModelOfDiseaseAssociation, range=Union[dict, GeneOrGeneProduct])
 
+slots.variant_as_a_model_of_disease_association_predicate = Slot(uri=RDF.predicate, name="variant as a model of disease association_predicate", curie=RDF.curie('predicate'),
+                   model_uri=BIOLINK.variant_as_a_model_of_disease_association_predicate, domain=VariantAsAModelOfDiseaseAssociation, range=Union[str, URIorCURIE])
+
 slots.variant_as_a_model_of_disease_association_subject = Slot(uri=RDF.subject, name="variant as a model of disease association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.variant_as_a_model_of_disease_association_subject, domain=VariantAsAModelOfDiseaseAssociation, range=Union[str, SequenceVariantId])
+
+slots.genotype_as_a_model_of_disease_association_predicate = Slot(uri=RDF.predicate, name="genotype as a model of disease association_predicate", curie=RDF.curie('predicate'),
+                   model_uri=BIOLINK.genotype_as_a_model_of_disease_association_predicate, domain=GenotypeAsAModelOfDiseaseAssociation, range=Union[str, URIorCURIE])
 
 slots.genotype_as_a_model_of_disease_association_subject = Slot(uri=RDF.subject, name="genotype as a model of disease association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.genotype_as_a_model_of_disease_association_subject, domain=GenotypeAsAModelOfDiseaseAssociation, range=Union[str, GenotypeId])
 
+slots.cell_line_as_a_model_of_disease_association_predicate = Slot(uri=RDF.predicate, name="cell line as a model of disease association_predicate", curie=RDF.curie('predicate'),
+                   model_uri=BIOLINK.cell_line_as_a_model_of_disease_association_predicate, domain=CellLineAsAModelOfDiseaseAssociation, range=Union[str, URIorCURIE])
+
 slots.cell_line_as_a_model_of_disease_association_subject = Slot(uri=RDF.subject, name="cell line as a model of disease association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.cell_line_as_a_model_of_disease_association_subject, domain=CellLineAsAModelOfDiseaseAssociation, range=Union[str, CellLineId])
+
+slots.organismal_entity_as_a_model_of_disease_association_predicate = Slot(uri=RDF.predicate, name="organismal entity as a model of disease association_predicate", curie=RDF.curie('predicate'),
+                   model_uri=BIOLINK.organismal_entity_as_a_model_of_disease_association_predicate, domain=OrganismalEntityAsAModelOfDiseaseAssociation, range=Union[str, URIorCURIE])
 
 slots.organismal_entity_as_a_model_of_disease_association_subject = Slot(uri=RDF.subject, name="organismal entity as a model of disease association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.organismal_entity_as_a_model_of_disease_association_subject, domain=OrganismalEntityAsAModelOfDiseaseAssociation, range=Union[str, OrganismalEntityId])
@@ -19799,14 +19264,20 @@ slots.functional_association_subject = Slot(uri=RDF.subject, name="functional as
 slots.functional_association_object = Slot(uri=RDF.object, name="functional association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.functional_association_object, domain=FunctionalAssociation, range=Union[str, OntologyClassId])
 
-slots.macromolecular_machine_to_entity_association_mixin_subject = Slot(uri=RDF.subject, name="macromolecular machine to entity association mixin_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.macromolecular_machine_to_entity_association_mixin_subject, domain=None, range=Union[str, NamedThingId])
+slots.macromolecular_machine_to_molecular_activity_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to molecular activity association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.macromolecular_machine_to_molecular_activity_association_subject, domain=MacromolecularMachineToMolecularActivityAssociation, range=Union[dict, MacromolecularMachineMixin])
 
 slots.macromolecular_machine_to_molecular_activity_association_object = Slot(uri=RDF.object, name="macromolecular machine to molecular activity association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_molecular_activity_association_object, domain=MacromolecularMachineToMolecularActivityAssociation, range=Union[str, MolecularActivityId])
 
+slots.macromolecular_machine_to_biological_process_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to biological process association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.macromolecular_machine_to_biological_process_association_subject, domain=MacromolecularMachineToBiologicalProcessAssociation, range=Union[dict, MacromolecularMachineMixin])
+
 slots.macromolecular_machine_to_biological_process_association_object = Slot(uri=RDF.object, name="macromolecular machine to biological process association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_biological_process_association_object, domain=MacromolecularMachineToBiologicalProcessAssociation, range=Union[str, BiologicalProcessId])
+
+slots.macromolecular_machine_to_cellular_component_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to cellular component association_subject", curie=RDF.curie('subject'),
+                   model_uri=BIOLINK.macromolecular_machine_to_cellular_component_association_subject, domain=MacromolecularMachineToCellularComponentAssociation, range=Union[dict, MacromolecularMachineMixin])
 
 slots.macromolecular_machine_to_cellular_component_association_object = Slot(uri=RDF.object, name="macromolecular machine to cellular component association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_cellular_component_association_object, domain=MacromolecularMachineToCellularComponentAssociation, range=Union[str, CellularComponentId])
@@ -19927,9 +19398,6 @@ slots.biological_process_or_activity_to_anatomical_entity_association_subject = 
 
 slots.biological_process_or_activity_to_anatomical_entity_association_object = Slot(uri=RDF.object, name="biological process or activity to anatomical entity association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.biological_process_or_activity_to_anatomical_entity_association_object, domain=BiologicalProcessOrActivityToAnatomicalEntityAssociation, range=Union[str, AnatomicalEntityId])
-
-slots.organism_taxon_to_entity_association_subject = Slot(uri=RDF.subject, name="organism taxon to entity association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.organism_taxon_to_entity_association_subject, domain=None, range=Union[str, OrganismTaxonId])
 
 slots.organism_taxon_to_organism_taxon_association_subject = Slot(uri=RDF.subject, name="organism taxon to organism taxon association_subject", curie=RDF.curie('subject'),
                    model_uri=BIOLINK.organism_taxon_to_organism_taxon_association_subject, domain=OrganismTaxonToOrganismTaxonAssociation, range=Union[str, OrganismTaxonId])
