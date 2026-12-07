@@ -11336,65 +11336,16 @@ classes:
       object:
         range: molecular entity
 
-  cell line to entity association mixin:
-    description: >-
-      An relationship between a cell line and another entity
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: cell line
-
-   # TODO: figure out what gives with subject range
   cell line to disease or phenotypic feature association:
     is_a: association
     mixins:
-      - cell line to entity association mixin
       - entity to disease or phenotypic feature association mixin
     description: >-
       An relationship between a cell line and a disease or a phenotype, where
       the cell line is derived from an individual with that disease or phenotype.
     slot_usage:
       subject:
-         #        - range: cell line
-         #        - range: disease or phenotypic feature
-        range: disease or phenotypic feature
-
-  chemical entity to entity association mixin:
-    description: >-
-      An interaction between a chemical entity and another entity
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: chemical entity or gene or gene product
-        description: "the chemical entity that is an interactor"
-
-  drug to entity association mixin:
-    description: >-
-      An interaction between a drug and another entity
-    is_a: chemical entity to entity association mixin
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: drug
-        description: "the drug that is an interactor"
+        range: cell line
 
   case to entity association mixin:
     description: >-
@@ -12192,28 +12143,13 @@ classes:
     defining_slots:
       - subject
       - object
-    mixins:
-      - drug to entity association mixin
     slot_usage:
+      subject:
+        range: drug
+        description: "the drug that is an interactor"
       object:
         range: gene or gene product
         description: "the gene or gene product that is affected by the drug"
-
-  material sample to entity association mixin:
-    description: >-
-      An association between a material sample and something.
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: material sample
-        description: >-
-          the material sample being described
 
   material sample derivation association:
     description: >-
@@ -12247,8 +12183,12 @@ classes:
       An association between a material sample and a disease or phenotype.
     is_a: association
     mixins:
-      - material sample to entity association mixin
       - entity to disease or phenotypic feature association mixin
+    slot_usage:
+      subject:
+        range: material sample
+        description: >-
+          the material sample being described
     defining_slots:
       - subject
       - object
@@ -12273,55 +12213,30 @@ classes:
           - value: MONDO:0017314
             description: "Ehlers-Danlos syndrome, vascular type"
 
-  entity to exposure event association mixin:
-    description: >-
-      An association between some entity and an exposure event.
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - object
-    slot_usage:
-      object:
-        range: exposure event
-
   disease to exposure event association:
     description: >-
       An association between an exposure event and a disease.
     is_a: association
     mixins:
       - disease to entity association mixin
-      - entity to exposure event association mixin
-    defining_slots:
-      - subject
-      - object
-
-
-  entity to outcome association mixin:
-    description: >-
-      An association between some entity and an outcome
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - object
     slot_usage:
       object:
-        range: outcome
+        range: exposure event
+    defining_slots:
+      - subject
+      - object
+
 
   exposure event to outcome association:
     description: >-
       An association between an exposure event and an outcome.
     is_a: association
-    mixins:
-      - entity to outcome association mixin
     slots:
       - population context qualifier
       - temporal context qualifier
+    slot_usage:
+      object:
+        range: outcome
     defining_slots:
       - subject
       - object
