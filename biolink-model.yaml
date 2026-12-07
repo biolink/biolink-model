@@ -12242,9 +12242,6 @@ classes:
     mixins:
       - frequency quantifier
     slots:
-      - subject
-      - predicate
-      - object
       - sex qualifier
       - frequency qualifier
       - subject aspect qualifier
@@ -12257,10 +12254,6 @@ classes:
       - object specialization qualifier
       - anatomical context qualifier
       - population context qualifier
-    defining_slots:
-      - subject
-      - predicate
-      - object
     slot_usage:
       object:
         range: phenotypic feature
@@ -12281,8 +12274,6 @@ classes:
     mixin: true
     mixins:
       - frequency quantifier
-    defining_slots:
-      - subject
     slot_usage:
       subject:
         range: phenotypic feature
@@ -12295,9 +12286,6 @@ classes:
           - value: MP:0001569
             description: abnormal circulating bilirubin level
     slots:
-      - subject
-      - predicate
-      - object
       - sex qualifier
       - frequency qualifier
       - subject aspect qualifier
@@ -12348,9 +12336,6 @@ classes:
       mixin class for any association whose object (target node) is a disease
     mixin: true
     slots:
-      - subject
-      - predicate
-      - object
       - frequency qualifier
       - subject aspect qualifier
       - subject direction qualifier
@@ -12362,8 +12347,6 @@ classes:
       - object specialization qualifier
       - anatomical context qualifier
       - population context qualifier
-    defining_slots:
-      - object
     slot_usage:
       object:
         range: disease
@@ -12426,9 +12409,6 @@ classes:
       phenotypic feature specifically.
     mixin: true
     slots:
-      - subject
-      - predicate
-      - object
       - frequency qualifier
       - subject aspect qualifier
       - subject direction qualifier
@@ -12440,10 +12420,6 @@ classes:
       - object specialization qualifier
       - anatomical context qualifier
       - population context qualifier
-    defining_slots:
-      - subject
-      - predicate
-      - object
     slot_usage:
       object:
         range: disease or phenotypic feature

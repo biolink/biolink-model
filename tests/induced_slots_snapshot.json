@@ -5066,14 +5066,11 @@
     "anatomical context qualifier",
     "disease context qualifier",
     "frequency qualifier",
-    "object",
     "object aspect qualifier",
     "object direction qualifier",
     "object specialization qualifier",
     "population context qualifier",
-    "predicate",
     "qualified predicate",
-    "subject",
     "subject aspect qualifier",
     "subject direction qualifier",
     "subject specialization qualifier"
@@ -5081,21 +5078,16 @@
   },
   "entity to disease or phenotypic feature association mixin": {
    "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "object": "range=disease or phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=- examples=MONDO:0017314,MP:0013229 desc=disease or phenotype"
-   },
+   "overrides": {},
    "slots": [
     "anatomical context qualifier",
     "disease context qualifier",
     "frequency qualifier",
-    "object",
     "object aspect qualifier",
     "object direction qualifier",
     "object specialization qualifier",
     "population context qualifier",
-    "predicate",
     "qualified predicate",
-    "subject",
     "subject aspect qualifier",
     "subject direction qualifier",
     "subject specialization qualifier"
@@ -5195,9 +5187,7 @@
   },
   "entity to phenotypic feature association mixin": {
    "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "object": "range=phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=disease or phenotype"
-   },
+   "overrides": {},
    "slots": [
     "anatomical context qualifier",
     "disease context qualifier",
@@ -5206,15 +5196,12 @@
     "has percentage",
     "has quotient",
     "has total",
-    "object",
     "object aspect qualifier",
     "object direction qualifier",
     "object specialization qualifier",
     "population context qualifier",
-    "predicate",
     "qualified predicate",
     "sex qualifier",
-    "subject",
     "subject aspect qualifier",
     "subject direction qualifier",
     "subject specialization qualifier"
@@ -10753,23 +10740,17 @@
   },
   "phenotypic feature to entity association mixin": {
    "_class": "mixin=Y abstract=N is_a=-",
-   "overrides": {
-    "object": "range=named thing union=- required=Y multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
-    "subject": "range=phenotypic feature union=- required=Y multivalued=N subproperty_of=- values_from=hp,mp,upheno,wbphenotype examples=HP:0002487,MP:0001569,WBPhenotype:0000180 desc=connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object."
-   },
+   "overrides": {},
    "slots": [
     "frequency qualifier",
     "has count",
     "has percentage",
     "has quotient",
     "has total",
-    "object",
     "object aspect qualifier",
     "object direction qualifier",
-    "predicate",
     "qualified predicate",
     "sex qualifier",
-    "subject",
     "subject aspect qualifier",
     "subject direction qualifier"
    ]
