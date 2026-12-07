@@ -2196,23 +2196,14 @@ message CaseToDiseaseAssociation {
   repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 55;
+  // the case (e.g. patient) that has the property
+  Case subject = 55;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Disease object = 57;
   // a qualifier used in a phenotypic association to state when the phenotype appears is in the subject.
   Onset onset_qualifier = 58;
-}
-// An abstract association for use where the case is the subject
-message CaseToEntityAssociationMixin {
-  // the case (e.g. patient) that has the property
-  Case subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
 }
 // Association between a Case and a Gene (e.g., indicating a gene of interest for the case)
 message CaseToGeneAssociation {
@@ -2324,8 +2315,8 @@ message CaseToGeneAssociation {
   repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 55;
+  // the case (e.g. patient) that has the property
+  Case subject = 55;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
@@ -2345,110 +2336,110 @@ message CaseToPhenotypicFeatureAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 8;
+  string predicate = 7;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 9;
+  NamedThing object = 8;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 10;
+  string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 11;
+  repeated OntologyClass qualifiers = 10;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 12;
+  repeated Publication publications = 11;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 13;
+  repeated RetrievalSource sources = 12;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 14;
+  repeated EvidenceType has_evidence_of_type = 13;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 15;
+  repeated InformationContentEntity has_evidence = 14;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 16;
+  string knowledge_source = 15;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 17;
+  string primary_knowledge_source = 16;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 18;
+  repeated string aggregator_knowledge_source = 17;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 19;
+  KnowledgeLevelEnum knowledge_level = 18;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 20;
+  AgentTypeEnum agent_type = 19;
   // a point in time
-  string timepoint = 21;
+  string timepoint = 20;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 22;
+  string original_subject = 21;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 23;
+  string original_predicate = 22;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 24;
+  string original_object = 23;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 25;
+  string subject_feature_name = 24;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 26;
+  string object_feature_name = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 27;
+  OntologyClass subject_category = 26;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 28;
+  OntologyClass object_category = 27;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 29;
+  repeated string subject_closure = 28;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 30;
+  repeated string object_closure = 29;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 31;
+  repeated OntologyClass subject_category_closure = 30;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 32;
+  repeated OntologyClass object_category_closure = 31;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 33;
+  string subject_namespace = 32;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 34;
+  string object_namespace = 33;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 35;
+  repeated string subject_label_closure = 34;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 36;
+  repeated string object_label_closure = 35;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 37;
+  repeated RetrievalSource retrieval_source_ids = 36;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 38;
+  float p_value = 37;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 39;
+  float adjusted_p_value = 38;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 41;
+  float effect_size = 40;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 42;
+  EffectTypeEnum effect_type = 41;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 43;
+  repeated string supporting_text = 42;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 44;
+  repeated Study has_supporting_studies = 43;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 45;
+  string update_date = 44;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 46;
+  float has_confidence_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 47;
+  float stringdb_combined_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 48;
+  float stringdb_experimental_score = 47;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 49;
+  float stringdb_coexpression_score = 48;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 50;
+  bool elevate_to_prediction = 49;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 51;
+  int32 evidence_count = 50;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 52;
+  int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 53;
+  AssociationBasisEnum association_basis_qualifier = 52;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 54;
+  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 55;
+  repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 56;
+  repeated string category = 55;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 57;
+  bool negated = 56;
   // a qualifier used in a phenotypic association to state when the phenotype appears is in the subject.
-  Onset onset_qualifier = 58;
+  Onset onset_qualifier = 57;
+  // the case (e.g. patient) that has the property
+  Case subject = 58;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
   string frequency_qualifier = 59;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
@@ -2591,8 +2582,8 @@ message CaseToVariantAssociation {
   repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 55;
+  // the case (e.g. patient) that has the property
+  Case subject = 55;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
   string predicate = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
@@ -2833,128 +2824,128 @@ message CellLineAsAModelOfDiseaseAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 7;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 8;
+  NamedThing object = 7;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 9;
+  bool negated = 8;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 10;
+  string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 11;
+  repeated OntologyClass qualifiers = 10;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 12;
+  repeated Publication publications = 11;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 13;
+  repeated RetrievalSource sources = 12;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 14;
+  repeated EvidenceType has_evidence_of_type = 13;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 15;
+  repeated InformationContentEntity has_evidence = 14;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 16;
+  string knowledge_source = 15;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 17;
+  string primary_knowledge_source = 16;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 18;
+  repeated string aggregator_knowledge_source = 17;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 19;
+  KnowledgeLevelEnum knowledge_level = 18;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 20;
+  AgentTypeEnum agent_type = 19;
   // a point in time
-  string timepoint = 21;
+  string timepoint = 20;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 22;
+  string original_subject = 21;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 23;
+  string original_predicate = 22;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 24;
+  string original_object = 23;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 25;
+  string subject_feature_name = 24;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 26;
+  string object_feature_name = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 27;
+  OntologyClass subject_category = 26;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 28;
+  OntologyClass object_category = 27;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 29;
+  repeated string subject_closure = 28;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 30;
+  repeated string object_closure = 29;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 31;
+  repeated OntologyClass subject_category_closure = 30;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 32;
+  repeated OntologyClass object_category_closure = 31;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 33;
+  string subject_namespace = 32;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 34;
+  string object_namespace = 33;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 35;
+  repeated string subject_label_closure = 34;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 36;
+  repeated string object_label_closure = 35;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 37;
+  repeated RetrievalSource retrieval_source_ids = 36;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 38;
+  float p_value = 37;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 39;
+  float adjusted_p_value = 38;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 41;
+  float effect_size = 40;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 42;
+  EffectTypeEnum effect_type = 41;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 43;
+  repeated string supporting_text = 42;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 44;
+  repeated Study has_supporting_studies = 43;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 45;
+  string update_date = 44;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 46;
+  float has_confidence_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 47;
+  float stringdb_combined_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 48;
+  float stringdb_experimental_score = 47;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 49;
+  float stringdb_coexpression_score = 48;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 50;
+  bool elevate_to_prediction = 49;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 51;
+  int32 evidence_count = 50;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 52;
+  int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 53;
+  AssociationBasisEnum association_basis_qualifier = 52;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 54;
+  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 55;
+  repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 56;
+  repeated string category = 55;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 57;
+  string frequency_qualifier = 56;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 58;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 57;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 59;
+  DirectionQualifierEnum subject_direction_qualifier = 58;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 60;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 59;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 61;
+  DirectionQualifierEnum object_direction_qualifier = 60;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 62;
+  string qualified_predicate = 61;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 63;
+  Disease disease_context_qualifier = 62;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 64;
+  string subject_specialization_qualifier = 63;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 65;
+  string object_specialization_qualifier = 64;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 66;
+  repeated string anatomical_context_qualifier = 65;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 67;
+  PopulationOfIndividualOrganisms population_context_qualifier = 66;
+  // The relationship to the disease
+  string predicate = 67;
   // A cell line derived from an organismal entity with a disease state that is used as a model of that disease.
   CellLine subject = 68;
 }
@@ -7092,14 +7083,6 @@ message DiseaseOrPhenotypicFeatureExposure {
 // Physiological outcomes resulting from an exposure event which is the manifestation of a disease or other characteristic phenotype.
 message DiseaseOrPhenotypicFeatureOutcome {
 }
-message DiseaseOrPhenotypicFeatureToEntityAssociationMixin {
-  // disease or phenotype
-  DiseaseOrPhenotypicFeature subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
-}
 // An association between either a disease or a phenotypic feature and its mode of (genetic) inheritance.
 message DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -7114,8 +7097,125 @@ message DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
+  // if set to true, then the association is negated i.e. is not true
+  bool negated = 7;
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  string qualifier = 8;
+  // connects an association to qualifiers that modify or qualify the meaning of that association
+  repeated OntologyClass qualifiers = 9;
+  // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
+  repeated Publication publications = 10;
+  // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
+  repeated RetrievalSource sources = 11;
+  // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
+  repeated EvidenceType has_evidence_of_type = 12;
+  // Connects an association to detailed information providing supporting evidence.
+  repeated InformationContentEntity has_evidence = 13;
+  // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
+  string knowledge_source = 14;
+  // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
+  string primary_knowledge_source = 15;
+  // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
+  repeated string aggregator_knowledge_source = 16;
+  // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
+  KnowledgeLevelEnum knowledge_level = 17;
+  // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
+  AgentTypeEnum agent_type = 18;
+  // a point in time
+  string timepoint = 19;
+  // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
+  string original_subject = 20;
+  // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
+  string original_predicate = 21;
+  // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
+  string original_object = 22;
+  // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
+  string subject_feature_name = 23;
+  // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
+  string object_feature_name = 24;
+  // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  OntologyClass subject_category = 25;
+  // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  OntologyClass object_category = 26;
+  // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated string subject_closure = 27;
+  // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated string object_closure = 28;
+  // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated OntologyClass subject_category_closure = 29;
+  // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated OntologyClass object_category_closure = 30;
+  // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  string subject_namespace = 31;
+  // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  string object_namespace = 32;
+  // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated string subject_label_closure = 33;
+  // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
+  repeated string object_label_closure = 34;
+  // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
+  repeated RetrievalSource retrieval_source_ids = 35;
+  // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
+  float p_value = 36;
+  // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
+  float adjusted_p_value = 37;
+  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 38;
+  // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
+  float effect_size = 39;
+  // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
+  EffectTypeEnum effect_type = 40;
+  // The segment of text from a document that supports the mined assertion.
+  repeated string supporting_text = 41;
+  // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
+  repeated Study has_supporting_studies = 42;
+  // date on which an entity was updated. This can be applied to nodes or edges
+  string update_date = 43;
+  // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
+  float has_confidence_score = 44;
+  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
+  float stringdb_combined_score = 45;
+  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
+  float stringdb_experimental_score = 46;
+  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
+  float stringdb_coexpression_score = 47;
+  // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
+  bool elevate_to_prediction = 48;
+  // The number of evidence instances that are connected to an association.
+  int32 evidence_count = 49;
+  // The number of times this concept has been asserted in the SemMedDB literature database.
+  int32 semmed_agreement_count = 50;
+  // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
+  AssociationBasisEnum association_basis_qualifier = 51;
+  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
+  OrganismTaxon species_context_qualifier = 52;
+  // rdf:type of biolink:Association should be fixed at rdf:Statement
+  repeated string type = 53;
+  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
+  repeated string category = 54;
+  // disease or phenotype
+  DiseaseOrPhenotypicFeature subject = 55;
+  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
+  string predicate = 56;
+  // genetic inheritance associated with the specified disease or phenotypic feature.
+  GeneticInheritance object = 57;
+}
+// An association between either a disease or a phenotypic feature and an anatomical entity, where the disease/feature manifests in that site.
+message DiseaseOrPhenotypicFeatureToLocationAssociation {
+  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
+  string id = 1;
+  // An IRI for an entity. This is determined by the id using expansion rules.
+  string iri = 2;
+  // A human-readable name for an attribute or entity.
+  string name = 3;
+  // a human-readable description of an entity
+  string description = 4;
+  // connects any entity to an attribute
+  repeated Attribute has_attribute = 5;
+  // A boolean flag indicating that an entity is no longer considered current or valid.
+  bool deprecated = 6;
+  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
+  string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
@@ -7212,125 +7312,8 @@ message DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation {
   repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 55;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 56;
-  // genetic inheritance associated with the specified disease or phenotypic feature.
-  GeneticInheritance object = 57;
-}
-// An association between either a disease or a phenotypic feature and an anatomical entity, where the disease/feature manifests in that site.
-message DiseaseOrPhenotypicFeatureToLocationAssociation {
-  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
-  string id = 1;
-  // An IRI for an entity. This is determined by the id using expansion rules.
-  string iri = 2;
-  // A human-readable name for an attribute or entity.
-  string name = 3;
-  // a human-readable description of an entity
-  string description = 4;
-  // connects any entity to an attribute
-  repeated Attribute has_attribute = 5;
-  // A boolean flag indicating that an entity is no longer considered current or valid.
-  bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 8;
-  // if set to true, then the association is negated i.e. is not true
-  bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 10;
-  // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 11;
-  // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 12;
-  // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 13;
-  // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 14;
-  // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 15;
-  // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 16;
-  // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 17;
-  // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 18;
-  // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 19;
-  // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 20;
-  // a point in time
-  string timepoint = 21;
-  // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 22;
-  // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 23;
-  // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 24;
-  // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 25;
-  // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 26;
-  // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 27;
-  // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 28;
-  // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 29;
-  // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 30;
-  // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 31;
-  // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 32;
-  // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 33;
-  // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 34;
-  // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 35;
-  // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 36;
-  // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 37;
-  // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 38;
-  // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
-  // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 41;
-  // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 42;
-  // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 43;
-  // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 44;
-  // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 45;
-  // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 46;
-  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 47;
-  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 48;
-  // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 49;
-  // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 50;
-  // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 51;
-  // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 52;
-  // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 53;
-  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 54;
-  // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 55;
-  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 56;
+  // disease or phenotype
+  DiseaseOrPhenotypicFeature subject = 56;
   // anatomical entity in which the disease or feature is found.
   AnatomicalEntity object = 57;
 }
@@ -7473,15 +7456,6 @@ message DiseaseToDiseaseAssociation {
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 68;
 }
-// A mixin applied to any association whose subject (source node) is a disease.
-message DiseaseToEntityAssociationMixin {
-  // disease class
-  Disease subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
-}
 // An association between an exposure event and a disease.
 message DiseaseToExposureEventAssociation {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -7496,106 +7470,106 @@ message DiseaseToExposureEventAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 8;
+  string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 9;
+  bool negated = 8;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 10;
+  string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 11;
+  repeated OntologyClass qualifiers = 10;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 12;
+  repeated Publication publications = 11;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 13;
+  repeated RetrievalSource sources = 12;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 14;
+  repeated EvidenceType has_evidence_of_type = 13;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 15;
+  repeated InformationContentEntity has_evidence = 14;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 16;
+  string knowledge_source = 15;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 17;
+  string primary_knowledge_source = 16;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 18;
+  repeated string aggregator_knowledge_source = 17;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 19;
+  KnowledgeLevelEnum knowledge_level = 18;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 20;
+  AgentTypeEnum agent_type = 19;
   // a point in time
-  string timepoint = 21;
+  string timepoint = 20;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 22;
+  string original_subject = 21;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 23;
+  string original_predicate = 22;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 24;
+  string original_object = 23;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 25;
+  string subject_feature_name = 24;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 26;
+  string object_feature_name = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 27;
+  OntologyClass subject_category = 26;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 28;
+  OntologyClass object_category = 27;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 29;
+  repeated string subject_closure = 28;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 30;
+  repeated string object_closure = 29;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 31;
+  repeated OntologyClass subject_category_closure = 30;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 32;
+  repeated OntologyClass object_category_closure = 31;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 33;
+  string subject_namespace = 32;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 34;
+  string object_namespace = 33;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 35;
+  repeated string subject_label_closure = 34;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 36;
+  repeated string object_label_closure = 35;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 37;
+  repeated RetrievalSource retrieval_source_ids = 36;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 38;
+  float p_value = 37;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 39;
+  float adjusted_p_value = 38;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 41;
+  float effect_size = 40;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 42;
+  EffectTypeEnum effect_type = 41;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 43;
+  repeated string supporting_text = 42;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 44;
+  repeated Study has_supporting_studies = 43;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 45;
+  string update_date = 44;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 46;
+  float has_confidence_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 47;
+  float stringdb_combined_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 48;
+  float stringdb_experimental_score = 47;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 49;
+  float stringdb_coexpression_score = 48;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 50;
+  bool elevate_to_prediction = 49;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 51;
+  int32 evidence_count = 50;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 52;
+  int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 53;
+  AssociationBasisEnum association_basis_qualifier = 52;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 54;
+  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 55;
+  repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 56;
+  repeated string category = 55;
+  // disease class
+  Disease subject = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   ExposureEvent object = 57;
 }
@@ -7713,7 +7687,7 @@ message DiseaseToPhenotypicFeatureAssociation {
   repeated string category = 55;
   // a qualifier used in a phenotypic association to state when the phenotype appears is in the subject.
   Onset onset_qualifier = 56;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
+  // disease class
   Disease subject = 57;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   PhenotypicFeature object = 58;
@@ -10215,24 +10189,24 @@ message GeneAsAModelOfDiseaseAssociation {
   string gene2phenotype_confidence_category = 61;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Disease object = 62;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  GeneToDiseasePredicateEnum predicate = 63;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 64;
+  string frequency_qualifier = 63;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 65;
+  DirectionQualifierEnum subject_direction_qualifier = 64;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 66;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 65;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 67;
+  Disease disease_context_qualifier = 66;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 68;
+  string subject_specialization_qualifier = 67;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 69;
+  string object_specialization_qualifier = 68;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 70;
+  repeated string anatomical_context_qualifier = 69;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 71;
+  PopulationOfIndividualOrganisms population_context_qualifier = 70;
+  // The relationship to the disease
+  GeneToDiseasePredicateEnum predicate = 71;
   // A gene that has a role in modeling the disease. This may be a model organism ortholog of a known disease gene, or it may be a gene whose mutants recapitulate core features of the disease.
   GeneOrGeneProduct subject = 72;
 }
@@ -11096,14 +11070,6 @@ message GeneToDiseaseAssociation {
   repeated string anatomical_context_qualifier = 71;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 72;
-}
-message GeneToEntityAssociationMixin {
-  // gene that is the subject of the association
-  GeneOrGeneProduct subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
 }
 // An association between a gene and a gene expression site, possibly qualified by stage/timing info.
 message GeneToExpressionSiteAssociation {
@@ -12723,32 +12689,32 @@ message GenotypeAsAModelOfDiseaseAssociation {
   repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
-  // E.g. is pathogenic for
-  string predicate = 55;
   // a disease that is associated with that genotype
-  NamedThing object = 56;
+  NamedThing object = 55;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 57;
+  string frequency_qualifier = 56;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 58;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 57;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 59;
+  DirectionQualifierEnum subject_direction_qualifier = 58;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 60;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 59;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 61;
+  DirectionQualifierEnum object_direction_qualifier = 60;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 62;
+  string qualified_predicate = 61;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 63;
+  Disease disease_context_qualifier = 62;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 64;
+  string subject_specialization_qualifier = 63;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 65;
+  string object_specialization_qualifier = 64;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 66;
+  repeated string anatomical_context_qualifier = 65;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 67;
+  PopulationOfIndividualOrganisms population_context_qualifier = 66;
+  // The relationship to the disease
+  string predicate = 67;
   // A genotype that has a role in modeling the disease.
   Genotype subject = 68;
 }
@@ -12863,7 +12829,7 @@ message GenotypeToDiseaseAssociation {
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
   // a genotype that is associated in some way with a disease state
-  NamedThing subject = 55;
+  Genotype subject = 55;
   // E.g. is pathogenic for
   string predicate = 56;
   // a disease that is associated with that genotype
@@ -12890,14 +12856,6 @@ message GenotypeToDiseaseAssociation {
   repeated string anatomical_context_qualifier = 67;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 68;
-}
-message GenotypeToEntityAssociationMixin {
-  // genotype that is the subject of the association
-  Genotype subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
 }
 // Any association between a genotype and a gene. The genotype have have multiple variants in that gene or a single one. There is no assumption of cardinality
 message GenotypeToGeneAssociation {
@@ -14573,13 +14531,13 @@ message MacromolecularMachineToBiologicalProcessAssociation {
   int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
   AssociationBasisEnum association_basis_qualifier = 52;
-  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 54;
+  repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 55;
-  // gene, product or macromolecular complex that has the function associated with the GO term
+  repeated string category = 54;
+  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
+  OrganismTaxon species_context_qualifier = 55;
+  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   MacromolecularMachineMixin subject = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   BiologicalProcess object = 57;
@@ -14690,27 +14648,16 @@ message MacromolecularMachineToCellularComponentAssociation {
   int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
   AssociationBasisEnum association_basis_qualifier = 52;
-  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 54;
+  repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 55;
-  // gene, product or macromolecular complex that has the function associated with the GO term
+  repeated string category = 54;
+  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
+  OrganismTaxon species_context_qualifier = 55;
+  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   MacromolecularMachineMixin subject = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   CellularComponent object = 57;
-}
-// an association which has a macromolecular machine mixin as a subject
-message MacromolecularMachineToEntityAssociationMixin {
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
-  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 4;
 }
 // A functional association between a macromolecular machine (gene, gene product or complex) and a molecular activity (as represented in the GO molecular function branch), where the entity carries out the activity, or contributes to its execution.
 message MacromolecularMachineToMolecularActivityAssociation {
@@ -14818,13 +14765,13 @@ message MacromolecularMachineToMolecularActivityAssociation {
   int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
   AssociationBasisEnum association_basis_qualifier = 52;
-  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 54;
+  repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 55;
-  // gene, product or macromolecular complex that has the function associated with the GO term
+  repeated string category = 54;
+  // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
+  OrganismTaxon species_context_qualifier = 55;
+  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   MacromolecularMachineMixin subject = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   MolecularActivity object = 57;
@@ -15219,15 +15166,6 @@ message MicroRNA {
   repeated OrganismTaxon in_taxon = 20;
   // The human readable scientific name for the taxon of the entity.
   string in_taxon_label = 21;
-}
-// This mixin is used for any association class for which the subject (source node) plays the role of a 'model', in that it recapitulates some features of the disease in a way that is useful for studying the disease outside a patient carrying the disease
-message ModelToDiseaseAssociationMixin {
-  // The entity that serves as the model of the disease. This may be an organism, a strain of organism, a genotype or variant that exhibits similar features, or a gene that when mutated exhibits features of the disease
-  NamedThing subject = 1;
-  // The relationship to the disease
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
 }
 // An execution of a molecular function carried out by a gene product or macromolecular complex.
 message MolecularActivity {
@@ -16353,15 +16291,6 @@ message OrganismTaxon {
   // The taxonomic rank (e.g. species, genus, family, order, kingdom) assigned to an organism taxon.
   TaxonomicRank has_taxonomic_rank = 20;
 }
-// An association between an organism taxon and another entity
-message OrganismTaxonToEntityAssociation {
-  // organism taxon that is the subject of the association
-  OrganismTaxon subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
-}
 // An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.
 message OrganismTaxonToEnvironmentAssociation {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -16591,7 +16520,7 @@ message OrganismTaxonToOrganismTaxonAssociation {
   repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 55;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
+  // organism taxon that is the subject of the association
   OrganismTaxon subject = 56;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   OrganismTaxon object = 57;
@@ -17008,106 +16937,106 @@ message OrganismalEntityAsAModelOfDiseaseAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 7;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 8;
+  NamedThing object = 7;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 9;
+  bool negated = 8;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 10;
+  string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 11;
+  repeated OntologyClass qualifiers = 10;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 12;
+  repeated Publication publications = 11;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 13;
+  repeated RetrievalSource sources = 12;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 14;
+  repeated EvidenceType has_evidence_of_type = 13;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 15;
+  repeated InformationContentEntity has_evidence = 14;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 16;
+  string knowledge_source = 15;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 17;
+  string primary_knowledge_source = 16;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 18;
+  repeated string aggregator_knowledge_source = 17;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 19;
+  KnowledgeLevelEnum knowledge_level = 18;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 20;
+  AgentTypeEnum agent_type = 19;
   // a point in time
-  string timepoint = 21;
+  string timepoint = 20;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 22;
+  string original_subject = 21;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 23;
+  string original_predicate = 22;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 24;
+  string original_object = 23;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 25;
+  string subject_feature_name = 24;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 26;
+  string object_feature_name = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 27;
+  OntologyClass subject_category = 26;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 28;
+  OntologyClass object_category = 27;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 29;
+  repeated string subject_closure = 28;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 30;
+  repeated string object_closure = 29;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 31;
+  repeated OntologyClass subject_category_closure = 30;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 32;
+  repeated OntologyClass object_category_closure = 31;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 33;
+  string subject_namespace = 32;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 34;
+  string object_namespace = 33;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 35;
+  repeated string subject_label_closure = 34;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 36;
+  repeated string object_label_closure = 35;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 37;
+  repeated RetrievalSource retrieval_source_ids = 36;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 38;
+  float p_value = 37;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 39;
+  float adjusted_p_value = 38;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 41;
+  float effect_size = 40;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 42;
+  EffectTypeEnum effect_type = 41;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 43;
+  repeated string supporting_text = 42;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 44;
+  repeated Study has_supporting_studies = 43;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 45;
+  string update_date = 44;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 46;
+  float has_confidence_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 47;
+  float stringdb_combined_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 48;
+  float stringdb_experimental_score = 47;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 49;
+  float stringdb_coexpression_score = 48;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 50;
+  bool elevate_to_prediction = 49;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 51;
+  int32 evidence_count = 50;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 52;
+  int32 semmed_agreement_count = 51;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 53;
+  AssociationBasisEnum association_basis_qualifier = 52;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 54;
+  OrganismTaxon species_context_qualifier = 53;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 55;
+  repeated string type = 54;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 56;
+  repeated string category = 55;
+  // The relationship to the disease
+  string predicate = 56;
   // A organismal entity (strain, breed) with a predisposition to a disease, or bred/created specifically to model a disease.
   OrganismalEntity subject = 57;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
@@ -21483,32 +21412,32 @@ message VariantAsAModelOfDiseaseAssociation {
   repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
-  // E.g. is pathogenic for
-  string predicate = 55;
   // a disease that is associated with that variant
-  NamedThing object = 56;
+  NamedThing object = 55;
   // a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
-  string frequency_qualifier = 57;
+  string frequency_qualifier = 56;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 58;
+  GeneOrGeneProductOrChemicalEntityAspectEnum subject_aspect_qualifier = 57;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).
-  DirectionQualifierEnum subject_direction_qualifier = 59;
+  DirectionQualifierEnum subject_direction_qualifier = 58;
   // Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).
-  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 60;
+  GeneOrGeneProductOrChemicalEntityAspectEnum object_aspect_qualifier = 59;
   // Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).
-  DirectionQualifierEnum object_direction_qualifier = 61;
+  DirectionQualifierEnum object_direction_qualifier = 60;
   // Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.
-  string qualified_predicate = 62;
+  string qualified_predicate = 61;
   // A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
-  Disease disease_context_qualifier = 63;
+  Disease disease_context_qualifier = 62;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string subject_specialization_qualifier = 64;
+  string subject_specialization_qualifier = 63;
   // A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.
-  string object_specialization_qualifier = 65;
+  string object_specialization_qualifier = 64;
   // A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).
-  repeated string anatomical_context_qualifier = 66;
+  repeated string anatomical_context_qualifier = 65;
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
-  PopulationOfIndividualOrganisms population_context_qualifier = 67;
+  PopulationOfIndividualOrganisms population_context_qualifier = 66;
+  // The relationship to the disease
+  string predicate = 67;
   // A variant that has a role in modeling the disease.
   SequenceVariant subject = 68;
 }
@@ -21623,7 +21552,7 @@ message VariantToDiseaseAssociation {
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 54;
   // a sequence variant in which the allele state is associated in some way with the disease state
-  NamedThing subject = 55;
+  SequenceVariant subject = 55;
   // E.g. is pathogenic for
   string predicate = 56;
   // a disease that is associated with that variant
@@ -21651,14 +21580,6 @@ message VariantToDiseaseAssociation {
   // a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.
   PopulationOfIndividualOrganisms population_context_qualifier = 68;
 }
-message VariantToEntityAssociationMixin {
-  // a sequence variant in which the allele state is associated with some other entity
-  SequenceVariant subject = 1;
-  // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
-  string predicate = 2;
-  // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing object = 3;
-}
 // An association between a variant and a gene, where the variant has a genetic association with the gene (i.e. is in linkage disequilibrium)
 message VariantToGeneAssociation {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -21673,104 +21594,104 @@ message VariantToGeneAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 8;
+  bool negated = 7;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 9;
+  string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 10;
+  repeated OntologyClass qualifiers = 9;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 11;
+  repeated Publication publications = 10;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 12;
+  repeated RetrievalSource sources = 11;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 13;
+  repeated EvidenceType has_evidence_of_type = 12;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 14;
+  repeated InformationContentEntity has_evidence = 13;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 15;
+  string knowledge_source = 14;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 16;
+  string primary_knowledge_source = 15;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 17;
+  repeated string aggregator_knowledge_source = 16;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 18;
+  KnowledgeLevelEnum knowledge_level = 17;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 19;
+  AgentTypeEnum agent_type = 18;
   // a point in time
-  string timepoint = 20;
+  string timepoint = 19;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 21;
+  string original_subject = 20;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 22;
+  string original_predicate = 21;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 23;
+  string original_object = 22;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 24;
+  string subject_feature_name = 23;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 25;
+  string object_feature_name = 24;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 26;
+  OntologyClass subject_category = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 27;
+  OntologyClass object_category = 26;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 28;
+  repeated string subject_closure = 27;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 29;
+  repeated string object_closure = 28;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 30;
+  repeated OntologyClass subject_category_closure = 29;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 31;
+  repeated OntologyClass object_category_closure = 30;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 32;
+  string subject_namespace = 31;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 33;
+  string object_namespace = 32;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 34;
+  repeated string subject_label_closure = 33;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 35;
+  repeated string object_label_closure = 34;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 36;
+  repeated RetrievalSource retrieval_source_ids = 35;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 37;
+  float p_value = 36;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 38;
+  float adjusted_p_value = 37;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 38;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 40;
+  float effect_size = 39;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 41;
+  EffectTypeEnum effect_type = 40;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 42;
+  repeated string supporting_text = 41;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 43;
+  repeated Study has_supporting_studies = 42;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 44;
+  string update_date = 43;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 45;
+  float has_confidence_score = 44;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 46;
+  float stringdb_combined_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 47;
+  float stringdb_experimental_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 48;
+  float stringdb_coexpression_score = 47;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 49;
+  bool elevate_to_prediction = 48;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 50;
+  int32 evidence_count = 49;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 51;
+  int32 semmed_agreement_count = 50;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 52;
+  AssociationBasisEnum association_basis_qualifier = 51;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 53;
+  OrganismTaxon species_context_qualifier = 52;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 54;
+  repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 55;
+  repeated string category = 54;
+  // a sequence variant in which the allele state is associated with some other entity
+  SequenceVariant subject = 55;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Gene object = 56;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats
@@ -21790,104 +21711,104 @@ message VariantToGeneExpressionAssociation {
   repeated Attribute has_attribute = 5;
   // A boolean flag indicating that an entity is no longer considered current or valid.
   bool deprecated = 6;
-  // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  NamedThing subject = 7;
   // if set to true, then the association is negated i.e. is not true
-  bool negated = 8;
+  bool negated = 7;
   // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
-  string qualifier = 9;
+  string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
-  repeated OntologyClass qualifiers = 10;
+  repeated OntologyClass qualifiers = 9;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
-  repeated Publication publications = 11;
+  repeated Publication publications = 10;
   // A set of RetrievalSources, which traces where the statement expressed in an Association came from. For example, the provenance of a Gene-Chemical Edge might be traced through the Translator Resource that provided it (e.g. MolePro) to one or more intermediate aggregator resources (e.g. ChEMBL), and finally to the resource that originally created/curated it (e.g. ClinicalTrials.org).
-  repeated RetrievalSource sources = 12;
+  repeated RetrievalSource sources = 11;
   // Connects an association to an evidence type ontology term. Generally represents terms from the ECO ontology.
-  repeated EvidenceType has_evidence_of_type = 13;
+  repeated EvidenceType has_evidence_of_type = 12;
   // Connects an association to detailed information providing supporting evidence.
-  repeated InformationContentEntity has_evidence = 14;
+  repeated InformationContentEntity has_evidence = 13;
   // An Information Resource from which the knowledge expressed in an Association was retrieved, directly or indirectly. This can be any resource through which the knowledge passed on its way to its currently serialized form. In practice, implementers should use one of the more specific subtypes of this generic property.
-  string knowledge_source = 15;
+  string knowledge_source = 14;
   // The most upstream source of the knowledge expressed in an Association that an implementer can identify.  Performing a rigorous analysis of upstream data providers is expected; every effort is made to catalog the most upstream source of data in this property.  Only one data source should be declared primary in any association.  "aggregator knowledge source" can be used to capture non-primary sources.
-  string primary_knowledge_source = 16;
+  string primary_knowledge_source = 15;
   // An intermediate aggregator resource from which knowledge expressed in an Association was retrieved downstream of the original source, on its path to its current serialized form.
-  repeated string aggregator_knowledge_source = 17;
+  repeated string aggregator_knowledge_source = 16;
   // Describes the level of knowledge expressed in a statement, based on the reasoning or analysis methods used to generate the statement, or the scope or specificity of what the statement expresses to be true.
-  KnowledgeLevelEnum knowledge_level = 18;
+  KnowledgeLevelEnum knowledge_level = 17;
   // Describes the high-level category of agent who originally generated a statement of knowledge or other type of information.
-  AgentTypeEnum agent_type = 19;
+  AgentTypeEnum agent_type = 18;
   // a point in time
-  string timepoint = 20;
+  string timepoint = 19;
   // used to hold the original subject of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_subject = 21;
+  string original_subject = 20;
   // used to hold the original relation/predicate that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_predicate = 22;
+  string original_predicate = 21;
   // used to hold the original object of a relation (or predicate) that an external knowledge source uses before transformation to match the biolink-model specification.
-  string original_object = 23;
+  string original_object = 22;
   // Used to describe a subordinate feature of the associated subject for example, a particular sequence variant of a gene
-  string subject_feature_name = 24;
+  string subject_feature_name = 23;
   // Used to describe a subordinate feature of the associated object for example, a symptom diagnosis of a disease
-  string object_feature_name = 25;
+  string object_feature_name = 24;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass subject_category = 26;
+  OntologyClass subject_category = 25;
   // Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  OntologyClass object_category = 27;
+  OntologyClass object_category = 26;
   // Used to hold the subject closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_closure = 28;
+  repeated string subject_closure = 27;
   // Used to hold the object closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_closure = 29;
+  repeated string object_closure = 28;
   // Used to hold the subject category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass subject_category_closure = 30;
+  repeated OntologyClass subject_category_closure = 29;
   // Used to hold the object category closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated OntologyClass object_category_closure = 31;
+  repeated OntologyClass object_category_closure = 30;
   // Used to hold the subject namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string subject_namespace = 32;
+  string subject_namespace = 31;
   // Used to hold the object namespace of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  string object_namespace = 33;
+  string object_namespace = 32;
   // Used to hold the subject label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string subject_label_closure = 34;
+  repeated string subject_label_closure = 33;
   // Used to hold the object label closure of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.
-  repeated string object_label_closure = 35;
+  repeated string object_label_closure = 34;
   // A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.
-  repeated RetrievalSource retrieval_source_ids = 36;
+  repeated RetrievalSource retrieval_source_ids = 35;
   // A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.
-  float p_value = 37;
+  float p_value = 36;
   // The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.
-  float adjusted_p_value = 38;
+  float adjusted_p_value = 37;
   // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
-  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
+  StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 38;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
-  float effect_size = 40;
+  float effect_size = 39;
   // Specifies the statistical metric or method used to compute the numeric value in the companion 'effect size' slot. This disambiguates the effect size value, which is otherwise uninterpretable without knowing the metric (e.g. Cohen's d vs. odds ratio vs. Pearson's r).
-  EffectTypeEnum effect_type = 41;
+  EffectTypeEnum effect_type = 40;
   // The segment of text from a document that supports the mined assertion.
-  repeated string supporting_text = 42;
+  repeated string supporting_text = 41;
   // Studies that produced information used as evidence to generate the knowledge expressed in an Association.
-  repeated Study has_supporting_studies = 43;
+  repeated Study has_supporting_studies = 42;
   // date on which an entity was updated. This can be applied to nodes or edges
-  string update_date = 44;
+  string update_date = 43;
   // connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.
-  float has_confidence_score = 45;
+  float has_confidence_score = 44;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated, based on the probabilistic integration of all available evidence channels (e.g., curated databases, experiments, co-expression, evolutionary evidence, and text mining). Higher scores indicate greater confidence in the existence of a biologically meaningful functional association.
-  float stringdb_combined_score = 46;
+  float stringdb_combined_score = 45;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on experimental evidence, including laboratory measurements of physical interactions or protein associations. Higher scores indicate stronger experimental support for a biological association between the proteins.
-  float stringdb_experimental_score = 47;
+  float stringdb_experimental_score = 46;
   // A confidence score assigned by STRING representing the estimated likelihood that two proteins are functionally associated based solely on evidence that their encoding genes exhibit correlated expression patterns across one or more transcriptomic datasets. Higher scores indicate stronger support for a biological association inferred from gene co-expression.
-  float stringdb_coexpression_score = 48;
+  float stringdb_coexpression_score = 47;
   // A boolean flag indicating whether a clinical trial finding should be elevated to a prediction.
-  bool elevate_to_prediction = 49;
+  bool elevate_to_prediction = 48;
   // The number of evidence instances that are connected to an association.
-  int32 evidence_count = 50;
+  int32 evidence_count = 49;
   // The number of times this concept has been asserted in the SemMedDB literature database.
-  int32 semmed_agreement_count = 51;
+  int32 semmed_agreement_count = 50;
   // A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.
-  AssociationBasisEnum association_basis_qualifier = 52;
+  AssociationBasisEnum association_basis_qualifier = 51;
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
-  OrganismTaxon species_context_qualifier = 53;
+  OrganismTaxon species_context_qualifier = 52;
   // rdf:type of biolink:Association should be fixed at rdf:Statement
-  repeated string type = 54;
+  repeated string type = 53;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 55;
+  repeated string category = 54;
+  // a sequence variant in which the allele state is associated with some other entity
+  SequenceVariant subject = 55;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   Gene object = 56;
   // Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats

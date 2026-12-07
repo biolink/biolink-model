@@ -6417,7 +6417,7 @@
       "is_a": "statement_qualifier",
       "domain": "Association",
       "slot_uri": "https://w3id.org/biolink/vocab/species_context_qualifier",
-      "owner": "MacromolecularMachineToEntityAssociationMixin",
+      "owner": "MacromolecularMachineToCellularComponentAssociation",
       "domain_of": [
         "PredicateMapping",
         "Association",
@@ -6430,7 +6430,9 @@
         "ChemicalAffectsBiologicalEntityAssociation",
         "ChemicalGeneSensitivityAssociation",
         "GeneAffectsChemicalAssociation",
-        "MacromolecularMachineToEntityAssociationMixin"
+        "MacromolecularMachineToMolecularActivityAssociation",
+        "MacromolecularMachineToBiologicalProcessAssociation",
+        "MacromolecularMachineToCellularComponentAssociation"
       ],
       "range": "OrganismTaxon",
       "@type": "SlotDefinition"
@@ -13900,26 +13902,17 @@
       "is_a": "association_slot",
       "domain": "Association",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "owner": "OrganismTaxonToEntityAssociation",
+      "owner": "CaseToGeneAssociation",
       "domain_of": [
         "Association",
         "GeneToGeneAssociation",
-        "CaseToEntityAssociationMixin",
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "DiseaseToEntityAssociationMixin",
         "FrequencyQualifierMixin",
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-        "GenotypeToEntityAssociationMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
-        "CaseToGeneAssociation",
-        "GeneToEntityAssociationMixin",
-        "VariantToEntityAssociationMixin",
-        "ModelToDiseaseAssociationMixin",
-        "MacromolecularMachineToEntityAssociationMixin",
-        "OrganismTaxonToEntityAssociation"
+        "CaseToGeneAssociation"
       ],
       "range": "NamedThing",
       "required": true,
@@ -13952,26 +13945,17 @@
       "is_a": "association_slot",
       "domain": "Association",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#object",
-      "owner": "OrganismTaxonToEntityAssociation",
+      "owner": "CaseToGeneAssociation",
       "domain_of": [
         "Association",
         "GeneToGeneAssociation",
-        "CaseToEntityAssociationMixin",
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "DiseaseToEntityAssociationMixin",
         "FrequencyQualifierMixin",
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-        "GenotypeToEntityAssociationMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
-        "CaseToGeneAssociation",
-        "GeneToEntityAssociationMixin",
-        "VariantToEntityAssociationMixin",
-        "ModelToDiseaseAssociationMixin",
-        "MacromolecularMachineToEntityAssociationMixin",
-        "OrganismTaxonToEntityAssociation"
+        "CaseToGeneAssociation"
       ],
       "range": "NamedThing",
       "required": true,
@@ -14004,27 +13988,18 @@
       "is_a": "association_slot",
       "domain": "Association",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
-      "owner": "OrganismTaxonToEntityAssociation",
+      "owner": "CaseToGeneAssociation",
       "domain_of": [
         "PredicateMapping",
         "Association",
         "GeneToGeneAssociation",
-        "CaseToEntityAssociationMixin",
         "ChemicalEntityToChemicalEntityAssociation",
         "NamedThingAssociatedWithLikelihoodOfNamedThingAssociation",
         "MaterialSampleDerivationAssociation",
-        "DiseaseToEntityAssociationMixin",
         "FrequencyQualifierMixin",
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-        "GenotypeToEntityAssociationMixin",
         "CaseToDiseaseAssociation",
         "CaseToVariantAssociation",
-        "CaseToGeneAssociation",
-        "GeneToEntityAssociationMixin",
-        "VariantToEntityAssociationMixin",
-        "ModelToDiseaseAssociationMixin",
-        "MacromolecularMachineToEntityAssociationMixin",
-        "OrganismTaxonToEntityAssociation"
+        "CaseToGeneAssociation"
       ],
       "range": "uriorcurie",
       "required": true,
@@ -19220,42 +19195,6 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "case_to_entity_association_mixin_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "the case (e.g. patient) that has the property",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "CaseToEntityAssociationMixin",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "CaseToEntityAssociationMixin",
-      "domain_of": [
-        "CaseToEntityAssociationMixin"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "Case",
-      "required": true,
-      "@type": "SlotDefinition"
-    },
-    {
       "name": "chemical_entity_to_chemical_entity_association_object",
       "definition_uri": "https://w3id.org/biolink/vocab/object",
       "local_names": {
@@ -23061,7 +23000,7 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "disease_to_entity_association_mixin_subject",
+      "name": "disease_to_exposure_event_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
         "ga4gh": {
@@ -23097,12 +23036,12 @@
         "ncit",
         "doid"
       ],
-      "domain": "DiseaseToEntityAssociationMixin",
+      "domain": "DiseaseToExposureEventAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "alias": "subject",
-      "owner": "DiseaseToEntityAssociationMixin",
+      "owner": "DiseaseToExposureEventAssociation",
       "domain_of": [
-        "DiseaseToEntityAssociationMixin"
+        "DiseaseToExposureEventAssociation"
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
@@ -23455,7 +23394,7 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "disease_or_phenotypic_feature_to_entity_association_mixin_subject",
+      "name": "disease_or_phenotypic_feature_to_location_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
         "ga4gh": {
@@ -23489,12 +23428,12 @@
         "http://purl.org/oban/association_has_subject"
       ],
       "is_a": "subject",
-      "domain": "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
+      "domain": "DiseaseOrPhenotypicFeatureToLocationAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "alias": "subject",
-      "owner": "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
+      "owner": "DiseaseOrPhenotypicFeatureToLocationAssociation",
       "domain_of": [
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin"
+        "DiseaseOrPhenotypicFeatureToLocationAssociation"
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
@@ -23542,6 +23481,54 @@
       "is_usage_slot": true,
       "usage_slot_name": "object",
       "range": "AnatomicalEntity",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "disease_or_phenotypic_feature_to_genetic_inheritance_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "disease or phenotype",
+      "examples": [
+        {
+          "value": "MONDO:0017314",
+          "description": "Ehlers-Danlos syndrome, vascular type",
+          "@type": "Example"
+        },
+        {
+          "value": "MP:0013229",
+          "description": "abnormal brain ventricle size",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation",
+      "domain_of": [
+        "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "DiseaseOrPhenotypicFeature",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -23674,42 +23661,6 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "genotype_to_entity_association_mixin_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "genotype that is the subject of the association",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "GenotypeToEntityAssociationMixin",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "GenotypeToEntityAssociationMixin",
-      "domain_of": [
-        "GenotypeToEntityAssociationMixin"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "Genotype",
-      "required": true,
-      "@type": "SlotDefinition"
-    },
-    {
       "name": "genotype_to_phenotypic_feature_association_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/predicate",
       "local_names": {
@@ -23831,7 +23782,14 @@
           "local_name_value": "node with outgoing relationship"
         }
       },
-      "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+      "description": "disease class",
+      "examples": [
+        {
+          "value": "MONDO:0017314",
+          "description": "Ehlers-Danlos syndrome, vascular type",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "mappings": [
         "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
@@ -23841,6 +23799,13 @@
         "http://purl.org/oban/association_has_subject"
       ],
       "is_a": "subject",
+      "values_from": [
+        "mondo",
+        "omim",
+        "ORDO",
+        "ncit",
+        "doid"
+      ],
       "domain": "DiseaseToPhenotypicFeatureAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "alias": "subject",
@@ -23920,6 +23885,13 @@
         "http://purl.org/oban/association_has_subject"
       ],
       "is_a": "subject",
+      "values_from": [
+        "mondo",
+        "omim",
+        "ORDO",
+        "ncit",
+        "doid"
+      ],
       "domain": "DiseaseToDiseaseAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "alias": "subject",
@@ -24014,6 +23986,78 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "case_to_phenotypic_feature_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "the case (e.g. patient) that has the property",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "CaseToPhenotypicFeatureAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "CaseToPhenotypicFeatureAssociation",
+      "domain_of": [
+        "CaseToPhenotypicFeatureAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "Case",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "case_to_disease_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "the case (e.g. patient) that has the property",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "CaseToDiseaseAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "CaseToDiseaseAssociation",
+      "domain_of": [
+        "CaseToDiseaseAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "Case",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "case_to_disease_association_object",
       "definition_uri": "https://w3id.org/biolink/vocab/object",
       "local_names": {
@@ -24046,6 +24090,42 @@
       "is_usage_slot": true,
       "usage_slot_name": "object",
       "range": "Disease",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "case_to_variant_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "the case (e.g. patient) that has the property",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "CaseToVariantAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "CaseToVariantAssociation",
+      "domain_of": [
+        "CaseToVariantAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "Case",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -24101,6 +24181,42 @@
       "is_usage_slot": true,
       "usage_slot_name": "has zygosity",
       "range": "Zygosity",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "case_to_gene_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "the case (e.g. patient) that has the property",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "CaseToGeneAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "CaseToGeneAssociation",
+      "domain_of": [
+        "CaseToGeneAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "Case",
+      "required": true,
       "@type": "SlotDefinition"
     },
     {
@@ -24210,92 +24326,6 @@
       "is_usage_slot": true,
       "usage_slot_name": "object",
       "range": "BehavioralFeature",
-      "required": true,
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "gene_to_entity_association_mixin_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "gene that is the subject of the association",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "GeneToEntityAssociationMixin",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "GeneToEntityAssociationMixin",
-      "domain_of": [
-        "GeneToEntityAssociationMixin"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "GeneOrGeneProduct",
-      "required": true,
-      "inlined": true,
-      "inlined_as_list": true,
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "variant_to_entity_association_mixin_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "a sequence variant in which the allele state is associated with some other entity",
-      "examples": [
-        {
-          "value": "CLINVAR:38077",
-          "description": "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)",
-          "@type": "Example"
-        },
-        {
-          "value": "ClinGen:CA024716",
-          "description": "chr13:g.32921033G>C (hg19) in ClinGen",
-          "@type": "Example"
-        }
-      ],
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "VariantToEntityAssociationMixin",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "VariantToEntityAssociationMixin",
-      "domain_of": [
-        "VariantToEntityAssociationMixin"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "SequenceVariant",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -25050,6 +25080,54 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "variant_to_gene_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "a sequence variant in which the allele state is associated with some other entity",
+      "examples": [
+        {
+          "value": "CLINVAR:38077",
+          "description": "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)",
+          "@type": "Example"
+        },
+        {
+          "value": "ClinGen:CA024716",
+          "description": "chr13:g.32921033G>C (hg19) in ClinGen",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "subject",
+      "domain": "VariantToGeneAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "VariantToGeneAssociation",
+      "domain_of": [
+        "VariantToGeneAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "SequenceVariant",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "variant_to_gene_association_object",
       "definition_uri": "https://w3id.org/biolink/vocab/object",
       "local_names": {
@@ -25444,6 +25522,18 @@
         }
       },
       "description": "a sequence variant in which the allele state is associated in some way with the phenotype state",
+      "examples": [
+        {
+          "value": "CLINVAR:38077",
+          "description": "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)",
+          "@type": "Example"
+        },
+        {
+          "value": "ClinGen:CA024716",
+          "description": "chr13:g.32921033G>C (hg19) in ClinGen",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "mappings": [
         "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
@@ -25505,7 +25595,7 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "NamedThing",
+      "range": "SequenceVariant",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -25621,7 +25711,7 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "NamedThing",
+      "range": "Genotype",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -25706,43 +25796,7 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "model_to_disease_association_mixin_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "The entity that serves as the model of the disease. This may be an organism, a strain of organism, a genotype or variant that exhibits similar features, or a gene that when mutated exhibits features of the disease",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "ModelToDiseaseAssociationMixin",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "ModelToDiseaseAssociationMixin",
-      "domain_of": [
-        "ModelToDiseaseAssociationMixin"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "NamedThing",
-      "required": true,
-      "@type": "SlotDefinition"
-    },
-    {
-      "name": "model_to_disease_association_mixin_predicate",
+      "name": "gene_as_a_model_of_disease_association_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/predicate",
       "local_names": {
         "ga4gh": {
@@ -25763,18 +25817,18 @@
         "http://www.w3.org/2002/07/owl#annotatedProperty",
         "http://purl.org/oban/association_has_predicate"
       ],
-      "is_a": "predicate",
-      "domain": "ModelToDiseaseAssociationMixin",
+      "is_a": "gene_to_disease_association_predicate",
+      "domain": "GeneAsAModelOfDiseaseAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
       "alias": "predicate",
-      "owner": "ModelToDiseaseAssociationMixin",
+      "owner": "GeneAsAModelOfDiseaseAssociation",
       "domain_of": [
-        "ModelToDiseaseAssociationMixin"
+        "GeneAsAModelOfDiseaseAssociation"
       ],
       "subproperty_of": "model_of",
       "is_usage_slot": true,
       "usage_slot_name": "predicate",
-      "range": "uriorcurie",
+      "range": "GeneToDiseasePredicateEnum",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -25817,6 +25871,43 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "variant_as_a_model_of_disease_association_predicate",
+      "definition_uri": "https://w3id.org/biolink/vocab/predicate",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation predicate"
+        },
+        "translator": {
+          "local_name_source": "translator",
+          "local_name_value": "predicate"
+        }
+      },
+      "description": "The relationship to the disease",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedProperty",
+        "http://purl.org/oban/association_has_predicate"
+      ],
+      "is_a": "variant_to_disease_association_predicate",
+      "domain": "VariantAsAModelOfDiseaseAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
+      "alias": "predicate",
+      "owner": "VariantAsAModelOfDiseaseAssociation",
+      "domain_of": [
+        "VariantAsAModelOfDiseaseAssociation"
+      ],
+      "subproperty_of": "model_of",
+      "is_usage_slot": true,
+      "usage_slot_name": "predicate",
+      "range": "uriorcurie",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "variant_as_a_model_of_disease_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
@@ -25849,6 +25940,43 @@
       "is_usage_slot": true,
       "usage_slot_name": "subject",
       "range": "SequenceVariant",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "genotype_as_a_model_of_disease_association_predicate",
+      "definition_uri": "https://w3id.org/biolink/vocab/predicate",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation predicate"
+        },
+        "translator": {
+          "local_name_source": "translator",
+          "local_name_value": "predicate"
+        }
+      },
+      "description": "The relationship to the disease",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedProperty",
+        "http://purl.org/oban/association_has_predicate"
+      ],
+      "is_a": "genotype_to_disease_association_predicate",
+      "domain": "GenotypeAsAModelOfDiseaseAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
+      "alias": "predicate",
+      "owner": "GenotypeAsAModelOfDiseaseAssociation",
+      "domain_of": [
+        "GenotypeAsAModelOfDiseaseAssociation"
+      ],
+      "subproperty_of": "model_of",
+      "is_usage_slot": true,
+      "usage_slot_name": "predicate",
+      "range": "uriorcurie",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -25889,6 +26017,43 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "cell_line_as_a_model_of_disease_association_predicate",
+      "definition_uri": "https://w3id.org/biolink/vocab/predicate",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation predicate"
+        },
+        "translator": {
+          "local_name_source": "translator",
+          "local_name_value": "predicate"
+        }
+      },
+      "description": "The relationship to the disease",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedProperty",
+        "http://purl.org/oban/association_has_predicate"
+      ],
+      "is_a": "predicate",
+      "domain": "CellLineAsAModelOfDiseaseAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
+      "alias": "predicate",
+      "owner": "CellLineAsAModelOfDiseaseAssociation",
+      "domain_of": [
+        "CellLineAsAModelOfDiseaseAssociation"
+      ],
+      "subproperty_of": "model_of",
+      "is_usage_slot": true,
+      "usage_slot_name": "predicate",
+      "range": "uriorcurie",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "cell_line_as_a_model_of_disease_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
@@ -25921,6 +26086,43 @@
       "is_usage_slot": true,
       "usage_slot_name": "subject",
       "range": "CellLine",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "organismal_entity_as_a_model_of_disease_association_predicate",
+      "definition_uri": "https://w3id.org/biolink/vocab/predicate",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation predicate"
+        },
+        "translator": {
+          "local_name_source": "translator",
+          "local_name_value": "predicate"
+        }
+      },
+      "description": "The relationship to the disease",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedProperty",
+        "http://purl.org/oban/association_has_predicate"
+      ],
+      "is_a": "predicate",
+      "domain": "OrganismalEntityAsAModelOfDiseaseAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate",
+      "alias": "predicate",
+      "owner": "OrganismalEntityAsAModelOfDiseaseAssociation",
+      "domain_of": [
+        "OrganismalEntityAsAModelOfDiseaseAssociation"
+      ],
+      "subproperty_of": "model_of",
+      "is_usage_slot": true,
+      "usage_slot_name": "predicate",
+      "range": "uriorcurie",
       "required": true,
       "@type": "SlotDefinition"
     },
@@ -26555,7 +26757,7 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "macromolecular_machine_to_entity_association_mixin_subject",
+      "name": "macromolecular_machine_to_molecular_activity_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
         "ga4gh": {
@@ -26576,18 +26778,20 @@
         "http://www.w3.org/2002/07/owl#annotatedSource",
         "http://purl.org/oban/association_has_subject"
       ],
-      "is_a": "subject",
-      "domain": "MacromolecularMachineToEntityAssociationMixin",
+      "is_a": "functional_association_subject",
+      "domain": "MacromolecularMachineToMolecularActivityAssociation",
       "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
       "alias": "subject",
-      "owner": "MacromolecularMachineToEntityAssociationMixin",
+      "owner": "MacromolecularMachineToMolecularActivityAssociation",
       "domain_of": [
-        "MacromolecularMachineToEntityAssociationMixin"
+        "MacromolecularMachineToMolecularActivityAssociation"
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "NamedThing",
+      "range": "MacromolecularMachineMixin",
       "required": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -26627,6 +26831,44 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "macromolecular_machine_to_biological_process_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "functional_association_subject",
+      "domain": "MacromolecularMachineToBiologicalProcessAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "MacromolecularMachineToBiologicalProcessAssociation",
+      "domain_of": [
+        "MacromolecularMachineToBiologicalProcessAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "MacromolecularMachineMixin",
+      "required": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "macromolecular_machine_to_biological_process_association_object",
       "definition_uri": "https://w3id.org/biolink/vocab/object",
       "local_names": {
@@ -26660,6 +26902,44 @@
       "usage_slot_name": "object",
       "range": "BiologicalProcess",
       "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "macromolecular_machine_to_cellular_component_association_subject",
+      "definition_uri": "https://w3id.org/biolink/vocab/subject",
+      "local_names": {
+        "ga4gh": {
+          "local_name_source": "ga4gh",
+          "local_name_value": "annotation subject"
+        },
+        "neo4j": {
+          "local_name_source": "neo4j",
+          "local_name_value": "node with outgoing relationship"
+        }
+      },
+      "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "mappings": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
+      ],
+      "exact_mappings": [
+        "http://www.w3.org/2002/07/owl#annotatedSource",
+        "http://purl.org/oban/association_has_subject"
+      ],
+      "is_a": "functional_association_subject",
+      "domain": "MacromolecularMachineToCellularComponentAssociation",
+      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
+      "alias": "subject",
+      "owner": "MacromolecularMachineToCellularComponentAssociation",
+      "domain_of": [
+        "MacromolecularMachineToCellularComponentAssociation"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "subject",
+      "range": "MacromolecularMachineMixin",
+      "required": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -28137,42 +28417,6 @@
       "@type": "SlotDefinition"
     },
     {
-      "name": "organism_taxon_to_entity_association_subject",
-      "definition_uri": "https://w3id.org/biolink/vocab/subject",
-      "local_names": {
-        "ga4gh": {
-          "local_name_source": "ga4gh",
-          "local_name_value": "annotation subject"
-        },
-        "neo4j": {
-          "local_name_source": "neo4j",
-          "local_name_value": "node with outgoing relationship"
-        }
-      },
-      "description": "organism taxon that is the subject of the association",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mappings": [
-        "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
-      ],
-      "exact_mappings": [
-        "http://www.w3.org/2002/07/owl#annotatedSource",
-        "http://purl.org/oban/association_has_subject"
-      ],
-      "is_a": "subject",
-      "domain": "OrganismTaxonToEntityAssociation",
-      "slot_uri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject",
-      "alias": "subject",
-      "owner": "OrganismTaxonToEntityAssociation",
-      "domain_of": [
-        "OrganismTaxonToEntityAssociation"
-      ],
-      "is_usage_slot": true,
-      "usage_slot_name": "subject",
-      "range": "OrganismTaxon",
-      "required": true,
-      "@type": "SlotDefinition"
-    },
-    {
       "name": "organism_taxon_to_organism_taxon_association_subject",
       "definition_uri": "https://w3id.org/biolink/vocab/subject",
       "local_names": {
@@ -28185,7 +28429,7 @@
           "local_name_value": "node with outgoing relationship"
         }
       },
-      "description": "connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.",
+      "description": "organism taxon that is the subject of the association",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "mappings": [
         "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject"
@@ -38671,24 +38915,6 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "CaseToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/CaseToEntityAssociationMixin",
-      "description": "An abstract association for use where the case is the subject",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "case_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/CaseToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "ChemicalEntityToChemicalEntityAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntityToChemicalEntityAssociation",
       "description": "A relationship between two chemical entities. This can encompass actual interactions as well as temporal causal edges, e.g. one chemical converted to another.",
@@ -39443,9 +39669,6 @@
       "description": "An interaction between a gene or gene product and a biological process or pathway.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "GeneToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -40922,32 +41145,11 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "DiseaseToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/DiseaseToEntityAssociationMixin",
-      "description": "A mixin applied to any association whose subject (source node) is a disease.",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "disease_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/DiseaseToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "DiseaseToExposureEventAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/DiseaseToExposureEventAssociation",
       "description": "An association between an exposure event and a disease.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "DiseaseToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -40955,7 +41157,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "predicate",
         "negated",
         "qualifier",
@@ -41005,6 +41206,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "disease_to_exposure_event_association_subject",
         "disease_to_exposure_event_association_object"
       ],
       "slot_usage": {},
@@ -41428,31 +41630,11 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "disease_or_phenotypic_feature_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/DiseaseOrPhenotypicFeatureToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "DiseaseOrPhenotypicFeatureToLocationAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/DiseaseOrPhenotypicFeatureToLocationAssociation",
       "description": "An association between either a disease or a phenotypic feature and an anatomical entity, where the disease/feature manifests in that site.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -41460,7 +41642,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "predicate",
         "negated",
         "qualifier",
@@ -41510,6 +41691,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "disease_or_phenotypic_feature_to_location_association_subject",
         "disease_or_phenotypic_feature_to_location_association_object"
       ],
       "slot_usage": {},
@@ -41522,9 +41704,6 @@
       "description": "An association between either a disease or a phenotypic feature and its mode of (genetic) inheritance.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "DiseaseOrPhenotypicFeatureToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -41532,7 +41711,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "negated",
         "qualifier",
         "qualifiers",
@@ -41581,6 +41759,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "disease_or_phenotypic_feature_to_genetic_inheritance_association_subject",
         "disease_or_phenotypic_feature_to_genetic_inheritance_association_predicate",
         "disease_or_phenotypic_feature_to_genetic_inheritance_association_object"
       ],
@@ -41621,31 +41800,13 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "GenotypeToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/GenotypeToEntityAssociationMixin",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "genotype_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/GenotypeToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "GenotypeToPhenotypicFeatureAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/GenotypeToPhenotypicFeatureAssociation",
       "description": "Any association between one genotype and a phenotypic feature, where having the genotype confers the phenotype, either in isolation or through environment",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "EntityToPhenotypicFeatureAssociationMixin",
-        "GenotypeToEntityAssociationMixin"
+        "EntityToPhenotypicFeatureAssociationMixin"
       ],
       "slots": [
         "id",
@@ -41833,8 +41994,7 @@
       "is_a": "Association",
       "mixins": [
         "FrequencyQuantifier",
-        "EntityToPhenotypicFeatureAssociationMixin",
-        "DiseaseToEntityAssociationMixin"
+        "EntityToPhenotypicFeatureAssociationMixin"
       ],
       "slots": [
         "id",
@@ -41927,7 +42087,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "DiseaseToEntityAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -42015,8 +42174,7 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "EntityToPhenotypicFeatureAssociationMixin",
-        "CaseToEntityAssociationMixin"
+        "EntityToPhenotypicFeatureAssociationMixin"
       ],
       "slots": [
         "id",
@@ -42025,7 +42183,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "predicate",
         "object",
         "qualifier",
@@ -42077,6 +42234,7 @@
         "association_category",
         "negated",
         "onset_qualifier",
+        "case_to_phenotypic_feature_association_subject",
         "frequency_qualifier",
         "subject_aspect_qualifier",
         "subject_direction_qualifier",
@@ -42109,9 +42267,6 @@
       "description": "An association between a Case (patient) and a Disease",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "CaseToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -42167,7 +42322,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
-        "subject",
+        "case_to_disease_association_subject",
         "predicate",
         "case_to_disease_association_object",
         "onset_qualifier"
@@ -42182,9 +42337,6 @@
       "description": "Association between a Case and a Genetic Variant",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "CaseToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -42240,7 +42392,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
-        "subject",
+        "case_to_variant_association_subject",
         "predicate",
         "case_to_variant_association_object",
         "case_to_variant_association_has_zygosity"
@@ -42255,9 +42407,6 @@
       "description": "Association between a Case and a Gene (e.g., indicating a gene of interest for the case)",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "CaseToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -42313,7 +42462,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
-        "subject",
+        "case_to_gene_association_subject",
         "predicate",
         "case_to_gene_association_object"
       ],
@@ -42414,47 +42563,6 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "GeneToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/GeneToEntityAssociationMixin",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "gene_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/GeneToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
-      "name": "VariantToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/VariantToEntityAssociationMixin",
-      "local_names": [
-        {
-          "local_name_source": "ga4gh",
-          "local_name_value": "variant annotation",
-          "@type": "LocalName"
-        }
-      ],
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "variant_to_entity_association_mixin_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/VariantToEntityAssociationMixin",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "GeneToPhenotypicFeatureAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/GeneToPhenotypicFeatureAssociation",
       "description": "An association between a gene or gene product and a phenotypic feature, where variation in the gene is correlated with the phenotypic feature.",
@@ -42473,8 +42581,7 @@
       ],
       "is_a": "Association",
       "mixins": [
-        "EntityToPhenotypicFeatureAssociationMixin",
-        "GeneToEntityAssociationMixin"
+        "EntityToPhenotypicFeatureAssociationMixin"
       ],
       "slots": [
         "id",
@@ -42603,7 +42710,6 @@
       ],
       "is_a": "Association",
       "mixins": [
-        "GeneToEntityAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -42694,9 +42800,6 @@
       "description": "An association between a gene and a disease where variation in the gene has been shown to have a causal role in the disease.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "GeneToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -42800,8 +42903,7 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "EntityToDiseaseAssociationMixin",
-        "GeneToEntityAssociationMixin"
+        "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
         "id",
@@ -42893,8 +42995,7 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "GeneToDiseaseAssociation",
       "mixins": [
-        "EntityToDiseaseAssociationMixin",
-        "GeneToEntityAssociationMixin"
+        "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
         "id",
@@ -43080,9 +43181,6 @@
       "description": "An association between a variant and a gene, where the variant has a genetic association with the gene (i.e. is in linkage disequilibrium)",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "mixins": [
-        "VariantToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -43090,7 +43188,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "negated",
         "qualifier",
         "qualifiers",
@@ -43139,6 +43236,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "variant_to_gene_association_subject",
         "variant_to_gene_association_object",
         "variant_to_gene_association_predicate"
       ],
@@ -43167,7 +43265,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "subject",
         "negated",
         "qualifier",
         "qualifiers",
@@ -43216,6 +43313,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "variant_to_gene_association_subject",
         "variant_to_gene_association_object",
         "variant_to_gene_expression_association_predicate",
         "gene_expression_mixin_quantifier_qualifier",
@@ -43239,7 +43337,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "VariantToEntityAssociationMixin",
         "FrequencyQuantifier",
         "FrequencyQualifierMixin"
       ],
@@ -43395,7 +43492,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "VariantToEntityAssociationMixin",
         "EntityToPhenotypicFeatureAssociationMixin"
       ],
       "slots": [
@@ -43491,7 +43587,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "VariantToEntityAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43582,7 +43677,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "GenotypeToEntityAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43664,28 +43758,12 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "ModelToDiseaseAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/ModelToDiseaseAssociationMixin",
-      "description": "This mixin is used for any association class for which the subject (source node) plays the role of a 'model', in that it recapitulates some features of the disease in a way that is useful for studying the disease outside a patient carrying the disease",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "model_to_disease_association_mixin_subject",
-        "model_to_disease_association_mixin_predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/ModelToDiseaseAssociationMixin",
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "GeneAsAModelOfDiseaseAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/GeneAsAModelOfDiseaseAssociation",
       "description": "An association in which a gene (e.g., a model-organism ortholog of a known disease gene) serves as a model of a human disease - for example, because mutants of the gene recapitulate core features of the disease.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "GeneToDiseaseAssociation",
       "mixins": [
-        "ModelToDiseaseAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43751,7 +43829,6 @@
         "diseases_confidence_score",
         "gene2phenotype_confidence_category",
         "gene_to_disease_association_object",
-        "gene_to_disease_association_predicate",
         "frequency_qualifier",
         "subject_direction_qualifier",
         "object_aspect_qualifier",
@@ -43760,6 +43837,7 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "gene_as_a_model_of_disease_association_predicate",
         "gene_as_a_model_of_disease_association_subject"
       ],
       "slot_usage": {},
@@ -43778,7 +43856,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "VariantToDiseaseAssociation",
       "mixins": [
-        "ModelToDiseaseAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43836,7 +43913,6 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
-        "variant_to_disease_association_predicate",
         "variant_to_disease_association_object",
         "frequency_qualifier",
         "subject_aspect_qualifier",
@@ -43849,6 +43925,7 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "variant_as_a_model_of_disease_association_predicate",
         "variant_as_a_model_of_disease_association_subject"
       ],
       "slot_usage": {},
@@ -43867,7 +43944,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "GenotypeToDiseaseAssociation",
       "mixins": [
-        "ModelToDiseaseAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43925,7 +44001,6 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
-        "genotype_to_disease_association_predicate",
         "genotype_to_disease_association_object",
         "frequency_qualifier",
         "subject_aspect_qualifier",
@@ -43938,6 +44013,7 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "genotype_as_a_model_of_disease_association_predicate",
         "genotype_as_a_model_of_disease_association_subject"
       ],
       "slot_usage": {},
@@ -43956,7 +44032,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "CellLineToDiseaseOrPhenotypicFeatureAssociation",
       "mixins": [
-        "ModelToDiseaseAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -43966,7 +44041,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "predicate",
         "object",
         "negated",
         "qualifier",
@@ -44027,6 +44101,7 @@
         "object_specialization_qualifier",
         "anatomical_context_qualifier",
         "population_context_qualifier",
+        "cell_line_as_a_model_of_disease_association_predicate",
         "cell_line_as_a_model_of_disease_association_subject"
       ],
       "slot_usage": {},
@@ -44045,7 +44120,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "mixins": [
-        "ModelToDiseaseAssociationMixin",
         "EntityToDiseaseAssociationMixin"
       ],
       "slots": [
@@ -44055,7 +44129,6 @@
         "description",
         "has_attribute",
         "deprecated",
-        "predicate",
         "object",
         "negated",
         "qualifier",
@@ -44105,6 +44178,7 @@
         "species_context_qualifier",
         "association_type",
         "association_category",
+        "organismal_entity_as_a_model_of_disease_association_predicate",
         "organismal_entity_as_a_model_of_disease_association_subject",
         "frequency_qualifier",
         "subject_aspect_qualifier",
@@ -44594,30 +44668,11 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "MacromolecularMachineToEntityAssociationMixin",
-      "definition_uri": "https://w3id.org/biolink/vocab/MacromolecularMachineToEntityAssociationMixin",
-      "description": "an association which has a macromolecular machine mixin as a subject",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "macromolecular_machine_to_entity_association_mixin_subject",
-        "predicate",
-        "object",
-        "species_context_qualifier"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/MacromolecularMachineToEntityAssociationMixin",
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "MacromolecularMachineToMolecularActivityAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/MacromolecularMachineToMolecularActivityAssociation",
       "description": "A functional association between a macromolecular machine (gene, gene product or complex) and a molecular activity (as represented in the GO molecular function branch), where the entity carries out the activity, or contributes to its execution.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "FunctionalAssociation",
-      "mixins": [
-        "MacromolecularMachineToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -44671,10 +44726,10 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
-        "species_context_qualifier",
         "association_type",
         "association_category",
-        "functional_association_subject",
+        "species_context_qualifier",
+        "macromolecular_machine_to_molecular_activity_association_subject",
         "macromolecular_machine_to_molecular_activity_association_object"
       ],
       "slot_usage": {},
@@ -44687,9 +44742,6 @@
       "description": "A functional association between a macromolecular machine (gene, gene product or complex) and a biological process or pathway (as represented in the GO biological process branch), where the entity carries out some part of the process, regulates it, or acts upstream of it.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "FunctionalAssociation",
-      "mixins": [
-        "MacromolecularMachineToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -44743,10 +44795,10 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
-        "species_context_qualifier",
         "association_type",
         "association_category",
-        "functional_association_subject",
+        "species_context_qualifier",
+        "macromolecular_machine_to_biological_process_association_subject",
         "macromolecular_machine_to_biological_process_association_object"
       ],
       "slot_usage": {},
@@ -44759,9 +44811,6 @@
       "description": "A functional association between a macromolecular machine (gene, gene product or complex) and a cellular component (as represented in the GO cellular component branch), where the entity carries out its function in the cellular component.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "FunctionalAssociation",
-      "mixins": [
-        "MacromolecularMachineToEntityAssociationMixin"
-      ],
       "slots": [
         "id",
         "iri",
@@ -44815,10 +44864,10 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
-        "species_context_qualifier",
         "association_type",
         "association_category",
-        "functional_association_subject",
+        "species_context_qualifier",
+        "macromolecular_machine_to_cellular_component_association_subject",
         "macromolecular_machine_to_cellular_component_association_object"
       ],
       "slot_usage": {},
@@ -46464,33 +46513,12 @@
       "@type": "ClassDefinition"
     },
     {
-      "name": "OrganismTaxonToEntityAssociation",
-      "definition_uri": "https://w3id.org/biolink/vocab/OrganismTaxonToEntityAssociation",
-      "description": "An association between an organism taxon and another entity",
-      "from_schema": "https://w3id.org/biolink/vocab/",
-      "mixin": true,
-      "slots": [
-        "organism_taxon_to_entity_association_subject",
-        "predicate",
-        "object"
-      ],
-      "slot_usage": {},
-      "class_uri": "https://w3id.org/biolink/vocab/OrganismTaxonToEntityAssociation",
-      "defining_slots": [
-        "subject"
-      ],
-      "@type": "ClassDefinition"
-    },
-    {
       "name": "OrganismTaxonToOrganismTaxonAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/OrganismTaxonToOrganismTaxonAssociation",
       "description": "A relationship between two organism taxon nodes",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "abstract": true,
-      "mixins": [
-        "OrganismTaxonToEntityAssociation"
-      ],
       "slots": [
         "id",
         "iri",
@@ -46710,9 +46738,6 @@
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
       "abstract": true,
-      "mixins": [
-        "OrganismTaxonToEntityAssociation"
-      ],
       "slots": [
         "id",
         "iri",
@@ -46779,8 +46804,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-07T20:11:06",
-  "source_file_size": 545294,
+  "source_file_date": "2026-12-07T20:20:19",
+  "source_file_size": 542846,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
