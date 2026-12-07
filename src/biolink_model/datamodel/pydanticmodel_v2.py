@@ -7713,33 +7713,6 @@ class PairwiseMolecularInteraction(PairwiseGeneToGeneInteraction):
     deprecated: Optional[bool] = Field(default=None, description="""A boolean flag indicating that an entity is no longer considered current or valid.""")
 
 
-class CellLineToEntityAssociationMixin(ConfiguredBaseModel):
-    """
-    An relationship between a cell line and another entity
-    """
-    subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-
-
-class ChemicalEntityToEntityAssociationMixin(ConfiguredBaseModel):
-    """
-    An interaction between a chemical entity and another entity
-    """
-    subject: str = Field(default=..., description="""the chemical entity that is an interactor""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-
-
-class DrugToEntityAssociationMixin(ChemicalEntityToEntityAssociationMixin):
-    """
-    An interaction between a drug and another entity
-    """
-    subject: str = Field(default=..., description="""the drug that is an interactor""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-
-
 class CaseToEntityAssociationMixin(ConfiguredBaseModel):
     """
     An abstract association for use where the case is the subject
@@ -8863,7 +8836,7 @@ class GeneAffectsChemicalAssociation(Association):
     deprecated: Optional[bool] = Field(default=None, description="""A boolean flag indicating that an entity is no longer considered current or valid.""")
 
 
-class DrugToGeneAssociation(DrugToEntityAssociationMixin, Association):
+class DrugToGeneAssociation(Association):
     """
     An interaction between a drug and a gene or gene product.
     """
@@ -8924,15 +8897,6 @@ class DrugToGeneAssociation(DrugToEntityAssociationMixin, Association):
     description: Optional[str] = Field(default=None, description="""a human-readable description of an entity""")
     has_attribute: Optional[list[str]] = Field(default=None, description="""connects any entity to an attribute""")
     deprecated: Optional[bool] = Field(default=None, description="""A boolean flag indicating that an entity is no longer considered current or valid.""")
-
-
-class MaterialSampleToEntityAssociationMixin(ConfiguredBaseModel):
-    """
-    An association between a material sample and something.
-    """
-    subject: str = Field(default=..., description="""the material sample being described""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
 
 
 class MaterialSampleDerivationAssociation(Association):
@@ -9007,16 +8971,7 @@ class DiseaseToEntityAssociationMixin(ConfiguredBaseModel):
     object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
 
 
-class EntityToExposureEventAssociationMixin(ConfiguredBaseModel):
-    """
-    An association between some entity and an exposure event.
-    """
-    subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-
-
-class DiseaseToExposureEventAssociation(EntityToExposureEventAssociationMixin, DiseaseToEntityAssociationMixin, Association):
+class DiseaseToExposureEventAssociation(DiseaseToEntityAssociationMixin, Association):
     """
     An association between an exposure event and a disease.
     """
@@ -9079,16 +9034,7 @@ class DiseaseToExposureEventAssociation(EntityToExposureEventAssociationMixin, D
     deprecated: Optional[bool] = Field(default=None, description="""A boolean flag indicating that an entity is no longer considered current or valid.""")
 
 
-class EntityToOutcomeAssociationMixin(ConfiguredBaseModel):
-    """
-    An association between some entity and an outcome
-    """
-    subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-
-
-class ExposureEventToOutcomeAssociation(EntityToOutcomeAssociationMixin, Association):
+class ExposureEventToOutcomeAssociation(Association):
     """
     An association between an exposure event and an outcome.
     """
@@ -9430,13 +9376,10 @@ class EntityToDiseaseOrPhenotypicFeatureAssociationMixin(FrequencyQualifierMixin
     object: str = Field(default=..., description="""disease or phenotype""")
 
 
-class CellLineToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhenotypicFeatureAssociationMixin, CellLineToEntityAssociationMixin, Association):
+class CellLineToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhenotypicFeatureAssociationMixin, Association):
     """
     An relationship between a cell line and a disease or a phenotype, where the cell line is derived from an individual with that disease or phenotype.
     """
-    subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""disease or phenotype""")
     subject_aspect_qualifier: Optional[GeneOrGeneProductOrChemicalEntityAspectEnum] = Field(default=None, description="""Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).""")
     subject_direction_qualifier: Optional[DirectionQualifierEnum] = Field(default=None, description="""Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).""")
     object_aspect_qualifier: Optional[GeneOrGeneProductOrChemicalEntityAspectEnum] = Field(default=None, description="""Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).""")
@@ -9447,6 +9390,9 @@ class CellLineToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhenotypi
     object_specialization_qualifier: Optional[str] = Field(default=None, description="""A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.""")
     anatomical_context_qualifier: Optional[list[str]] = Field(default=None, description="""A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).""")
     population_context_qualifier: Optional[str] = Field(default=None, description="""a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.""")
+    subject: str = Field(default=..., description="""connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.""")
+    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
+    object: str = Field(default=..., description="""disease or phenotype""")
     negated: Optional[bool] = Field(default=None, description="""if set to true, then the association is negated i.e. is not true""")
     qualifier: Optional[str] = Field(default=None, description="""grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes""")
     qualifiers: Optional[list[str]] = Field(default=None, description="""connects an association to qualifiers that modify or qualify the meaning of that association""")
@@ -9806,13 +9752,10 @@ class ChemicalOrDrugOrTreatmentSideEffectAssociation(EntityToDiseaseOrPhenotypic
     frequency_qualifier: Optional[str] = Field(default=None, description="""a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject""")
 
 
-class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhenotypicFeatureAssociationMixin, MaterialSampleToEntityAssociationMixin, Association):
+class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhenotypicFeatureAssociationMixin, Association):
     """
     An association between a material sample and a disease or phenotype.
     """
-    subject: str = Field(default=..., description="""the material sample being described""")
-    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
-    object: str = Field(default=..., description="""disease or phenotype""")
     subject_aspect_qualifier: Optional[GeneOrGeneProductOrChemicalEntityAspectEnum] = Field(default=None, description="""Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).""")
     subject_direction_qualifier: Optional[DirectionQualifierEnum] = Field(default=None, description="""Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).""")
     object_aspect_qualifier: Optional[GeneOrGeneProductOrChemicalEntityAspectEnum] = Field(default=None, description="""Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).""")
@@ -9823,6 +9766,9 @@ class MaterialSampleToDiseaseOrPhenotypicFeatureAssociation(EntityToDiseaseOrPhe
     object_specialization_qualifier: Optional[str] = Field(default=None, description="""A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.""")
     anatomical_context_qualifier: Optional[list[str]] = Field(default=None, description="""A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).""")
     population_context_qualifier: Optional[str] = Field(default=None, description="""a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.""")
+    subject: str = Field(default=..., description="""the material sample being described""")
+    predicate: str = Field(default=..., description="""Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats""")
+    object: str = Field(default=..., description="""disease or phenotype""")
     negated: Optional[bool] = Field(default=None, description="""if set to true, then the association is negated i.e. is not true""")
     qualifier: Optional[str] = Field(default=None, description="""grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes""")
     qualifiers: Optional[list[str]] = Field(default=None, description="""connects an association to qualifiers that modify or qualify the meaning of that association""")
@@ -14488,9 +14434,6 @@ GeneExpressionMixin.model_rebuild()
 GeneToGeneCoexpressionAssociation.model_rebuild()
 PairwiseGeneToGeneInteraction.model_rebuild()
 PairwiseMolecularInteraction.model_rebuild()
-CellLineToEntityAssociationMixin.model_rebuild()
-ChemicalEntityToEntityAssociationMixin.model_rebuild()
-DrugToEntityAssociationMixin.model_rebuild()
 CaseToEntityAssociationMixin.model_rebuild()
 ChemicalEntityToChemicalEntityAssociation.model_rebuild()
 ReactionToParticipantAssociation.model_rebuild()
@@ -14509,12 +14452,9 @@ ChemicalAffectsGeneAssociation.model_rebuild()
 ChemicalGeneSensitivityAssociation.model_rebuild()
 GeneAffectsChemicalAssociation.model_rebuild()
 DrugToGeneAssociation.model_rebuild()
-MaterialSampleToEntityAssociationMixin.model_rebuild()
 MaterialSampleDerivationAssociation.model_rebuild()
 DiseaseToEntityAssociationMixin.model_rebuild()
-EntityToExposureEventAssociationMixin.model_rebuild()
 DiseaseToExposureEventAssociation.model_rebuild()
-EntityToOutcomeAssociationMixin.model_rebuild()
 ExposureEventToOutcomeAssociation.model_rebuild()
 FrequencyQualifierMixin.model_rebuild()
 EntityToFeatureOrDiseaseQualifiersMixin.model_rebuild()
