@@ -57,7 +57,7 @@ def test_macromolecular_complex_accepts_iuphar_target_prefix(load_biolink_model)
     assert "IUPHARobj" in complex_class.id_prefixes
     assert (
         model.schema.prefixes["IUPHARobj"].prefix_reference
-        == "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId="
+        == "https://bioregistry.io/iuphar.receptor:"
     )
 
 def test_chemical_classes_accept_comptox_after_chemical_prefixes(load_biolink_model):
