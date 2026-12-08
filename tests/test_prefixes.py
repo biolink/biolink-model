@@ -1,6 +1,16 @@
 import json
+from pathlib import Path
 
 import yaml
+
+
+def test_single_prefix_map():
+    project_dir = Path("project/prefixmap")
+    package_dir = Path("src/biolink_model/prefixmaps")
+    name = "biolink-model-prefix-map.json"
+    for directory in (project_dir, package_dir):
+        assert sorted(directory.glob("biolink*prefix*map.json")) == [directory / name]
+    assert json.loads((project_dir / name).read_text()) == json.loads((package_dir / name).read_text())
 
 
 def test_ordo_prefix():
