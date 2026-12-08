@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -61,7 +62,10 @@ def test_persistent_prefix_expansions():
         with open(path) as schema_file:
             prefixes = yaml.safe_load(schema_file)["prefixes"]
         assert {prefix: prefixes[prefix] for prefix in expected} == expected
-        assert not any("?" in uri or "identifiers.org/" in uri for uri in prefixes.values())
+        for uri in prefixes.values():
+            parsed = urlsplit(uri)
+            assert not parsed.query
+            assert parsed.hostname != "identifiers.org"
 
         assert prefixes["HANCESTRO"] + "0301" == "http://purl.obolibrary.org/obo/HANCESTRO_0301"
         assert prefixes["KEGG.GENES"] + "bsu:BSU01340" == "https://bioregistry.io/kegg.genes:bsu:BSU01340"
