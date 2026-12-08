@@ -1,6 +1,7 @@
 import os
 
 import yaml
+from linkml_runtime import SchemaView
 
 
 def test_ontology_class_description_uses_biolink_prefix():
@@ -33,3 +34,25 @@ def test_genome_build_range_and_mappings():
     genome_build = schema["slots"]["genome build"]
     assert genome_build["range"] == "string"
     assert "gff3:strand" not in genome_build.get("exact_mappings", [])
+
+
+def test_proteins_in_predicate_domains():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    regulates = schema.get_slot("regulates")
+    enables = schema.get_slot("enables")
+    enabled_by = schema.get_slot("enabled by")
+    assert regulates.domain == "physical essence or occurrent"
+    assert enables.domain == "physical essence"
+    assert enabled_by.range == enables.domain
+    assert enabled_by.domain == enables.range
+
+    for subject in ("polypeptide", "protein", "protein isoform", "gene", "chemical entity", "material sample"):
+        ancestors = schema.class_ancestors(subject)
+        assert enables.domain in ancestors
+        assert regulates.domain in ancestors
+
+    for activity in ("biological process", "molecular activity"):
+        assert enables.range in schema.class_ancestors(activity)
+        assert regulates.range in schema.class_ancestors(activity)
