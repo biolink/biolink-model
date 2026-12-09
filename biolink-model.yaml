@@ -12196,11 +12196,6 @@ classes:
     is_a: association
     mixins:
       - entity to disease or phenotypic feature association mixin
-    slot_usage:
-      subject:
-        range: material sample
-        description: >-
-          the material sample being described
     defining_slots:
       - subject
       - object
@@ -12265,7 +12260,6 @@ classes:
     defining_slots:
       - subject
       - object
-
 
   exposure event to outcome association:
     description: >-
