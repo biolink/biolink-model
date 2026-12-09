@@ -65,8 +65,12 @@
          "@prefix": true
       },
       "COAR_RESOURCE": "http://purl.org/coar/resource_type/",
-      "COB": "http://example.org/UNKNOWN/COB/",
+      "COB": {
+         "@id": "http://purl.obolibrary.org/obo/COB_",
+         "@prefix": true
+      },
       "COG": "https://www.ncbi.nlm.nih.gov/research/cog-project/",
+      "COMPTOX": "http://identifiers.org/comptox/",
       "CPT": "https://www.ama-assn.org/practice-management/cpt/",
       "CTD": "http://ctdbase.org/",
       "CTD.CHEMICAL": {
@@ -1342,6 +1346,10 @@
       },
       "full_name": {
          "@id": "full_name"
+      },
+      "functionally_associated_with": {
+         "@type": "@id",
+         "@id": "functionally_associated_with"
       },
       "gene_associated_with_condition": {
          "@type": "@id",
@@ -2995,9 +3003,6 @@
       "CaseToDiseaseAssociation": {
          "@id": "CaseToDiseaseAssociation"
       },
-      "CaseToEntityAssociationMixin": {
-         "@id": "CaseToEntityAssociationMixin"
-      },
       "CaseToGeneAssociation": {
          "@id": "CaseToGeneAssociation"
       },
@@ -3021,9 +3026,6 @@
       },
       "CellLineToDiseaseOrPhenotypicFeatureAssociation": {
          "@id": "CellLineToDiseaseOrPhenotypicFeatureAssociation"
-      },
-      "CellLineToEntityAssociationMixin": {
-         "@id": "CellLineToEntityAssociationMixin"
       },
       "CellularComponent": {
          "@id": "CellularComponent"
@@ -3081,9 +3083,6 @@
       "ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation": {
          "@id": "ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation"
       },
-      "ChemicalEntityToEntityAssociationMixin": {
-         "@id": "ChemicalEntityToEntityAssociationMixin"
-      },
       "ChemicalEntityToPathwayAssociation": {
          "@id": "ChemicalEntityToPathwayAssociation"
       },
@@ -3133,9 +3132,6 @@
       },
       "ChemicalRole": {
          "@id": "ChemicalRole"
-      },
-      "ChemicalToEntityAssociationMixin": {
-         "@id": "ChemicalToEntityAssociationMixin"
       },
       "ChiSquaredAnalysisResult": {
          "@id": "ChiSquaredAnalysisResult"
@@ -3227,9 +3223,6 @@
       "DiseaseOrPhenotypicFeatureOutcome": {
          "@id": "DiseaseOrPhenotypicFeatureOutcome"
       },
-      "DiseaseOrPhenotypicFeatureToEntityAssociationMixin": {
-         "@id": "DiseaseOrPhenotypicFeatureToEntityAssociationMixin"
-      },
       "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation": {
          "@id": "DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation"
       },
@@ -3238,9 +3231,6 @@
       },
       "DiseaseToDiseaseAssociation": {
          "@id": "DiseaseToDiseaseAssociation"
-      },
-      "DiseaseToEntityAssociationMixin": {
-         "@id": "DiseaseToEntityAssociationMixin"
       },
       "DiseaseToExposureEventAssociation": {
          "@id": "DiseaseToExposureEventAssociation"
@@ -3256,9 +3246,6 @@
       },
       "DrugLabel": {
          "@id": "DrugLabel"
-      },
-      "DrugToEntityAssociationMixin": {
-         "@id": "DrugToEntityAssociationMixin"
       },
       "DrugToGeneAssociation": {
          "@id": "DrugToGeneAssociation"
@@ -3284,20 +3271,8 @@
       "EntityToDiseaseOrPhenotypicFeatureAssociationMixin": {
          "@id": "EntityToDiseaseOrPhenotypicFeatureAssociationMixin"
       },
-      "EntityToExposureEventAssociationMixin": {
-         "@id": "EntityToExposureEventAssociationMixin"
-      },
       "EntityToFeatureOrDiseaseQualifiersMixin": {
          "@id": "EntityToFeatureOrDiseaseQualifiersMixin"
-      },
-      "EntityToFeatureOrGeneQualifiersMixin": {
-         "@id": "EntityToFeatureOrGeneQualifiersMixin"
-      },
-      "EntityToFeatureOrVariantQualifiersMixin": {
-         "@id": "EntityToFeatureOrVariantQualifiersMixin"
-      },
-      "EntityToOutcomeAssociationMixin": {
-         "@id": "EntityToOutcomeAssociationMixin"
       },
       "EntityToPhenotypicFeatureAssociation": {
          "@id": "EntityToPhenotypicFeatureAssociation"
@@ -3347,17 +3322,11 @@
       "ExposureEventToPhenotypicFeatureAssociation": {
          "@id": "ExposureEventToPhenotypicFeatureAssociation"
       },
-      "FeatureOrDiseaseQualifiersToEntityMixin": {
-         "@id": "FeatureOrDiseaseQualifiersToEntityMixin"
-      },
       "Food": {
          "@id": "Food"
       },
       "FoodAdditive": {
          "@id": "FoodAdditive"
-      },
-      "FrequencyQualifierMixin": {
-         "@id": "FrequencyQualifierMixin"
       },
       "FrequencyQuantifier": {
          "@id": "FrequencyQuantifier"
@@ -3434,9 +3403,6 @@
                "@id": "rdf:predicate"
             }
          }
-      },
-      "GeneToEntityAssociationMixin": {
-         "@id": "GeneToEntityAssociationMixin"
       },
       "GeneToExpressionSiteAssociation": {
          "@id": "GeneToExpressionSiteAssociation"
@@ -3520,9 +3486,6 @@
       "GenotypeToDiseaseAssociation": {
          "@id": "GenotypeToDiseaseAssociation"
       },
-      "GenotypeToEntityAssociationMixin": {
-         "@id": "GenotypeToEntityAssociationMixin"
-      },
       "GenotypeToGeneAssociation": {
          "@id": "GenotypeToGeneAssociation"
       },
@@ -3604,9 +3567,6 @@
       "MacromolecularMachineToCellularComponentAssociation": {
          "@id": "MacromolecularMachineToCellularComponentAssociation"
       },
-      "MacromolecularMachineToEntityAssociationMixin": {
-         "@id": "MacromolecularMachineToEntityAssociationMixin"
-      },
       "MacromolecularMachineToMolecularActivityAssociation": {
          "@id": "MacromolecularMachineToMolecularActivityAssociation"
       },
@@ -3625,14 +3585,8 @@
       "MaterialSampleToDiseaseOrPhenotypicFeatureAssociation": {
          "@id": "MaterialSampleToDiseaseOrPhenotypicFeatureAssociation"
       },
-      "MaterialSampleToEntityAssociationMixin": {
-         "@id": "MaterialSampleToEntityAssociationMixin"
-      },
       "MicroRNA": {
          "@id": "MicroRNA"
-      },
-      "ModelToDiseaseAssociationMixin": {
-         "@id": "ModelToDiseaseAssociationMixin"
       },
       "MolecularActivity": {
          "@id": "MolecularActivity"
@@ -3703,9 +3657,6 @@
       },
       "OrganismTaxon": {
          "@id": "OrganismTaxon"
-      },
-      "OrganismTaxonToEntityAssociation": {
-         "@id": "OrganismTaxonToEntityAssociation"
       },
       "OrganismTaxonToEnvironmentAssociation": {
          "@id": "OrganismTaxonToEnvironmentAssociation"
@@ -3970,9 +3921,6 @@
       },
       "VariantToDiseaseAssociation": {
          "@id": "VariantToDiseaseAssociation"
-      },
-      "VariantToEntityAssociationMixin": {
-         "@id": "VariantToEntityAssociationMixin"
       },
       "VariantToGeneAssociation": {
          "@id": "VariantToGeneAssociation"
