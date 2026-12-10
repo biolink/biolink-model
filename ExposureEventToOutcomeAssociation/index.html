@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class ExposureEventToOutcomeAssociation
-      EntityToOutcomeAssociationMixin &lt;|-- ExposureEventToOutcomeAssociation
       Association &lt;|-- ExposureEventToOutcomeAssociation
 
       ExposureEventToOutcomeAssociation : adjusted_p_value
@@ -537,7 +536,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>ExposureEventToOutcomeAssociation</strong> [ <a href="../EntityToOutcomeAssociationMixin/">EntityToOutcomeAssociationMixin</a>]</li>
+<li><strong>ExposureEventToOutcomeAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -569,19 +568,19 @@
 <tr>
 <td><a href="../subject/">subject</a>: <br/> <i> connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
 <td>1 <br/> <a href="../NamedThing/">NamedThing</a></td>
-<td><a href="../EntityToOutcomeAssociationMixin/">EntityToOutcomeAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../EntityToOutcomeAssociationMixin/">EntityToOutcomeAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../object/">object</a>: <br/> <i> connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
 <td>1 <br/> <a href="../Outcome/">Outcome</a></td>
-<td><a href="../EntityToOutcomeAssociationMixin/">EntityToOutcomeAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
@@ -916,11 +915,13 @@
 description: An association between an exposure event and an outcome.
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
-mixins:
-- entity to outcome association mixin
 slots:
 - population context qualifier
 - temporal context qualifier
+slot_usage:
+  object:
+    name: object
+    range: outcome
 defining_slots:
 - subject
 - object

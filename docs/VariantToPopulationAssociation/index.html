@@ -368,9 +368,7 @@
 </div>
 <div class="mermaid"> classDiagram
     class VariantToPopulationAssociation
-      VariantToEntityAssociationMixin &lt;|-- VariantToPopulationAssociation
       FrequencyQuantifier &lt;|-- VariantToPopulationAssociation
-      FrequencyQualifierMixin &lt;|-- VariantToPopulationAssociation
       Association &lt;|-- VariantToPopulationAssociation
 
       VariantToPopulationAssociation : adjusted_p_value
@@ -543,7 +541,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>VariantToPopulationAssociation</strong> [ <a href="../VariantToEntityAssociationMixin/">VariantToEntityAssociationMixin</a> <a href="../FrequencyQuantifier/">FrequencyQuantifier</a> <a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>]</li>
+<li><strong>VariantToPopulationAssociation</strong> [ <a href="../FrequencyQuantifier/">FrequencyQuantifier</a>]</li>
 </ul>
 </li>
 </ul>
@@ -561,22 +559,10 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../subject/">subject</a>: <br/> <i> an allele that has a certain frequency in a given population </i></td>
-<td>1 <br/> <a href="../SequenceVariant/">SequenceVariant</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../VariantToEntityAssociationMixin/">VariantToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
-<td>NC_000017.11:g.43051071A&gt;T</td>
-</tr>
-<tr>
-<td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
-<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../VariantToEntityAssociationMixin/">VariantToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
+<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
+<td>direct</td>
 <td></td>
-</tr>
-<tr>
-<td><a href="../object/">object</a>: <br/> <i> the population that is observed to have the frequency </i></td>
-<td>1 <br/> <a href="../PopulationOfIndividualOrganisms/">PopulationOfIndividualOrganisms</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../VariantToEntityAssociationMixin/">VariantToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
-<td>HANCESTRO:0010</td>
 </tr>
 <tr>
 <td><a href="../has_count/">has_count</a>: <br/> <i> number in object population that carry a particular allele, aka allele count </i></td>
@@ -603,10 +589,22 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
-<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
+<td><a href="../subject/">subject</a>: <br/> <i> an allele that has a certain frequency in a given population </i></td>
+<td>1 <br/> <a href="../SequenceVariant/">SequenceVariant</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>NC_000017.11:g.43051071A&gt;T</td>
+</tr>
+<tr>
+<td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
+<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="../object/">object</a>: <br/> <i> the population that is observed to have the frequency </i></td>
+<td>1 <br/> <a href="../PopulationOfIndividualOrganisms/">PopulationOfIndividualOrganisms</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>HANCESTRO:0010</td>
 </tr>
 <tr>
 <td><a href="../negated/">negated</a>: <br/> <i> if set to true, then the association is negated i.e. is not true </i></td>
@@ -942,9 +940,9 @@ description: An association between a variant and a population, where the varian
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
 mixins:
-- variant to entity association mixin
 - frequency quantifier
-- frequency qualifier mixin
+slots:
+- frequency qualifier
 slot_usage:
   subject:
     name: subject

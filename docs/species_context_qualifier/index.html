@@ -845,8 +845,18 @@
 <td>yes</td>
 </tr>
 <tr>
-<td><a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a></td>
-<td>an association which has a macromolecular machine mixin as a subject</td>
+<td><a href="../MacromolecularMachineToMolecularActivityAssociation/">MacromolecularMachineToMolecularActivityAssociation</a></td>
+<td>A functional association between a macromolecular machine (gene, gene product or complex) and a molecular activity (as represented in the GO molecular function branch), where the entity carries out the activity, or contributes to its execution.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MacromolecularMachineToBiologicalProcessAssociation/">MacromolecularMachineToBiologicalProcessAssociation</a></td>
+<td>A functional association between a macromolecular machine (gene, gene product or complex) and a biological process or pathway (as represented in the GO biological process branch), where the entity carries out some part of the process, regulates it, or acts upstream of it.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../MacromolecularMachineToCellularComponentAssociation/">MacromolecularMachineToCellularComponentAssociation</a></td>
+<td>A functional association between a macromolecular machine (gene, gene product or complex) and a cellular component (as represented in the GO cellular component branch), where the entity carries out its function in the cellular component.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -902,7 +912,9 @@ domain_of:
 - chemical affects biological entity association
 - chemical gene sensitivity association
 - gene affects chemical association
-- macromolecular machine to entity association mixin
+- macromolecular machine to molecular activity association
+- macromolecular machine to biological process association
+- macromolecular machine to cellular component association
 range: organism taxon
 
 </code></pre>

@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class CausalGeneToDiseaseAssociation
-      GeneToEntityAssociationMixin &lt;|-- CausalGeneToDiseaseAssociation
       Association &lt;|-- CausalGeneToDiseaseAssociation
 
       CausalGeneToDiseaseAssociation : adjusted_p_value
@@ -545,7 +544,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>CausalGeneToDiseaseAssociation</strong> [ <a href="../GeneToEntityAssociationMixin/">GeneToEntityAssociationMixin</a>]</li>
+<li><strong>CausalGeneToDiseaseAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -595,19 +594,19 @@
 <tr>
 <td><a href="../subject/">subject</a>: <br/> <i> gene in which variation is shown to cause the disease. </i></td>
 <td>1 <br/> <a href="../GeneOrGeneProduct/">GeneOrGeneProduct</a></td>
-<td><a href="../Association/">Association</a>, <a href="../GeneToEntityAssociationMixin/">GeneToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../Association/">Association</a>, <a href="../GeneToEntityAssociationMixin/">GeneToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../object/">object</a>: <br/> <i> connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
 <td>1 <br/> <a href="../Disease/">Disease</a></td>
-<td><a href="../Association/">Association</a>, <a href="../GeneToEntityAssociationMixin/">GeneToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
@@ -943,8 +942,6 @@ description: An association between a gene and a disease where variation in the 
   has been shown to have a causal role in the disease.
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
-mixins:
-- gene to entity association mixin
 slots:
 - subject form or variant qualifier
 - subject aspect qualifier

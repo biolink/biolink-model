@@ -825,18 +825,18 @@
 <td>yes</td>
 </tr>
 <tr>
-<td><a href="../EntityToFeatureOrVariantQualifiersMixin/">EntityToFeatureOrVariantQualifiersMixin</a></td>
-<td>Qualifiers for entity to variant associations.</td>
+<td><a href="../EntityToPhenotypicFeatureAssociationMixin/">EntityToPhenotypicFeatureAssociationMixin</a></td>
+<td>A mixin applied to any association whose object (target node) is a phenotypic feature.</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../EntityToFeatureOrGeneQualifiersMixin/">EntityToFeatureOrGeneQualifiersMixin</a></td>
-<td>Qualifiers for entity to gene associations.</td>
+<td><a href="../PhenotypicFeatureToEntityAssociationMixin/">PhenotypicFeatureToEntityAssociationMixin</a></td>
+<td>A mixin applied to any association whose subject (source node) is a phenotypic feature.</td>
 <td>no</td>
 </tr>
 <tr>
-<td><a href="../FeatureOrDiseaseQualifiersToEntityMixin/">FeatureOrDiseaseQualifiersToEntityMixin</a></td>
-<td>Qualifiers for disease or phenotype to entity associations.</td>
+<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
+<td>mixin class for any association whose object (target node) is a disease</td>
 <td>no</td>
 </tr>
 <tr>
@@ -922,9 +922,9 @@ domain_of:
 - chemical affects biological entity association
 - chemical gene sensitivity association
 - gene affects chemical association
-- entity to feature or variant qualifiers mixin
-- entity to feature or gene qualifiers mixin
-- feature or disease qualifiers to entity mixin
+- entity to phenotypic feature association mixin
+- phenotypic feature to entity association mixin
+- entity to disease association mixin
 - entity to disease or phenotypic feature association mixin
 - gene to phenotypic feature association
 - gene to disease association

@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class CaseToVariantAssociation
-      CaseToEntityAssociationMixin &lt;|-- CaseToVariantAssociation
       Association &lt;|-- CaseToVariantAssociation
 
       CaseToVariantAssociation : adjusted_p_value
@@ -535,7 +534,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>CaseToVariantAssociation</strong> [ <a href="../CaseToEntityAssociationMixin/">CaseToEntityAssociationMixin</a>]</li>
+<li><strong>CaseToVariantAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -908,14 +907,16 @@
 description: Association between a Case and a Genetic Variant
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
-mixins:
-- case to entity association mixin
 slots:
 - subject
 - predicate
 - object
 - has zygosity
 slot_usage:
+  subject:
+    name: subject
+    description: the case (e.g. patient) that has the property
+    range: case
   object:
     name: object
     range: sequence variant

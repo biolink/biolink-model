@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class CaseToDiseaseAssociation
-      CaseToEntityAssociationMixin &lt;|-- CaseToDiseaseAssociation
       Association &lt;|-- CaseToDiseaseAssociation
 
       CaseToDiseaseAssociation : adjusted_p_value
@@ -535,7 +534,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>CaseToDiseaseAssociation</strong> [ <a href="../CaseToEntityAssociationMixin/">CaseToEntityAssociationMixin</a>]</li>
+<li><strong>CaseToDiseaseAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -908,14 +907,16 @@
 description: An association between a Case (patient) and a Disease
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
-mixins:
-- case to entity association mixin
 slots:
 - subject
 - predicate
 - object
 - onset qualifier
 slot_usage:
+  subject:
+    name: subject
+    description: the case (e.g. patient) that has the property
+    range: case
   object:
     name: object
     range: disease

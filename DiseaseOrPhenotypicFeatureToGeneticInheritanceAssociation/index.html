@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation
-      DiseaseOrPhenotypicFeatureToEntityAssociationMixin &lt;|-- DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation
       Association &lt;|-- DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation
 
       DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation : adjusted_p_value
@@ -531,7 +530,7 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation</strong> [ <a href="../DiseaseOrPhenotypicFeatureToEntityAssociationMixin/">DiseaseOrPhenotypicFeatureToEntityAssociationMixin</a>]</li>
+<li><strong>DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -551,19 +550,19 @@
 <tr>
 <td><a href="../subject/">subject</a>: <br/> <i> disease or phenotype </i></td>
 <td>1 <br/> <a href="../DiseaseOrPhenotypicFeature/">DiseaseOrPhenotypicFeature</a></td>
-<td><a href="../Association/">Association</a>, <a href="../DiseaseOrPhenotypicFeatureToEntityAssociationMixin/">DiseaseOrPhenotypicFeatureToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td>MONDO:0017314, MP:0013229</td>
 </tr>
 <tr>
 <td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../Association/">Association</a>, <a href="../DiseaseOrPhenotypicFeatureToEntityAssociationMixin/">DiseaseOrPhenotypicFeatureToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../object/">object</a>: <br/> <i> genetic inheritance associated with the specified disease or phenotypic feature. </i></td>
 <td>1 <br/> <a href="../GeneticInheritance/">GeneticInheritance</a></td>
-<td><a href="../Association/">Association</a>, <a href="../DiseaseOrPhenotypicFeatureToEntityAssociationMixin/">DiseaseOrPhenotypicFeatureToEntityAssociationMixin</a></td>
+<td><a href="../Association/">Association</a></td>
 <td>HP:0001417</td>
 </tr>
 <tr>
@@ -899,9 +898,16 @@ description: An association between either a disease or a phenotypic feature and
   mode of (genetic) inheritance.
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
-mixins:
-- disease or phenotypic feature to entity association mixin
 slot_usage:
+  subject:
+    name: subject
+    description: disease or phenotype
+    examples:
+    - value: MONDO:0017314
+      description: Ehlers-Danlos syndrome, vascular type
+    - value: MP:0013229
+      description: abnormal brain ventricle size
+    range: disease or phenotypic feature
   predicate:
     name: predicate
     subproperty_of: has mode of inheritance

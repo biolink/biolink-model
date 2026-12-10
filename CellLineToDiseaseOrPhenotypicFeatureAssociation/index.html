@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class CellLineToDiseaseOrPhenotypicFeatureAssociation
-      CellLineToEntityAssociationMixin &lt;|-- CellLineToDiseaseOrPhenotypicFeatureAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- CellLineToDiseaseOrPhenotypicFeatureAssociation
       Association &lt;|-- CellLineToDiseaseOrPhenotypicFeatureAssociation
 
@@ -528,7 +527,7 @@
 
       CellLineToDiseaseOrPhenotypicFeatureAssociation : subject
 
-          CellLineToDiseaseOrPhenotypicFeatureAssociation --|&gt; DiseaseOrPhenotypicFeature : subject
+          CellLineToDiseaseOrPhenotypicFeatureAssociation --|&gt; CellLine : subject
 
       CellLineToDiseaseOrPhenotypicFeatureAssociation : subject_aspect_qualifier
 
@@ -570,8 +569,8 @@
 <ul>
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
-<li><strong>CellLineToDiseaseOrPhenotypicFeatureAssociation</strong> [ <a href="../CellLineToEntityAssociationMixin/">CellLineToEntityAssociationMixin</a> <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>]<ul>
-<li><a href="../CellLineAsAModelOfDiseaseAssociation/">CellLineAsAModelOfDiseaseAssociation</a> [ <a href="../ModelToDiseaseAssociationMixin/">ModelToDiseaseAssociationMixin</a> <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>]</li>
+<li><strong>CellLineToDiseaseOrPhenotypicFeatureAssociation</strong> [ <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>]<ul>
+<li><a href="../CellLineAsAModelOfDiseaseAssociation/">CellLineAsAModelOfDiseaseAssociation</a> [ <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>]</li>
 </ul>
 </li>
 </ul>
@@ -591,22 +590,16 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../subject/">subject</a>: <br/> <i> connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
-<td>1 <br/> <a href="../DiseaseOrPhenotypicFeature/">DiseaseOrPhenotypicFeature</a></td>
-<td><a href="../CellLineToEntityAssociationMixin/">CellLineToEntityAssociationMixin</a>, <a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../Association/">Association</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
-<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../CellLineToEntityAssociationMixin/">CellLineToEntityAssociationMixin</a>, <a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../Association/">Association</a></td>
-<td></td>
-</tr>
-<tr>
 <td><a href="../object/">object</a>: <br/> <i> disease or phenotype </i></td>
 <td>1 <br/> <a href="../DiseaseOrPhenotypicFeature/">DiseaseOrPhenotypicFeature</a></td>
-<td><a href="../CellLineToEntityAssociationMixin/">CellLineToEntityAssociationMixin</a>, <a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../Association/">Association</a></td>
 <td>MONDO:0017314, MP:0013229</td>
+</tr>
+<tr>
+<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
+<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td></td>
 </tr>
 <tr>
 <td><a href="../subject_aspect_qualifier/">subject_aspect_qualifier</a>: <br/> <i> Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement). </i></td>
@@ -666,6 +659,18 @@
 <td><a href="../population_context_qualifier/">population_context_qualifier</a>: <br/> <i> a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association. </i></td>
 <td>0..1 <br/> <a href="../PopulationOfIndividualOrganisms/">PopulationOfIndividualOrganisms</a></td>
 <td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../subject/">subject</a>: <br/> <i> connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
+<td>1 <br/> <a href="../CellLine/">CellLine</a></td>
+<td><a href="../Association/">Association</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
+<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
@@ -992,12 +997,6 @@
 <td><a href="../Entity/">Entity</a></td>
 <td></td>
 </tr>
-<tr>
-<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
-<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td></td>
-</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1008,12 +1007,11 @@ description: An relationship between a cell line and a disease or a phenotype, w
 from_schema: https://w3id.org/biolink/vocab/
 is_a: association
 mixins:
-- cell line to entity association mixin
 - entity to disease or phenotypic feature association mixin
 slot_usage:
   subject:
     name: subject
-    range: disease or phenotypic feature
+    range: cell line
 
 </code></pre>
 </details>

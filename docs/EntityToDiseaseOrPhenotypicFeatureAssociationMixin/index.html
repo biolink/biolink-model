@@ -329,15 +329,6 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#inheritance">
-<span class="md-ellipsis">
-      
-        Inheritance
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="#slots">
 <span class="md-ellipsis">
       
@@ -377,18 +368,12 @@
 </div>
 <div class="mermaid"> classDiagram
     class EntityToDiseaseOrPhenotypicFeatureAssociationMixin
-      FrequencyQualifierMixin &lt;|-- EntityToDiseaseOrPhenotypicFeatureAssociationMixin
-
-
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- CellLineToDiseaseOrPhenotypicFeatureAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- ChemicalOrDrugOrTreatmentAdverseEventAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- ChemicalOrDrugOrTreatmentSideEffectAssociation
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- MaterialSampleToDiseaseOrPhenotypicFeatureAssociation
-      EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- EntityToPhenotypicFeatureAssociationMixin
-      EntityToDiseaseOrPhenotypicFeatureAssociationMixin &lt;|-- EntityToDiseaseAssociationMixin
-
 
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin : anatomical_context_qualifier
 
@@ -416,13 +401,7 @@
 
           EntityToDiseaseOrPhenotypicFeatureAssociationMixin --|&gt; PopulationOfIndividualOrganisms : population_context_qualifier
 
-      EntityToDiseaseOrPhenotypicFeatureAssociationMixin : predicate
-
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin : qualified_predicate
-
-      EntityToDiseaseOrPhenotypicFeatureAssociationMixin : subject
-
-          EntityToDiseaseOrPhenotypicFeatureAssociationMixin --|&gt; NamedThing : subject
 
       EntityToDiseaseOrPhenotypicFeatureAssociationMixin : subject_aspect_qualifier
 
@@ -436,17 +415,7 @@
 
 
 </div>
-<h2 id="inheritance">Inheritance</h2>
-<ul>
-<li><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a><ul>
-<li><strong>EntityToDiseaseOrPhenotypicFeatureAssociationMixin</strong><ul>
-<li><a href="../EntityToPhenotypicFeatureAssociationMixin/">EntityToPhenotypicFeatureAssociationMixin</a> [ <a href="../FrequencyQuantifier/">FrequencyQuantifier</a>]</li>
-<li><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
+<!-- no inheritance hierarchy -->
 <h2 id="slots">Slots</h2>
 <table>
 <thead>
@@ -458,6 +427,18 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="../object/">object</a>: <br/> <i> disease or phenotype </i></td>
+<td>1 <br/> <a href="../DiseaseOrPhenotypicFeature/">DiseaseOrPhenotypicFeature</a></td>
+<td>direct</td>
+<td>MONDO:0017314, MP:0013229</td>
+</tr>
+<tr>
+<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
+<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
+<td>direct</td>
+<td></td>
+</tr>
 <tr>
 <td><a href="../subject_aspect_qualifier/">subject_aspect_qualifier</a>: <br/> <i> Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement). </i></td>
 <td>0..1 <br/> <a href="../GeneOrGeneProductOrChemicalEntityAspectEnum/">GeneOrGeneProductOrChemicalEntityAspectEnum</a></td>
@@ -518,30 +499,6 @@
 <td>direct</td>
 <td></td>
 </tr>
-<tr>
-<td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
-<td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../subject/">subject</a>: <br/> <i> connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object. </i></td>
-<td>1 <br/> <a href="../NamedThing/">NamedThing</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
-<td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../object/">object</a>: <br/> <i> disease or phenotype </i></td>
-<td>1 <br/> <a href="../DiseaseOrPhenotypicFeature/">DiseaseOrPhenotypicFeature</a></td>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td>MONDO:0017314, MP:0013229</td>
-</tr>
 </tbody>
 </table>
 <h2 id="mixin-usage">Mixin Usage</h2>
@@ -586,9 +543,10 @@ description: A mixin applied to any association whose object (target node) is a 
   or a phenotypic feature. Provides the shared qualifier vocabulary for such statements;
   subtypes narrow the object range to a disease or to a phenotypic feature specifically.
 from_schema: https://w3id.org/biolink/vocab/
-is_a: frequency qualifier mixin
 mixin: true
 slots:
+- object
+- frequency qualifier
 - subject aspect qualifier
 - subject direction qualifier
 - object aspect qualifier
@@ -609,10 +567,6 @@ slot_usage:
     - value: MP:0013229
       description: abnormal brain ventricle size
     range: disease or phenotypic feature
-defining_slots:
-- subject
-- predicate
-- object
 
 </code></pre>
 </details>

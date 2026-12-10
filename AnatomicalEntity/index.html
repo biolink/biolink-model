@@ -924,6 +924,10 @@
 <td>FMA</td>
 <td><a href="./">AnatomicalEntity</a><br/><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a><br/></td>
 </tr>
+<tr>
+<td>PO</td>
+<td><a href="./">AnatomicalEntity</a><br/><a href="../Cell/">Cell</a><br/><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a><br/></td>
+</tr>
 </tbody>
 </table>
 <h2 id="example-values">Example values</h2>
@@ -960,6 +964,7 @@ id_prefixes:
 - FBbt
 - WBbt
 - FMA
+- PO
 description: 'A part of a cellular organism at or above the granularity of a protein
   complex. This is a grouping class with three concrete subclasses that should be
   preferred when applicable: "biolink:Cell" for whole cells, "biolink:CellularComponent"
@@ -995,6 +1000,7 @@ narrow_mappings:
 - WBbt:0000100
 - NCIT:C12219
 - GO:0110165
+- PO:0025131
 - STY:T031
 is_a: organismal entity
 mixins:

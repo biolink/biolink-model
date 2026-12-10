@@ -368,7 +368,6 @@
 </div>
 <div class="mermaid"> classDiagram
     class MacromolecularMachineToMolecularActivityAssociation
-      MacromolecularMachineToEntityAssociationMixin &lt;|-- MacromolecularMachineToMolecularActivityAssociation
       FunctionalAssociation &lt;|-- MacromolecularMachineToMolecularActivityAssociation
 
       MacromolecularMachineToMolecularActivityAssociation : adjusted_p_value
@@ -532,7 +531,7 @@
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../Association/">Association</a><ul>
 <li><a href="../FunctionalAssociation/">FunctionalAssociation</a><ul>
-<li><strong>MacromolecularMachineToMolecularActivityAssociation</strong> [ <a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a>]</li>
+<li><strong>MacromolecularMachineToMolecularActivityAssociation</strong></li>
 </ul>
 </li>
 </ul>
@@ -552,28 +551,28 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../species_context_qualifier/">species_context_qualifier</a>: <br/> <i> A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place. </i></td>
+<td>0..1 <br/> <a href="../OrganismTaxon/">OrganismTaxon</a></td>
+<td>direct</td>
+<td>NCBITaxon:7955, NCBITaxon:9606</td>
+</tr>
+<tr>
 <td><a href="../subject/">subject</a>: <br/> <i> gene, product or macromolecular complex that has the function associated with the GO term </i></td>
 <td>1 <br/> <a href="../MacromolecularMachineMixin/">MacromolecularMachineMixin</a></td>
-<td><a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td>ZFIN:ZDB-GENE-050417-357</td>
 </tr>
 <tr>
 <td><a href="../predicate/">predicate</a>: <br/> <i> Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats </i></td>
 <td>1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../object/">object</a>: <br/> <i> class describing the activity, process or localization of the gene product </i></td>
 <td>1 <br/> <a href="../MolecularActivity/">MolecularActivity</a></td>
-<td><a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
+<td><a href="../Association/">Association</a></td>
 <td>GO:0016301, GO:0045211</td>
-</tr>
-<tr>
-<td><a href="../species_context_qualifier/">species_context_qualifier</a>: <br/> <i> A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place. </i></td>
-<td>0..1 <br/> <a href="../OrganismTaxon/">OrganismTaxon</a></td>
-<td><a href="../MacromolecularMachineToEntityAssociationMixin/">MacromolecularMachineToEntityAssociationMixin</a>, <a href="../Association/">Association</a></td>
-<td>NCBITaxon:7955, NCBITaxon:9606</td>
 </tr>
 <tr>
 <td><a href="../negated/">negated</a>: <br/> <i> if set to true, then the association is negated i.e. is not true </i></td>
@@ -904,9 +903,12 @@ description: A functional association between a macromolecular machine (gene, ge
   execution.
 from_schema: https://w3id.org/biolink/vocab/
 is_a: functional association
-mixins:
-- macromolecular machine to entity association mixin
+slots:
+- species context qualifier
 slot_usage:
+  subject:
+    name: subject
+    domain: macromolecular machine mixin
   object:
     name: object
     range: molecular activity

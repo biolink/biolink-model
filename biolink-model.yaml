@@ -37,6 +37,7 @@ prefixes:
   CLINVAR: 'http://identifiers.org/clinvar'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
+  COB: 'http://purl.obolibrary.org/obo/COB_'
   ComplexPortal: 'https://www.ebi.ac.uk/complexportal/complex/'
   CPT: 'https://www.ama-assn.org/practice-management/cpt/'
   CTD.CHEMICAL: 'http://ctdbase.org/detail.go?type=chem&acc='
@@ -144,6 +145,9 @@ prefixes:
   UBERON_NONAMESPACE: 'http://purl.obolibrary.org/obo/core#'
   STY: 'http://purl.bioontology.org/ontology/STY/'
   UMLSSG: 'https://lhncbc.nlm.nih.gov/semanticnetwork/download/sg_archive/SemGroups-v04.txt'
+  # National Toxicology Program Technical Reports (carcinogenesis/toxicity bioassays), as served by
+  # NIEHS CEBS; local ids keep their 'TR-' form, e.g. TR:TR-128
+  TR: 'https://cebs.niehs.nih.gov/cebs/publication/'
   UniProtKB: 'http://purl.uniprot.org/uniprot/'
   UNIPROT.ISOFORM: 'http://purl.uniprot.org/isoforms/'
   uspto-patent: "http://www.uspto.gov/patent/grant/v1/"
@@ -2463,6 +2467,52 @@ slots:
     narrow_mappings:
       - RO:0004029
       - SNOMEDCT:47429007
+
+  functionally associated with:
+    is_a: associated with
+    description: >-
+      Holds between two biological entities whose activities, roles, or contributions are coordinated or complementary
+      within a common biological process, pathway, molecular system, or outcome, without requiring that a particular
+      mechanism connecting them be known. The entities need not jointly participate in the same event or process, and
+      the relationship does not by itself imply physical or genetic interaction, directional influence, regulation, or
+      causation.
+    notes:
+      - >-
+        Use functionally_associated_with when the asserted relationship is specifically one of functional coupling or
+        coordinated biological roles between two entities, but the available knowledge does not justify a more specific
+        mechanistic predicate such as interacts_with, affects, or causes.
+      - >-
+        A functional association should reflect how the biological roles or contributions of two entities relate to one another,
+        rather than merely that both entities are independently associated with the same broad context. Mere co-annotation to the
+        same biological process, pathway, phenotype, disease, tissue, or cellular location is therefore not sufficient. The source
+        or analysis should support a more specific claim that the entities make coordinated or complementary contributions within
+        that context.
+      - >-
+        Unlike interacts_with, functionally_associated_with does not require that the two entities jointly participate in the same
+        event or process. For example, two enzymes acting at different steps of a tightly coupled pathway may be functionally
+        associated because their contributions are coordinated within the pathway, even if they never directly participate together
+        in a single interaction event.
+      - >-
+        Functionally associated entities may also physically or genetically interact or influence one another, but those relationships
+        should be represented with the corresponding predicates when they are actually asserted. Conversely, an interaction, influence,
+        correlation, or other relationship may provide evidence for functional association, but does not by itself entail a
+        functionally_associated_with relationship.
+      - >-
+        Functional associations may be supported by diverse forms of evidence, including coordinated pathway participation, evolutionary
+        relationships, coordinated expression, genomic context, experimental observations, literature evidence, or integrated
+        computational predictions.
+      - |-
+        Examples and Non-Examples:
+        Yes - two proteins are predicted to participate in the same functional module in coordinated or complementary roles.
+        Yes - two enzymes perform coordinated steps in a tightly coupled pathway.
+        No - both genes are independently annotated to a broad process such as "immune response."
+        No - the genes are merely coexpressed, unless source additionally asserts that their biological roles or contributions are coordinated.
+        No - the proteins physically interact, unless the source also supports a relationship between their biological roles or contributions.
+    annotations:
+      canonical_predicate: true
+    symmetric: true
+    domain: biological entity
+    range: biological entity
 
   superclass of:
     is_a: related to at concept level
@@ -6968,9 +7018,7 @@ slots:
     description: >-
       The version of the genome on which a feature is located.
       For example, GRCh38 for Homo sapiens.
-    range: StrandEnum
-    exact_mappings:
-      - gff3:strand
+    range: string
 
   strand:
     is_a: sequence localization attribute
@@ -7976,6 +8024,7 @@ classes:
       - PMC
       - doi
       - NLMID
+      - TR
     in_subset:
       - model_organism_database
 
@@ -8484,6 +8533,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   chemical entity:
@@ -8546,6 +8596,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   small molecule:
@@ -8595,6 +8646,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
     in_subset:
       - model_organism_database
@@ -8637,6 +8689,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
     close_mappings:
       - dcid:ChemicalCompound
@@ -8688,6 +8741,7 @@ classes:
       - SIDER.DRUG
       - BIGG.METABOLITE
       - foodb.compound
+      - COMPTOX
       - UMLS
 
   regulatory region:
@@ -8718,7 +8772,7 @@ classes:
       - physical essence
       - ontology class
     exact_mappings:
-      - SO:0002231
+      - SO:0002331
 
   transcription factor binding site:
     aliases: ['tf binding site', 'binding site']
@@ -8765,6 +8819,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   complex molecular mixture:
@@ -8797,6 +8852,7 @@ classes:
       - KEGG.DRUG     ## D number
       - KEGG
       - KEGG.ENVIRON  ## E number
+      - COMPTOX
       - UMLS
 
   biological process or activity:
@@ -8987,6 +9043,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   drug:
@@ -9040,6 +9097,7 @@ classes:
       - KEGG.ENVIRON
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
 
    ## Food
 
@@ -9078,6 +9136,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   food additive:
@@ -9114,6 +9173,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
   food:
@@ -9151,6 +9211,7 @@ classes:
       - KEGG.DRUG
       - KEGG.ENVIRON
       - KEGG
+      - COMPTOX
       - UMLS
 
    ## Biology and Biomedical Sciences
@@ -9549,6 +9610,7 @@ classes:
       - WBbt:0000100  # c. elegans anatomical entity
       - NCIT:C12219  # human anatomical entity
       - GO:0110165  # cellular anatomical entity, also used directly in CL
+      - PO:0025131  # plant anatomical entity
       - STY:T031  # Body Substance
     related_mappings:
       - SNOMEDCT:123037004  # body structure
@@ -9564,6 +9626,7 @@ classes:
       - FBbt
       - WBbt
       - FMA
+      - PO
     in_subset:
       - model_organism_database
 
@@ -11273,97 +11336,16 @@ classes:
       object:
         range: molecular entity
 
-  cell line to entity association mixin:
-    description: >-
-      An relationship between a cell line and another entity
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: cell line
-
-   # TODO: figure out what gives with subject range
   cell line to disease or phenotypic feature association:
     is_a: association
     mixins:
-      - cell line to entity association mixin
       - entity to disease or phenotypic feature association mixin
     description: >-
       An relationship between a cell line and a disease or a phenotype, where
       the cell line is derived from an individual with that disease or phenotype.
     slot_usage:
       subject:
-         #        - range: cell line
-         #        - range: disease or phenotypic feature
-        range: disease or phenotypic feature
-
-  chemical entity to entity association mixin:
-    description: >-
-      An interaction between a chemical entity and another entity
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: chemical entity or gene or gene product
-        description: "the chemical entity that is an interactor"
-
-  drug to entity association mixin:
-    description: >-
-      An interaction between a drug and another entity
-    is_a: chemical entity to entity association mixin
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: drug
-        description: "the drug that is an interactor"
-
-  chemical to entity association mixin:
-    deprecated: "true"
-    description: >-
-      An interaction between a chemical entity and another entity
-    is_a: chemical entity to entity association mixin
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: chemical entity or gene or gene product
-        description: "the chemical entity or entity that is an interactor"
-
-  case to entity association mixin:
-    description: >-
-      An abstract association for use where the case is the subject
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: case
-        description: "the case (e.g. patient) that has the property"
+        range: cell line
 
   chemical entity to chemical entity association:
     description: >-
@@ -11574,8 +11556,6 @@ classes:
     defining_slots:
       - subject
       - object
-    mixins:
-      - gene to entity association mixin
     slot_usage:
       subject:
         range: gene or gene product
@@ -12146,28 +12126,13 @@ classes:
     defining_slots:
       - subject
       - object
-    mixins:
-      - drug to entity association mixin
     slot_usage:
+      subject:
+        range: drug
+        description: "the drug that is an interactor"
       object:
         range: gene or gene product
         description: "the gene or gene product that is affected by the drug"
-
-  material sample to entity association mixin:
-    description: >-
-      An association between a material sample and something.
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: material sample
-        description: >-
-          the material sample being described
 
   material sample derivation association:
     description: >-
@@ -12201,23 +12166,20 @@ classes:
       An association between a material sample and a disease or phenotype.
     is_a: association
     mixins:
-      - material sample to entity association mixin
       - entity to disease or phenotypic feature association mixin
+    slot_usage:
+      subject:
+        range: material sample
+        description: >-
+          the material sample being described
     defining_slots:
       - subject
       - object
 
-  disease to entity association mixin:
+  disease to exposure event association:
     description: >-
-      A mixin applied to any association whose subject (source node)
-      is a disease.
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
+      An association between an exposure event and a disease.
+    is_a: association
     slot_usage:
       subject:
         range: disease
@@ -12226,68 +12188,25 @@ classes:
         examples:
           - value: MONDO:0017314
             description: "Ehlers-Danlos syndrome, vascular type"
-
-  entity to exposure event association mixin:
-    description: >-
-      An association between some entity and an exposure event.
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - object
-    slot_usage:
       object:
         range: exposure event
-
-  disease to exposure event association:
-    description: >-
-      An association between an exposure event and a disease.
-    is_a: association
-    mixins:
-      - disease to entity association mixin
-      - entity to exposure event association mixin
     defining_slots:
       - subject
       - object
 
-
-  entity to outcome association mixin:
-    description: >-
-      An association between some entity and an outcome
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - object
-    slot_usage:
-      object:
-        range: outcome
 
   exposure event to outcome association:
     description: >-
       An association between an exposure event and an outcome.
     is_a: association
-    mixins:
-      - entity to outcome association mixin
     slots:
       - population context qualifier
       - temporal context qualifier
+    slot_usage:
+      object:
+        range: outcome
     defining_slots:
       - subject
-      - object
-
-  frequency qualifier mixin:
-    mixin: true
-    description: >-
-      Qualifier for frequency type associations
-    slots:
-      - frequency qualifier
-      - subject
-      - predicate
       - object
 
   entity to feature or disease qualifiers mixin:
@@ -12315,59 +12234,31 @@ classes:
       - regulatory approvals
       - number of cases
 
-  entity to feature or variant qualifiers mixin:
-    description: >-
-      Qualifiers for entity to variant associations.
-    mixin: true
-    is_a: frequency qualifier mixin
-    slots:
-      - subject aspect qualifier
-      - subject direction qualifier
-      - object aspect qualifier
-      - object direction qualifier
-      - qualified predicate
-
-  entity to feature or gene qualifiers mixin:
-    description: >-
-      Qualifiers for entity to gene associations.
-    mixin: true
-    is_a: frequency qualifier mixin
-    slots:
-      - subject aspect qualifier
-      - subject direction qualifier
-      - object aspect qualifier
-      - object direction qualifier
-      - qualified predicate
-
-  feature or disease qualifiers to entity mixin:
-    description: >-
-      Qualifiers for disease or phenotype to entity associations.
-    mixin: true
-    is_a: frequency qualifier mixin
-    slots:
-      - subject aspect qualifier
-      - subject direction qualifier
-      - object aspect qualifier
-      - object direction qualifier
-      - qualified predicate
-
   entity to phenotypic feature association mixin:
     description: >-
       A mixin applied to any association whose object (target node)
       is a phenotypic feature.
     mixin: true
-    is_a: entity to disease or phenotypic feature association mixin
     mixins:
       - frequency quantifier
     slots:
-      - sex qualifier
-    defining_slots:
-      - subject
-      - predicate
       - object
+      - sex qualifier
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
+      - disease context qualifier
+      - subject specialization qualifier
+      - object specialization qualifier
+      - anatomical context qualifier
+      - population context qualifier
     slot_usage:
       object:
         range: phenotypic feature
+        description: "disease or phenotype"
         values_from: ['upheno', 'hp', 'mp', 'wbphenotype']
         examples:
           - value: HP:0002487
@@ -12382,11 +12273,8 @@ classes:
       A mixin applied to any association whose subject (source node)
       is a phenotypic feature.
     mixin: true
-    is_a: feature or disease qualifiers to entity mixin
     mixins:
       - frequency quantifier
-    defining_slots:
-      - subject
     slot_usage:
       subject:
         range: phenotypic feature
@@ -12399,7 +12287,14 @@ classes:
           - value: MP:0001569
             description: abnormal circulating bilirubin level
     slots:
+      - subject
       - sex qualifier
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
 
   phenotypic feature to phenotypic feature association:
     description: >-
@@ -12442,9 +12337,22 @@ classes:
     description: >-
       mixin class for any association whose object (target node) is a disease
     mixin: true
-    is_a: entity to disease or phenotypic feature association mixin
-    defining_slots:
+    mixins:
+      - frequency quantifier
+    slots:
       - object
+      - sex qualifier
+      - frequency qualifier
+      - subject aspect qualifier
+      - subject direction qualifier
+      - object aspect qualifier
+      - object direction qualifier
+      - qualified predicate
+      - disease context qualifier
+      - subject specialization qualifier
+      - object specialization qualifier
+      - anatomical context qualifier
+      - population context qualifier
     slot_usage:
       object:
         range: disease
@@ -12453,14 +12361,11 @@ classes:
           - value: MONDO:0020066
             description: "Ehlers-Danlos syndrome"
 
-  disease or phenotypic feature to entity association mixin:
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
+  disease or phenotypic feature to location association:
+    description: >-
+      An association between either a disease or a phenotypic feature and
+      an anatomical entity, where the disease/feature manifests in that site.
+    is_a: association
     slot_usage:
       subject:
         range: disease or phenotypic feature
@@ -12470,15 +12375,6 @@ classes:
             description: "Ehlers-Danlos syndrome, vascular type"
           - value: MP:0013229
             description: "abnormal brain ventricle size"
-
-  disease or phenotypic feature to location association:
-    description: >-
-      An association between either a disease or a phenotypic feature and
-      an anatomical entity, where the disease/feature manifests in that site.
-    is_a: association
-    mixins:
-      - disease or phenotypic feature to entity association mixin
-    slot_usage:
       object:
         range: anatomical entity
         description: >-
@@ -12492,9 +12388,15 @@ classes:
       An association between either a disease or a phenotypic feature and
       its mode of (genetic) inheritance.
     is_a: association
-    mixins:
-      - disease or phenotypic feature to entity association mixin
     slot_usage:
+      subject:
+        range: disease or phenotypic feature
+        description: "disease or phenotype"
+        examples:
+          - value: MONDO:0017314
+            description: "Ehlers-Danlos syndrome, vascular type"
+          - value: MP:0013229
+            description: "abnormal brain ventricle size"
       predicate:
         subproperty_of: has mode of inheritance
       object:
@@ -12512,8 +12414,9 @@ classes:
       statements; subtypes narrow the object range to a disease or to a
       phenotypic feature specifically.
     mixin: true
-    is_a: frequency qualifier mixin
     slots:
+      - object
+      - frequency qualifier
       - subject aspect qualifier
       - subject direction qualifier
       - object aspect qualifier
@@ -12524,10 +12427,6 @@ classes:
       - object specialization qualifier
       - anatomical context qualifier
       - population context qualifier
-    defining_slots:
-      - subject
-      - predicate
-      - object
     slot_usage:
       object:
         range: disease or phenotypic feature
@@ -12537,19 +12436,6 @@ classes:
             description: "Ehlers-Danlos syndrome, vascular type"
           - value: MP:0013229
             description: "abnormal brain ventricle size"
-
-  genotype to entity association mixin:
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: genotype
-        description: "genotype that is the subject of the association"
 
   genotype to phenotypic feature association:
     is_a: association
@@ -12561,7 +12447,6 @@ classes:
       the genotype confers the phenotype, either in isolation or through environment
     mixins:
       - entity to phenotypic feature association mixin
-      - genotype to entity association mixin
     slot_usage:
       predicate:
         subproperty_of: has phenotype
@@ -12598,12 +12483,16 @@ classes:
     mixins:
       - frequency quantifier
       - entity to phenotypic feature association mixin
-      - disease to entity association mixin
     close_mappings:
       - dcid:DiseaseSymptomAssociation
     slot_usage:
       subject:
         range: disease
+        description: "disease class"
+        values_from: ['mondo', 'omim', 'ORDO', 'ncit', 'doid']
+        examples:
+          - value: MONDO:0017314
+            description: "Ehlers-Danlos syndrome, vascular type"
       object:
         range: phenotypic feature
 
@@ -12622,11 +12511,11 @@ classes:
       ``disease to phenotypic feature association`` (which forces the object to
       be a phenotypic feature) or a generic ``association``.
     mixins:
-      - disease to entity association mixin
       - entity to disease association mixin
     slot_usage:
       subject:
         range: disease
+        values_from: ['mondo', 'omim', 'ORDO', 'ncit', 'doid']
         description: "the disease that is the source/context of the association"
         examples:
           - value: MONDO:0005688
@@ -12651,17 +12540,21 @@ classes:
       - object
     mixins:
       - entity to phenotypic feature association mixin
-      - case to entity association mixin
     slots:
       - negated
       - onset qualifier
+    slot_usage:
+      subject:
+        range: case
+        description: "the case (e.g. patient) that has the property"
 
   case to disease association:
     is_a: association
-    mixins:
-      - case to entity association mixin
     description: "An association between a Case (patient) and a Disease"
     slot_usage:
+      subject:
+        range: case
+        description: "the case (e.g. patient) that has the property"
       object:
         range: disease
     slots:
@@ -12672,10 +12565,11 @@ classes:
 
   case to variant association:
     is_a: association
-    mixins:
-      - case to entity association mixin
     description: "Association between a Case and a Genetic Variant"
     slot_usage:
+      subject:
+        range: case
+        description: "the case (e.g. patient) that has the property"
       object:
         range: sequence variant
       has zygosity:
@@ -12688,10 +12582,11 @@ classes:
 
   case to gene association:
     is_a: association
-    mixins:
-      - case to entity association mixin
     description: "Association between a Case and a Gene (e.g., indicating a gene of interest for the case)"
     slot_usage:
+      subject:
+        range: case
+        description: "the case (e.g. patient) that has the property"
       object:
         range: gene or gene product
     slots:
@@ -12721,41 +12616,6 @@ classes:
     mixins:
       - entity to phenotypic feature association mixin
 
-  gene to entity association mixin:
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: gene or gene product
-        description: >-
-          gene that is the subject of the association
-
-  variant to entity association mixin:
-    slots:
-      - subject
-      - predicate
-      - object
-    local_names:
-      ga4gh: variant annotation
-    mixin: true
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: sequence variant
-        description: >-
-          a sequence variant in which the allele state is associated with some other entity
-        examples:
-          - value: CLINVAR:38077
-            description: "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)"
-          - value: ClinGen:CA024716
-            description: "chr13:g.32921033G>C (hg19) in ClinGen"
-
   gene to phenotypic feature association:
     description: >-
       An association between a gene or gene product and a phenotypic
@@ -12777,7 +12637,6 @@ classes:
       - object
     mixins:
       - entity to phenotypic feature association mixin
-      - gene to entity association mixin
     slot_usage:
       subject:
         range: gene or gene product
@@ -12828,7 +12687,6 @@ classes:
       - subject
       - object
     mixins:
-      - gene to entity association mixin
       - entity to disease association mixin
     slots:
       - subject form or variant qualifier
@@ -12871,8 +12729,6 @@ classes:
       - object direction qualifier
       - allelic requirement
       - qualified predicate
-    mixins:
-      - gene to entity association mixin
     slot_usage:
       subject:
         range: gene or gene product
@@ -12903,7 +12759,6 @@ classes:
       - qualified predicate
     mixins:
       - entity to disease association mixin
-      - gene to entity association mixin
     slot_usage:
       subject:
         range: gene or gene product
@@ -12952,7 +12807,6 @@ classes:
       - predicate
     mixins:
       - entity to disease association mixin
-      - gene to entity association mixin
 
   phenotypic feature to disease association:
     description: >-
@@ -12979,9 +12833,16 @@ classes:
       - subject
       - predicate
       - object
-    mixins:
-      - variant to entity association mixin
     slot_usage:
+      subject:
+        range: sequence variant
+        description: >-
+          a sequence variant in which the allele state is associated with some other entity
+        examples:
+          - value: CLINVAR:38077
+            description: "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)"
+          - value: ClinGen:CA024716
+            description: "chr13:g.32921033G>C (hg19) in ClinGen"
       object:
         range: gene
       predicate:
@@ -13010,9 +12871,9 @@ classes:
       - subject
       - object
     mixins:
-      - variant to entity association mixin
       - frequency quantifier
-      - frequency qualifier mixin
+    slots:
+      - frequency qualifier
     slot_usage:
       subject:
         range: sequence variant
@@ -13082,7 +12943,6 @@ classes:
       - subject
       - object
     mixins:
-      - variant to entity association mixin
       - entity to phenotypic feature association mixin
     slot_usage:
       subject:
@@ -13090,6 +12950,11 @@ classes:
         description: >-
           a sequence variant in which the allele state is
           associated in some way with the phenotype state
+        examples:
+          - value: CLINVAR:38077
+            description: "CLINVAR representation of NM_000059.3(BRCA2):c.7007G>A (p.Arg2336His)"
+          - value: ClinGen:CA024716
+            description: "chr13:g.32921033G>C (hg19) in ClinGen"
 
   variant to disease association:
     description: >-
@@ -13102,10 +12967,10 @@ classes:
       - subject
       - object
     mixins:
-      - variant to entity association mixin
       - entity to disease association mixin
     slot_usage:
       subject:
+        range: sequence variant
         description: >-
           a sequence variant in which the allele state
           is associated in some way with the disease state
@@ -13135,10 +13000,10 @@ classes:
       - subject
       - object
     mixins:
-      - genotype to entity association mixin
       - entity to disease association mixin
     slot_usage:
       subject:
+        range: genotype
         description: >-
           a genotype that is associated in some way with a disease state
       predicate:
@@ -13152,28 +13017,6 @@ classes:
           - value: MONDO:0016419
             description: hereditary breast cancer
 
-  model to disease association mixin:
-    description: >-
-      This mixin is used for any association class for which the subject
-      (source node) plays the role of a 'model', in that it recapitulates some
-      features of the disease in a way that is useful for studying the disease
-      outside a patient carrying the disease
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-    slot_usage:
-      subject:
-        description: >-
-          The entity that serves as the model of the disease. This may be
-          an organism, a strain of organism, a genotype or variant that exhibits
-          similar features, or a gene that when mutated exhibits features of the disease
-      predicate:
-        subproperty_of: model of
-        description: >-
-          The relationship to the disease
-
   gene as a model of disease association:
     description: >-
       An association in which a gene (e.g., a model-organism ortholog of a
@@ -13185,9 +13028,12 @@ classes:
       - predicate
       - object
     mixins:
-      - model to disease association mixin
       - entity to disease association mixin
     slot_usage:
+      predicate:
+        subproperty_of: model of
+        description: >-
+          The relationship to the disease
       subject:
         range: gene or gene product
         description: >-
@@ -13206,9 +13052,12 @@ classes:
       - predicate
       - object
     mixins:
-      - model to disease association mixin
       - entity to disease association mixin
     slot_usage:
+      predicate:
+        subproperty_of: model of
+        description: >-
+          The relationship to the disease
       subject:
         range: sequence variant
         description: >-
@@ -13225,9 +13074,12 @@ classes:
       - predicate
       - object
     mixins:
-      - model to disease association mixin
       - entity to disease association mixin
     slot_usage:
+      predicate:
+        subproperty_of: model of
+        description: >-
+          The relationship to the disease
       subject:
         range: genotype
         description: >-
@@ -13244,9 +13096,12 @@ classes:
       - predicate
       - object
     mixins:
-      - model to disease association mixin
       - entity to disease association mixin
     slot_usage:
+      predicate:
+        subproperty_of: model of
+        description: >-
+          The relationship to the disease
       subject:
         range: cell line
         description: >-
@@ -13265,9 +13120,12 @@ classes:
       - predicate
       - object
     mixins:
-      - model to disease association mixin
       - entity to disease association mixin
     slot_usage:
+      predicate:
+        subproperty_of: model of
+        description: >-
+          The relationship to the disease
       subject:
         range: organismal entity
         description: >-
@@ -13423,19 +13281,6 @@ classes:
           - value: GO:0045211
             description: postsynaptic membrane
 
-  macromolecular machine to entity association mixin:
-    description: >-
-      an association which has a macromolecular machine mixin as a subject
-    mixin: true
-    slots:
-      - subject
-      - predicate
-      - object
-      - species context qualifier
-    slot_usage:
-      subject:
-        domain: macromolecular machine mixin
-
   macromolecular machine to molecular activity association:
     description: >-
       A functional association between a macromolecular machine (gene,
@@ -13443,9 +13288,11 @@ classes:
       in the GO molecular function branch), where the entity
       carries out the activity, or contributes to its execution.
     is_a: functional association
-    mixins:
-      - macromolecular machine to entity association mixin
+    slots:
+      - species context qualifier
     slot_usage:
+      subject:
+        domain: macromolecular machine mixin
       object:
         range: molecular activity
 
@@ -13456,9 +13303,11 @@ classes:
       (as represented in the GO biological process branch), where the entity
       carries out some part of the process, regulates it, or acts upstream of it.
     is_a: functional association
-    mixins:
-      - macromolecular machine to entity association mixin
+    slots:
+      - species context qualifier
     slot_usage:
+      subject:
+        domain: macromolecular machine mixin
       object:
         range: biological process
 
@@ -13469,9 +13318,11 @@ classes:
       in the GO cellular component branch), where the entity
       carries out its function in the cellular component.
     is_a: functional association
-    mixins:
-      - macromolecular machine to entity association mixin
+    slots:
+      - species context qualifier
     slot_usage:
+      subject:
+        domain: macromolecular machine mixin
       object:
         range: cellular component
 
@@ -13928,27 +13779,9 @@ classes:
       object:
         range: anatomical entity
 
-  organism taxon to entity association:
-    mixin: true
-    description: >-
-      An association between an organism taxon and another entity
-    slots:
-      - subject
-      - predicate
-      - object
-    defining_slots:
-      - subject
-    slot_usage:
-      subject:
-        range: organism taxon
-        description: >-
-          organism taxon that is the subject of the association
-
   organism taxon to organism taxon association:
     is_a: association
     abstract: true
-    mixins:
-      - organism taxon to entity association
     description: >-
       A relationship between two organism taxon nodes
     defining_slots:
@@ -13957,6 +13790,8 @@ classes:
     slot_usage:
       subject:
         range: organism taxon
+        description: >-
+          organism taxon that is the subject of the association
       object:
         range: organism taxon
 
@@ -14015,8 +13850,6 @@ classes:
       taxon occurs.
     is_a: association
     abstract: true
-    mixins:
-      - organism taxon to entity association
     slot_usage:
       subject:
         range: organism taxon
@@ -15285,14 +15118,14 @@ enums:
           These targets have activities in DrugCentral (ie. approved drugs) with known mechanism of action.
       "tbio":
         description: >-
-          These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy
-          the activity thresholds detailed below.
-      "tchem":
-        description: >-
           These targets do not have known drug or small molecule activities that satisfy the activity
           thresholds detailed below AND satisfy one or more of the following criteria:
           target is above the cutoff criteria for the target is annotated with a
           Gene Ontology Molecular Function or Biological Process leaf term(s) with an Experimental Evidence code
+      "tchem":
+        description: >-
+          These targets have activities in ChEMBL, Guide to Pharmacology or DrugCentral that satisfy
+          the activity thresholds detailed below.
       "tdark":
         description: >-
           These are targets about which virtually nothing is known. They do not have known drug or small

@@ -776,8 +776,28 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../FrequencyQualifierMixin/">FrequencyQualifierMixin</a></td>
-<td>Qualifier for frequency type associations</td>
+<td><a href="../EntityToPhenotypicFeatureAssociationMixin/">EntityToPhenotypicFeatureAssociationMixin</a></td>
+<td>A mixin applied to any association whose object (target node) is a phenotypic feature.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../PhenotypicFeatureToEntityAssociationMixin/">PhenotypicFeatureToEntityAssociationMixin</a></td>
+<td>A mixin applied to any association whose subject (source node) is a phenotypic feature.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
+<td>mixin class for any association whose object (target node) is a disease</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td>A mixin applied to any association whose object (target node) is a disease or a phenotypic feature. Provides the shared qualifier vocabulary for such statements; subtypes narrow the object range to a disease or to a phenotypic feature specifically.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><a href="../VariantToPopulationAssociation/">VariantToPopulationAssociation</a></td>
+<td>An association between a variant and a population, where the variant has particular frequency in the population</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -795,7 +815,11 @@ is_a: qualifier
 domain: association
 alias: frequency_qualifier
 domain_of:
-- frequency qualifier mixin
+- entity to phenotypic feature association mixin
+- phenotypic feature to entity association mixin
+- entity to disease association mixin
+- entity to disease or phenotypic feature association mixin
+- variant to population association
 range: frequency value
 
 </code></pre>

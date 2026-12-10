@@ -411,8 +411,6 @@
 
       GenomicSequenceLocalization : genome_build
 
-          GenomicSequenceLocalization --|&gt; StrandEnum : genome_build
-
       GenomicSequenceLocalization : has_attribute
 
           GenomicSequenceLocalization --|&gt; Attribute : has_attribute
@@ -589,7 +587,7 @@
 </tr>
 <tr>
 <td><a href="../genome_build/">genome_build</a>: <br/> <i> The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens. </i></td>
-<td>0..1 <br/> <a href="../StrandEnum/">StrandEnum</a></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
 <td>direct</td>
 <td></td>
 </tr>
