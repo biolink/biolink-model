@@ -56,3 +56,17 @@ def test_proteins_in_predicate_domains():
     for activity in ("biological process", "molecular activity"):
         assert enables.range in schema.class_ancestors(activity)
         assert regulates.range in schema.class_ancestors(activity)
+def test_publication_authors_reference_named_agents():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    authors = schema.induced_slot("authors", "publication")
+    assert authors.range == "agent"
+    assert authors.multivalued
+    assert "agent identifier" in authors.description
+    assert "agent's name property" in authors.description
+
+    agent_slots = {slot.name: slot for slot in schema.class_induced_slots("agent")}
+    assert agent_slots["id"].identifier
+    assert agent_slots["id"].required
+    assert agent_slots["name"].range == "label type"

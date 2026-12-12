@@ -7,7 +7,7 @@
     "linkml:types",
     "attributes"
   ],
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "prefixes": [
     {
       "prefix_prefix": "AGRKB",
@@ -4395,7 +4395,7 @@
     {
       "name": "authors",
       "definition_uri": "https://w3id.org/biolink/vocab/authors",
-      "description": "connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as \"surname, firstname initial.\".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.",
+      "description": "Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "node_property",
       "domain": "Publication",
@@ -46836,8 +46836,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-07T22:38:52",
-  "source_file_size": 543010,
+  "source_file_date": "2026-12-12T00:27:30",
+  "source_file_size": 542994,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

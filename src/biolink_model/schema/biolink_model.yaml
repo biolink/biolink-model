@@ -2,7 +2,7 @@
 id: https://w3id.org/biolink/vocab/
 name: Biolink-Model
 description: Entity and association taxonomy and datamodel for life-sciences data
-license: https://creativecommons.org/publicdomain/zero/1.0/
+license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
@@ -1153,9 +1153,9 @@ slots:
   authors:
     is_a: node property
     description: >-
-      connects an publication to the list of authors who contributed to the publication.
-      This property should be a comma-delimited list of author names. It is recommended that an author's name
-      be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing
+      Connects a publication to the agents who contributed as authors. Each value is an agent identifier,
+      not an author name or a comma-delimited string of names. Record each author's name in the corresponding
+      agent's name property. Note that this property is a node annotation expressing
       the citation list of authorship which might typically otherwise be more completely documented in
       biolink:PublicationToProviderAssociation defined edges which point to full details about an author
       and possibly, some qualifiers which clarify the specific status of a given author in the publication.
