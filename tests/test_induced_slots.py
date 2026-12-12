@@ -98,7 +98,7 @@ def test_induced_slots_match_snapshot():
         f"missing {SNAPSHOT_PATH}; generate it with: "
         "uv run python tests/test_induced_slots.py --update"
     )
-    with open(SNAPSHOT_PATH) as f:
+    with open(SNAPSHOT_PATH, encoding="utf-8") as f:
         expected = decode(json.load(f))
     actual = build_snapshot()
 
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     import sys
 
     if "--update" in sys.argv:
-        with open(SNAPSHOT_PATH, "w") as f:
+        with open(SNAPSHOT_PATH, "w", encoding="utf-8") as f:
             json.dump(encode(build_snapshot()), f, indent=1, sort_keys=True)
             f.write("\n")
         print(f"wrote {SNAPSHOT_PATH}")

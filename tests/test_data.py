@@ -34,7 +34,7 @@ _CLASS_BY_CAMEL = {camelcase(c): c for c in SchemaView(SCHEMA).all_classes()}
 
 
 def _load(path):
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
 
