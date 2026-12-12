@@ -741,7 +741,7 @@ message Article {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -1947,7 +1947,7 @@ message Book {
   string format = 18;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 19;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 20;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 21;
@@ -2012,7 +2012,7 @@ message BookChapter {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -7928,7 +7928,7 @@ message DrugLabel {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -14154,7 +14154,7 @@ message JournalArticle {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -17446,7 +17446,7 @@ message Patent {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -18788,7 +18788,7 @@ message PreprintPublication {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -19323,7 +19323,7 @@ message Publication {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;
@@ -20344,7 +20344,7 @@ message Serial {
   string format = 18;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 19;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 20;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 21;
@@ -22306,7 +22306,7 @@ message WebPage {
   string format = 19;
   // date on which an entity was created. This can be applied to nodes or edges
   string creation_date = 20;
-  // connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
+  // Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.
   repeated Agent authors = 21;
   // When a 2-tuple of page numbers are provided, they represent the start and end page of the publication within its parent publication context. For books, this may be set to the total number of pages of the book.
   repeated string pages = 22;

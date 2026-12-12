@@ -3,7 +3,7 @@
 #
 # id: biolink-model-class-prefixes
 # description: preferred order identifier prefixes per class in Biolink Model
-# license: https://creativecommons.org/publicdomain/zero/1.0/
+# license: https://www.apache.org/licenses/LICENSE-2.0
 
 import dataclasses
 import re
