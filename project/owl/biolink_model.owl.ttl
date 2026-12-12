@@ -3696,7 +3696,7 @@ biolink:authors a owl:ObjectProperty ;
 	rdfs:label "authors" ;
 	rdfs:range biolink:Agent ;
 	rdfs:subPropertyOf biolink:node_property ;
-	skos:definition "connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as \"surname, firstname initial.\".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication." ;
+	skos:definition "Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication." ;
 	skos:inScheme biolink: .
 biolink:available_from a owl:ObjectProperty ;
 	rdfs:label "available from" ;
