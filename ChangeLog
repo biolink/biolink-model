@@ -1,5 +1,41 @@
 CHANGES
 =======
+4.5.0
+-----
+## What's Changed
+* Add biological attribute class for OBA support by @kevinschaper in https://github.com/biolink/biolink-model/pull/1663
+* Add TR prefix for NTP Technical Reports by @cbizon in https://github.com/biolink/biolink-model/pull/1840
+* Swap the tbio and tchem descriptions in DruggableGeneCategoryEnum by @cbizon in https://github.com/biolink/biolink-model/pull/1841
+* Bump linkml from 1.11.1 to 1.12.1 by @dependabot in https://github.com/biolink/biolink-model/pull/1844
+* Bump the github-actions group across 1 directory with 2 updates by @dependabot in https://github.com/biolink/biolink-model/pull/1846
+* Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3 in /.github/workflows by @dependabot in https://github.com/biolink/biolink-model/pull/1849
+* Bump pytest from 9.1.1 to 9.2.0 by @dependabot in https://github.com/biolink/biolink-model/pull/1850
+* Map COB to its ontology namespace by @Copilot in https://github.com/biolink/biolink-model/pull/1854
+* Add COMPTOX (EPA DSSTox substance IDs) to the chemical classes' id_prefixes by @cbizon in https://github.com/biolink/biolink-model/pull/1856
+* Fix dependency audit failing on every PR by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1858
+* Ignore new dnspython advisory unfixable on Python < 3.11 by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1859
+* Add 'functionally associated with' predicate for Stringdb ingest by @mbrush in https://github.com/biolink/biolink-model/pull/1861
+* Add PO to the id_prefixes of anatomical entity by @cbizon in https://github.com/biolink/biolink-model/pull/1862
+* Fix accessible dna region's SO mapping (SO:0002231 -> SO:0002331) by @cbizon in https://github.com/biolink/biolink-model/pull/1863
+* Fix genome build slot range and remove gff3:strand mapping by @chenyangsu in https://github.com/biolink/biolink-model/pull/1864
+* Bump pydantic from 2.13.5 to 2.14.4 by @dependabot in https://github.com/biolink/biolink-model/pull/1865
+* cleaner test code by @RichardBruskiewich in https://github.com/biolink/biolink-model/pull/1866
+* Harden workflow token permissions; push regen artifacts via deploy key by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1868
+* Require Python >=3.11.5; drop all dependency-audit ignores; test on 3.14 by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1869
+* Mixin simplification 1/4: remove three dead association mixins by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1870
+* Mixin simplification 3/4: inline nine subject-typing association mixins by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1872
+* Mixin simplification 4/4: flatten the disease/phenotype qualifier mixin hierarchy by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1873
+* Skip regen commit when only source_file_date changed by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1876
+* Mixin cleanup stage 2 (re-land): remove single-user association mixins by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1877
+* Align license declarations with Apache 2.0 by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1878
+* Allow proteins in regulates and enables relationships by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1879
+* Use persistent namespaces for registered prefixes by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1880
+* Consolidate Biolink prefix maps by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1881
+* Clarify publication author references by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1882
+* Fix blank treats_dag.html by pinning CDN script versions by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1883
+
+**Full Changelog**: https://github.com/biolink/biolink-model/compare/v4.4.6...v4.5.0
+
 4.4.6
 -----
 ## What's Changed
