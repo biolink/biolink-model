@@ -4749,6 +4749,16 @@ slots:
       - SNOMED:inherent_location_of
       - NCIT:Anatomic_Structure_Has_Location_Role
 
+  has habitat:
+    is_a: related to
+    description: >-
+      Relates an organism taxon to a habitat, biome, or other environmental
+      context in which members of the taxon occur.
+    domain: organism taxon
+    range: named thing
+    annotations:
+      canonical_predicate: true
+
   disease has location:
     description: >-
       A relationship between a disease and an anatomical entity where the
@@ -13848,11 +13858,14 @@ classes:
 
   organism taxon to environment association:
     description: >-
-      An abstract association between an organism taxon and an environmental
+      An association between an organism taxon and an environmental
       context (e.g., a habitat, biome, or ecological setting) in which the
       taxon occurs.
     is_a: association
-    abstract: true
+    defining_slots:
+      - subject
+      - predicate
+      - object
     slot_usage:
       subject:
         range: organism taxon
@@ -13864,6 +13877,7 @@ classes:
         description: >-
           the environment in which the organism occurs
       predicate:
+        subproperty_of: has habitat
         description: >-
           predicate describing the relationship between the taxon and the environment
 
