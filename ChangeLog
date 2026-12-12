@@ -33,6 +33,7 @@ CHANGES
 * Consolidate Biolink prefix maps by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1881
 * Clarify publication author references by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1882
 * Fix blank treats_dag.html by pinning CDN script versions by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1883
+* Restore the `linkml-runtime` range (`>=1.12.1,<2`) in published dependencies — the dependabot linkml bump (#1844) had replaced it with an exact `linkml==1.12.1` pin in core `dependencies`, which blocks downstream runtime upgrades and drags the whole generator toolchain into downstream installs
 
 **Full Changelog**: https://github.com/biolink/biolink-model/compare/v4.4.6...v4.5.0
 
