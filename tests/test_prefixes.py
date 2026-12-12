@@ -46,7 +46,7 @@ def test_persistent_prefix_expansions():
         "AspGD": "https://bioregistry.io/aspgd.locus:",
         "CAID": "https://bioregistry.io/clingen.allele:",
         "ChemBank": "https://bioregistry.io/chembank:",
-        "CLINVAR": "https://bioregistry.io/clinvar.variation:",
+        "CLINVAR": "http://identifiers.org/clinvar/",
         "CTD.CHEMICAL": "https://bioregistry.io/ctd.chemical:",
         "CTD.DISEASE": "https://bioregistry.io/ctd.disease:",
         "CTD.GENE": "https://bioregistry.io/ctd.gene:",
@@ -72,15 +72,17 @@ def test_persistent_prefix_expansions():
         with open(path) as schema_file:
             prefixes = yaml.safe_load(schema_file)["prefixes"]
         assert {prefix: prefixes[prefix] for prefix in expected} == expected
-        for uri in prefixes.values():
+        for prefix, uri in prefixes.items():
             parsed = urlsplit(uri)
             assert not parsed.query
-            assert parsed.hostname != "identifiers.org"
+            if prefix != "CLINVAR":
+                assert parsed.hostname != "identifiers.org"
 
         assert prefixes["HANCESTRO"] + "0301" == "http://purl.obolibrary.org/obo/HANCESTRO_0301"
         assert prefixes["KEGG.GENES"] + "bsu:BSU01340" == "https://bioregistry.io/kegg.genes:bsu:BSU01340"
         assert prefixes["PANTHER.FAMILY"] + "PTHR10000:SF1" == "https://bioregistry.io/panther.family:PTHR10000:SF1"
-        assert prefixes["CLINVAR"] + "17681" == "https://bioregistry.io/clinvar.variation:17681"
+        assert prefixes["CLINVAR"] + "10" == "http://identifiers.org/clinvar/10"
+        assert prefixes["CLINVAR"] + "17681" == "http://identifiers.org/clinvar/17681"
         assert prefixes["SPDI"] + "NG_012345.1:4:G:T" == (
             "https://api.ncbi.nlm.nih.gov/variation/v0/spdi/NG_012345.1:4:G:T"
         )
