@@ -2,6 +2,7 @@ import os
 
 import yaml
 from linkml_runtime import SchemaView
+from linkml.validator import validate
 
 
 def test_ontology_class_description_uses_biolink_prefix():
@@ -70,3 +71,49 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_retrieval_source_is_an_embedded_annotation():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+    slots = {slot.name: slot for slot in schema.class_induced_slots("retrieval source")}
+
+    assert "annotation" in schema.class_ancestors("retrieval source")
+    assert "entity" not in schema.class_ancestors("retrieval source")
+    assert "id" not in slots
+    assert slots["resource id"].required
+    assert slots["resource role"].required
+    assert schema.induced_slot("id", "named thing").required
+    assert schema.induced_slot("sources", "association").inlined_as_list
+    assert schema.get_slot("retrieval source ids").inlined_as_list
+
+    source = {
+        "resource_id": "infores:example",
+        "resource_role": "primary_knowledge_source",
+        "upstream_resource_ids": ["infores:upstream"],
+    }
+    assert not validate(source, schema_path, "retrieval source").results
+    assert validate({**source, "id": "test:source"}, schema_path, "retrieval source").results
+    for required in ("resource_id", "resource_role"):
+        assert validate(
+            {key: value for key, value in source.items() if key != required},
+            schema_path,
+            "retrieval source",
+        ).results
+
+    association = {
+        "id": "test:association",
+        "subject": "NCBIGene:1401",
+        "predicate": "biolink:associated_with",
+        "object": "MONDO:0005148",
+        "knowledge_level": "knowledge_assertion",
+        "agent_type": "manual_agent",
+        "sources": [source],
+        "retrieval_source_ids": [source],
+    }
+    assert not validate(association, schema_path, "association").results
+    association["sources"] = [{"resource_id": "infores:example"}]
+    assert validate(association, schema_path, "association").results
+    association["sources"] = [source]
+    association["retrieval_source_ids"] = [{"resource_id": "infores:example"}]
+    assert validate(association, schema_path, "association").results
