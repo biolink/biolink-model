@@ -41,6 +41,16 @@ def test_protein_accepts_ncit_prefix(load_biolink_model):
     assert protein is not None
     assert "NCIT" in protein.id_prefixes
 
+
+def test_disease_accepts_distinct_icd10_and_icd10cm_prefixes(load_biolink_model):
+    model = SchemaView(load_biolink_model)
+    prefixes = model.get_class("disease").id_prefixes
+
+    assert prefixes.index("ICD10CM") == prefixes.index("ICD10") + 1
+    assert model.schema.prefixes["ICD10"].prefix_reference == "https://icd.who.int/browse10/2016/en#/"
+    assert model.schema.prefixes["ICD10CM"].prefix_reference == "https://bioregistry.io/icd10cm:"
+
+
 def test_active_in_is_a_located_in(load_biolink_model):
     """Ensure active in is modeled as a specialization of located in."""
     model = SchemaView(load_biolink_model)
