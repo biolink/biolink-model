@@ -97,7 +97,7 @@ wheels = [
 name = "biolink-model"
 source = { editable = "." }
 dependencies = [
-    { name = "linkml" },
+    { name = "linkml-runtime" },
     { name = "pydantic" },
 ]
 
@@ -137,9 +137,9 @@ dev = [
 requires-dist = [
     { name = "curies", marker = "extra == 'all'" },
     { name = "curies", marker = "extra == 'scripts'" },
-    { name = "linkml", specifier = "==1.12.1" },
     { name = "linkml", marker = "extra == 'all'", specifier = "==1.12.1" },
     { name = "linkml", marker = "extra == 'scripts'", specifier = "==1.12.1" },
+    { name = "linkml-runtime", specifier = ">=1.12.1,<2" },
     { name = "mkdocs", marker = "extra == 'all'", specifier = ">=1.4.2,<2" },
     { name = "mkdocs", marker = "extra == 'docs'", specifier = ">=1.4.2,<2" },
     { name = "mkdocs-material", marker = "extra == 'all'", specifier = ">=9.5.17,<10" },
