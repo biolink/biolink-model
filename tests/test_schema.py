@@ -56,6 +56,51 @@ def test_proteins_in_predicate_domains():
     for activity in ("biological process", "molecular activity"):
         assert enables.range in schema.class_ancestors(activity)
         assert regulates.range in schema.class_ancestors(activity)
+
+
+def test_substrate_predicates_describe_entities_not_processes():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    has_substrate = schema.get_slot("has substrate")
+    is_substrate_of = schema.get_slot("is substrate of")
+    assert is_substrate_of.inverse == has_substrate.name
+    assert has_substrate.is_a == is_substrate_of.is_a == "related to at instance level"
+    assert has_substrate.domain == is_substrate_of.range == "named thing"
+    assert has_substrate.range == is_substrate_of.domain == "chemical entity or gene or gene product"
+    assert "has participant" not in schema.slot_ancestors(has_substrate.name)
+    assert "participates in" not in schema.slot_ancestors(is_substrate_of.name)
+
+    for machine in ("gene", "protein", "macromolecular complex"):
+        assert has_substrate.domain in schema.class_ancestors(machine)
+    for substrate in ("chemical entity", "protein", "polypeptide"):
+        assert has_substrate.range in schema.class_ancestors(substrate)
+
+    association = schema.get_class("macromolecular machine has substrate association")
+    assert association.slot_usage["predicate"].subproperty_of == has_substrate.name
+
+
+def test_substrate_example_directions():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    chemical_examples = schema["classes"]["chemical affects gene association"]["examples"]
+    gene_examples = schema["classes"]["gene affects chemical association"]["examples"]
+    assert any(
+        example["object"]["subject"] == "UNII:5V9KLZ54CY"
+        and example["object"]["predicate"] == "biolink:is_substrate_of"
+        and example["object"]["object"] == "NCBIGene:5244"
+        for example in chemical_examples
+    )
+    assert any(
+        example["object"]["subject"] == "NCBIGene:6530"
+        and example["object"]["predicate"] == "biolink:has_substrate"
+        and example["object"]["object"] == "CHEBI:3172"
+        for example in gene_examples
+    )
+
+
 def test_publication_authors_reference_named_agents():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)

@@ -5132,19 +5132,23 @@ slots:
 
   has substrate:
     description: >-
-      Holds between a biochemical reaction or catalytic process and a chemical entity that is
-      acted upon (consumed or transformed) by that reaction.
-    is_a: has participant
-    domain: chemical entity or gene or gene product
+      Holds between an entity such as an enzyme or transporter and a substrate that it acts on,
+      for example by transforming or transporting it. A gene may stand for its gene product.
+      For a process and its input, use has input instead.
+    is_a: related to at instance level
+    domain: named thing
     range: chemical entity or gene or gene product
     annotations:
       canonical_predicate: true
 
   is substrate of:
-    is_a: participates in
+    description: >-
+      Holds between a substrate and an entity such as an enzyme or transporter that acts on it.
+      A gene may stand for its gene product. For an input and its process, use is input of instead.
+    is_a: related to at instance level
     inverse: has substrate
     domain: chemical entity or gene or gene product
-    range: chemical entity or gene or gene product
+    range: named thing
 
   participates in:
     is_a: related to at instance level
@@ -11930,7 +11934,7 @@ classes:
           species_context_qualifier: NCBITaxon:9606
       - object:
           subject: UNII:5V9KLZ54CY  # Vinblastine
-          predicate: biolink:has_substrate
+          predicate: biolink:is_substrate_of
           object: NCBIGene:5244  # ABCB4
           category: biolink:ChemicalAffectsGeneAssociation
           knowledge_level: knowledge_assertion
@@ -12056,9 +12060,9 @@ classes:
           qualified_predicate: biolink:causes
           species_context_qualifier: NCBITaxon:9606
       - object:
-          subject: CHEBI:3172  # bretylium
+          subject: NCBIGene:6530  # SLC6A2
           predicate: biolink:has_substrate
-          object: NCBIGene:6530  # SLC6A2
+          object: CHEBI:3172  # bretylium
           category: biolink:GeneAffectsChemicalAssociation
           knowledge_level: knowledge_assertion
           agent_type: manual_agent
