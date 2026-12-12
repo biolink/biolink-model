@@ -3,7 +3,7 @@
 #
 # id: https://w3id.org/biolink/vocab/
 # description: Entity and association taxonomy and datamodel for life-sciences data
-# license: https://creativecommons.org/publicdomain/zero/1.0/
+# license: https://www.apache.org/licenses/LICENSE-2.0
 
 import dataclasses
 import re
