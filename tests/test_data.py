@@ -6,8 +6,8 @@ the CamelCase form of the schema class the document is an instance of. Files in
 validation error.
 
 Validation goes through ``linkml.validator``, which evaluates class ``rules:``
-and so covers constraints such as the ``association`` rule requiring a numeric
-p-value whenever 'statistical significance qualifier' is asserted.
+and so covers constraints such as the ``association`` rule requiring an effect
+size whenever 'effect type' is asserted.
 
 When writing a fixture, omit ``category`` unless the target class relaxes it to
 ``required: false`` in ``slot_usage``. As of linkml 1.11.1 gen-json-schema emits
