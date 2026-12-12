@@ -53,6 +53,7 @@ def test_persistent_prefix_expansions():
         "GSID": "https://bioregistry.io/google.scholar:",
         "GTOPDB": "https://bioregistry.io/iuphar.ligand:",
         "HANCESTRO": "http://purl.obolibrary.org/obo/HANCESTRO_",
+        "ICD10CM": "https://bioregistry.io/icd10cm:",
         "KEGG": "https://bioregistry.io/kegg:",
         "KEGG.BRITE": "https://bioregistry.io/kegg.brite:",
         "KEGG.GENES": "https://bioregistry.io/kegg.genes:",
