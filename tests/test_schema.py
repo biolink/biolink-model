@@ -56,6 +56,21 @@ def test_proteins_in_predicate_domains():
     for activity in ("biological process", "molecular activity"):
         assert enables.range in schema.class_ancestors(activity)
         assert regulates.range in schema.class_ancestors(activity)
+
+
+def test_participation_predicate_domains_and_ranges():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    participates_in = schema.get_slot("participates in")
+    has_participant = schema.get_slot("has participant")
+    assert participates_in.domain == "named thing"
+    assert participates_in.range == "biological process or activity"
+    assert participates_in.inverse == "has participant"
+    assert has_participant.domain == participates_in.range
+    assert has_participant.range == participates_in.domain
+
+
 def test_publication_authors_reference_named_agents():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
