@@ -61,6 +61,45 @@ NCBIGene:2081	ERN1	biolink:Gene	STRING	ENSEMBL:ENSG00000178607	SO:0001217	NCBITa
 > **Note:** While the entity classes are defined as `gene` and `protein` in the model, when using them the reference to the class should always be in their CURIE form which includes the `biolink` prefix.
 
 
+### Identifiers for local instances
+
+Prefer an existing, appropriate identifier namespace when one is available. For locally
+created instances, use a stable, dataset- or provider-specific prefix and URI base that
+the provider controls. The prefix identifies the issuing namespace; the node's
+`category` identifies its Biolink class. Generic prefixes such as `person:`, `visit:`,
+`observation:`, `condition_occurrence:`, `device_exposure:`, and `measurement:` do
+not identify a particular provider and must not be assumed to have a universal
+Biolink expansion. Different datasets may use the same local identifier for different
+records.
+
+For example, a provider could use the following mapping in its own JSON-LD context,
+in addition to the Biolink context:
+
+```json
+{
+  "@context": {
+    "EXAMPLE": "https://example.org/dataset/records/"
+  }
+}
+```
+
+`EXAMPLE:person-123` then expands to `https://example.org/dataset/records/person-123`;
+the node can have category `biolink:IndividualOrganism`. This is an illustrative
+namespace, not a Biolink-registered prefix: replace both `EXAMPLE` and the URI base
+with values unique to your organization or dataset. Keep identifiers stable and
+avoid putting identifying or sensitive information in them.
+
+Share the mapping with consumers and configure it in each transformation or
+validation tool that uses the identifiers. For example, KGX supports custom
+[prefix mappings](https://github.com/biolink/kgx/blob/master/docs/reference/prefix_manager.md) for
+expansion and contraction. A transform prefix map does not necessarily change the
+context used by KGX validation: a validator checking only the Biolink JSON-LD context
+can still report the local prefix as unknown. Where supported, configure validation
+with a context that includes both the Biolink mappings and the local mapping; otherwise,
+consult the tool's documentation or maintainers. Recognizing a prefix alone does not
+guarantee that the node meets all class-specific or other validation requirements.
+
+
 ### Node semantics
 
 There are three ways of attaching semantics to a node:
