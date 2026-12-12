@@ -5230,7 +5230,7 @@ slots:
     is_a: participates in
     description: >-
       holds between a physical entity and a process, where the physical entity executes the process
-    domain: physical entity
+    domain: physical essence
     range: biological process or activity
     annotations:
       canonical_predicate: true
@@ -5244,7 +5244,7 @@ slots:
     description: >-
       holds between a process and a physical entity, where the physical entity executes the process
     domain: biological process or activity
-    range: physical entity
+    range: physical essence
     in_subset:
       - translator_minimal
     inverse: enables
@@ -9980,6 +9980,7 @@ classes:
       partial sequences of various kinds are included, even if they do not
       represent a physical molecule.
     mixins:
+      - physical essence
       - chemical entity or gene or gene product
       - chemical entity or protein or polypeptide
     id_prefixes:
