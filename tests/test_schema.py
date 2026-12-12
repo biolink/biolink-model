@@ -36,6 +36,25 @@ def test_genome_build_range_and_mappings():
     assert "gff3:strand" not in genome_build.get("exact_mappings", [])
 
 
+def test_chembl_causal_mechanism_mappings():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    mechanisms = schema["enums"]["CausalMechanismQualifierEnum"]["permissible_values"]
+    expected_mappings = {
+        "chelation": "CHEMBL.MECHANISM:chelating_agent",
+        "crosslinking": "CHEMBL.MECHANISM:cross_linking_agent",
+        "oxidation": "CHEMBL.MECHANISM:oxidative_enzyme",
+        "sequestering": "CHEMBL.MECHANISM:sequestering_agent",
+        "exogenous_protein": "CHEMBL.MECHANISM:exogenous_protein",
+        "exogenous_gene": "CHEMBL.MECHANISM:exogenous_gene",
+    }
+
+    for mechanism, mapping in expected_mappings.items():
+        assert mapping in mechanisms[mechanism]["close_mappings"]
+
+
 def test_proteins_in_predicate_domains():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
