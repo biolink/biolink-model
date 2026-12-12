@@ -11779,7 +11779,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "PhysicalEntity",
+      "domain": "PhysicalEssence",
       "slot_uri": "https://w3id.org/biolink/vocab/enables",
       "inherited": true,
       "owner": "enables",
@@ -11815,8 +11815,10 @@
         "BiologicalProcessOrActivity"
       ],
       "inverse": "enables",
-      "range": "PhysicalEntity",
+      "range": "PhysicalEssence",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -34991,6 +34993,7 @@
       ],
       "is_a": "BiologicalEntity",
       "mixins": [
+        "PhysicalEssence",
         "ChemicalEntityOrGeneOrGeneProduct",
         "ChemicalEntityOrProteinOrPolypeptide"
       ],
@@ -46836,8 +46839,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-12T00:39:30",
-  "source_file_size": 542832,
+  "source_file_date": "2026-12-12T00:47:21",
+  "source_file_size": 542859,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

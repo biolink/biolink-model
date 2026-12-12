@@ -607,7 +607,7 @@ linkml:Sparqlpath xsd:string
              rdf:type [ <OntologyClass> ] ? ;
              <has_input> @<NamedThing> * ;
              <has_output> @<NamedThing> * ;
-             <enabled_by> @<PhysicalEntity> * ;
+             <enabled_by> @<PhysicalEssence> * ;
              <subsets> @<String> *
           ) ;
           rdf:type [ <BiologicalProcessOrActivity> ]
@@ -8290,6 +8290,8 @@ linkml:Sparqlpath xsd:string
     CLOSED {
        (  $<Polypeptide_tes> (  &<BiologicalEntity_tes> ;
              rdf:type [ <BiologicalEntity> ] ? ;
+             &<PhysicalEssence_tes> ;
+             rdf:type [ <PhysicalEssence> ] ? ;
              &<ChemicalEntityOrGeneOrGeneProduct_tes> ;
              rdf:type [ <ChemicalEntityOrGeneOrGeneProduct> ] ? ;
              &<ChemicalEntityOrProteinOrPolypeptide_tes> ;

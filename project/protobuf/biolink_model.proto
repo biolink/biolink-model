@@ -1030,7 +1030,7 @@ message Behavior {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
@@ -1389,7 +1389,7 @@ message BiologicalProcess {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
@@ -1442,7 +1442,7 @@ message BiologicalProcessOrActivity {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
@@ -17633,7 +17633,7 @@ message PathologicalProcess {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
@@ -17750,7 +17750,7 @@ message Pathway {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
@@ -18360,7 +18360,7 @@ message PhysiologicalProcess {
   // holds between a process and a continuant, where the continuant is an output of the process
   repeated NamedThing has_output = 23;
   // holds between a process and a physical entity, where the physical entity executes the process
-  repeated PhysicalEntity enabled_by = 24;
+  repeated PhysicalEssence enabled_by = 24;
   // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
   repeated string subsets = 25;
 }
