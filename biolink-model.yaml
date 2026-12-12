@@ -2175,22 +2175,23 @@ slots:
   statistical significance qualifier:
     is_a: statement qualifier
     description: >-
-      A statement qualifier that categorizes an association's evidence by
-      statistical significance into coarse bands, as a categorical companion to
-      the numeric 'p value' and 'adjusted p value' slots. It applies only to
-      assessments derived from a quantitative significance statistic (raw p-value,
-      multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode
-      ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical
-      trial phases) that are not statistical-significance statements.
+      A statement qualifier that categorizes a source's significance judgment
+      about an association's evidence into coarse bands, as a categorical
+      companion to the numeric 'p value' and 'adjusted p value' slots. A
+      discipline- or industry-specific definition, including a domain expert's
+      judgment, governs band placement when provided by the source. Otherwise,
+      use the conventional alpha = 0.05 thresholds described in the enum. This
+      qualifier MUST NOT encode ordinal study-stage, evidence-tier, or
+      confidence-level labels (e.g. clinical trial phases) that are not
+      significance judgments.
     notes:
       - >-
-        Enforced via a class rule on `association`: this qualifier may only be set
-        when 'p value' or 'adjusted p value' is also populated (the numeric slots
-        remain authoritative).
+        For a statistically derived assessment, also populate 'p value' or
+        'adjusted p value' with the underlying statistic. Numeric values remain
+        authoritative whenever present.
       - >-
-        Bands use conventional defaults (alpha = 0.05); when a source's cutoffs
-        differ, place the value in the closest band and always also populate the
-        numeric slot(s).
+        Record the basis of a domain-specific judgment in the association's
+        description or provenance when available.
     examples:
       - value: very_strongly_significant
       - value: strongly_significant
@@ -10880,18 +10881,6 @@ classes:
         inlined: true
     rules:
       - description: >-
-          A statistical significance qualifier may only be set when at least one
-          numeric p-value slot (p value or adjusted p value) is also populated.
-        preconditions:
-          slot_conditions:
-            statistical significance qualifier: {}
-        postconditions:
-          any_of:
-            - slot_conditions:
-                p value: {}
-            - slot_conditions:
-                adjusted p value: {}
-      - description: >-
           An effect type may only be set when the companion effect size slot
           is also populated, because the effect type disambiguates the numeric
           value and is meaningless without it.
@@ -14546,38 +14535,37 @@ enums:
 
   StatisticalSignificanceQualifierEnum:
     description: >-
-      An enumeration used as a qualifier to categorize the statistical significance
-      of an association's supporting evidence into coarse bands (e.g., very strongly
-      significant, strongly significant, significant, suggestive, not significant),
-      conventionally anchored to alpha = 0.05. The underlying numeric value lives in
-      the 'p value' and 'adjusted p value' slots, which remain authoritative.
+      An enumeration used as a qualifier to categorize a source's significance
+      judgment about an association's supporting evidence into coarse bands.
+      Source-specific discipline or industry definitions govern band placement
+      when available, including domain expert judgments. Otherwise, the bands
+      use the conventional alpha = 0.05 thresholds below. The 'p value' and
+      'adjusted p value' slots remain authoritative whenever populated.
     permissible_values:
       very_strongly_significant:
         description: >-
-          A significance band denoting that the association meets the most stringent
-          conventional threshold (significance statistic at or below 0.001), such that,
-          under the null hypothesis of no association, an effect at least this large would
-          be expected in no more than about one in a thousand comparable studies.
+          A significance band denoting the source's most stringent significance
+          judgment. By default, the significance statistic is at or below 0.001.
       strongly_significant:
         description: >-
-          A significance band denoting that the association meets a stringent conventional
-          threshold (significance statistic at or below 0.01).
+          A significance band denoting a stringent significance judgment. By
+          default, the significance statistic is at or below 0.01.
       significant:
         description: >-
-          A significance band denoting that the association meets the standard conventional
-          threshold (significance statistic at or below alpha = 0.05), such that, under the
-          null hypothesis, an effect at least this large would be expected in no more than
-          about one in twenty comparable studies.
+          A significance band denoting that the association meets the source's
+          standard for significance. By default, the significance statistic is
+          at or below alpha = 0.05.
       suggestive:
         description: >-
-          A significance band denoting a borderline result (significance statistic above
-          0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as
-          genetics) that is suggestive of, but does not conclusively support, an association.
+          A significance band denoting a borderline result that is suggestive of,
+          but does not conclusively support, an association. By default, the
+          significance statistic is above 0.05 but at or below roughly 0.10;
+          some fields, such as genetics, extend this to 0.20.
       not_significant:
         description: >-
-          A significance band denoting that the association does not meet the conventional
-          threshold (significance statistic above 0.05), such that there is insufficient
-          evidence to rule out the null hypothesis of no association.
+          A significance band denoting that the association does not meet the
+          source's standard for significance. By default, the significance
+          statistic is above 0.05.
 
   CausalMechanismQualifierEnum:
     description: >-
