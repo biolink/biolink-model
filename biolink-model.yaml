@@ -2,7 +2,7 @@
 id: https://w3id.org/biolink/vocab/
 name: Biolink-Model
 description: Entity and association taxonomy and datamodel for life-sciences data
-license: https://creativecommons.org/publicdomain/zero/1.0/
+license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
@@ -19,30 +19,31 @@ version: 4.4.6
 # which should ideally be repaired in one of the precedence lists.
 #
 # 1. The following 'prefixes:' delimited list has first precedence in resolution.
+# Prefer authoritative persistent namespaces; otherwise use Bioregistry for registered resources.
 #
 prefixes:
   AGRKB: 'https://www.alliancegenome.org/'
   apollo: 'https://github.com/GMOD/Apollo'
-  AspGD: 'http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid='
+  AspGD: 'https://bioregistry.io/aspgd.locus:'
   biolink: 'https://w3id.org/biolink/vocab/'
   bioschemas: 'https://bioschemas.org/'
   linkml: 'https://w3id.org/linkml/'
-  CAID: 'http://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/by_caid?caid='
+  CAID: 'https://bioregistry.io/clingen.allele:'
    # Placeholder: just points to GMOD Chado wiki
   CHADO: 'http://gmod.org/wiki/Chado/'
    # Placeholders: not sure how 'chembio'and CHEMBL.MECHANISM really resolve
-  ChemBank: 'http://chembank.broadinstitute.org/chemistry/viewMolecule.htm?cbid='
+  ChemBank: 'https://bioregistry.io/chembank:'
   CHEMBL.MECHANISM: 'https://www.ebi.ac.uk/chembl/mechanism/inspect/'
   CID: 'http://pubchem.ncbi.nlm.nih.gov/compound/'
-  CLINVAR: 'http://identifiers.org/clinvar'
+  CLINVAR: 'https://bioregistry.io/clinvar.variation:'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
   COB: 'http://purl.obolibrary.org/obo/COB_'
   ComplexPortal: 'https://www.ebi.ac.uk/complexportal/complex/'
   CPT: 'https://www.ama-assn.org/practice-management/cpt/'
-  CTD.CHEMICAL: 'http://ctdbase.org/detail.go?type=chem&acc='
-  CTD.DISEASE: 'http://ctdbase.org/detail.go?type=disease&db=MESH&acc='
-  CTD.GENE: 'http://ctdbase.org/detail.go?type=gene&acc='
+  CTD.CHEMICAL: 'https://bioregistry.io/ctd.chemical:'
+  CTD.DISEASE: 'https://bioregistry.io/ctd.disease:'
+  CTD.GENE: 'https://bioregistry.io/ctd.gene:'
   CTD: 'http://ctdbase.org/'
   DGIdb: 'https://www.dgidb.org/interaction_types'
   dcat: 'http://www.w3.org/ns/dcat#'
@@ -70,12 +71,12 @@ prefixes:
    # GOP: Gene Ontology Property (not really a GO term but an associated metadatum)
   GOP: 'http://purl.obolibrary.org/obo/go#'
   gpi: 'https://github.com/geneontology/go-annotation/blob/master/specs/gpad-gpi-2-0.md#'
-  GSID: 'https://scholar.google.com/citations?user='
+  GSID: 'https://bioregistry.io/google.scholar:'
   GTEx: 'https://www.gtexportal.org/home/gene/'
-  GTOPDB: 'https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId='
-  IUPHARobj: 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId='
+  GTOPDB: 'https://bioregistry.io/iuphar.ligand:'
+  IUPHARobj: 'https://bioregistry.io/iuphar.receptor:'
   gtpo: 'https://rdf.guidetopharmacology.org/ns/gtpo#'
-  HANCESTRO: 'http://www.ebi.ac.uk/ancestro/ancestro_'
+  HANCESTRO: 'http://purl.obolibrary.org/obo/HANCESTRO_'
   HCPCS: 'http://purl.bioontology.org/ontology/HCPCS/'
   HsapDv: 'http://purl.obolibrary.org/obo/HsapDv_'
   ICD10: 'https://icd.who.int/browse10/2016/en#/'
@@ -89,34 +90,34 @@ prefixes:
   issn: 'https://portal.issn.org/resource/ISSN/'
   ncats.drug: 'https://drugs.ncats.io/drug/'
   KEGG.BRITE: 'https://bioregistry.io/kegg.brite:'
-  KEGG: 'http://www.kegg.jp/entry/'
-  KEGG.GENES: 'https://bioregistry.io/kegg.genes:bsu:'
+  KEGG: 'https://bioregistry.io/kegg:'
+  KEGG.GENES: 'https://bioregistry.io/kegg.genes:'
   KEGG.PATHWAY: 'https://bioregistry.io/kegg.pathway:'
-  KEGG.RCLASS: 'https://www.genome.jp/dbget-bin/www_bget?rc:'
+  KEGG.RCLASS: 'https://bioregistry.io/kegg.rclass:'
   LOINC: 'http://loinc.org/rdf/'
   MAXO: 'http://purl.obolibrary.org/obo/MAXO_'
   medgen: 'https://www.ncbi.nlm.nih.gov/medgen/'
-  metacyc.reaction: 'http://identifiers.org/metacyc.reaction:'
+  metacyc.reaction: 'https://bioregistry.io/metacyc.reaction:'
   METANETX.REACTION: 'https://www.metanetx.org/equa_info/'
   METPO: 'https://w3id.org/metpo/'
   MESH: 'http://id.nlm.nih.gov/mesh/'
   MI: 'http://purl.obolibrary.org/obo/MI_'
-  mirbase: 'http://identifiers.org/mirbase'
+  mirbase: 'https://bioregistry.io/mirbase:'
   mmmp.biomaps: 'https://bioregistry.io/mmmp.biomaps:'
   MmusDv: 'http://purl.obolibrary.org/obo/MMUSDV_'
   MSigDB: 'https://www.gsea-msigdb.org/gsea/msigdb/'
   NBO-PROPERTY: 'http://purl.obolibrary.org/obo/nbo#'
-  ncats.bioplanet: 'https://tripod.nih.gov/bioplanet/detail.jsp?pid='
-  NCBIGene: 'http://identifiers.org/ncbigene/'
+  ncats.bioplanet: 'https://bioregistry.io/ncats.bioplanet:'
+  NCBIGene: 'https://bioregistry.io/ncbigene:'
   NCIT-OBO: 'http://purl.obolibrary.org/obo/ncit#'
   NDDF: 'http://purl.bioontology.org/ontology/NDDF/'
-  NLMID: 'https://www.ncbi.nlm.nih.gov/nlmcatalog/?term='
+  NLMID: 'https://bioregistry.io/nlm:'
   OBAN: 'http://purl.org/oban/'
   OMIM.PS: 'https://www.omim.org/phenotypicSeries/'
   ORCID: 'https://orcid.org/'
   ORDO: 'http://www.orpha.net/ORDO/'
   os: 'https://github.com/cmungall/owlstar/blob/master/owlstar.ttl'
-  PANTHER.FAMILY: 'http://www.pantherdb.org/panther/family.do?clsAccession='
+  PANTHER.FAMILY: 'https://bioregistry.io/panther.family:'
   PathWhiz: 'http://smpdb.ca/pathways/#'   #  See also https://smpdb.ca/pathwhiz/
   pav: 'http://purl.org/pav/'
   PHARMGKB.DRUG: 'https://www.pharmgkb.org/chemical/'
@@ -132,13 +133,14 @@ prefixes:
   ResearchID: 'https://publons.com/researcher/'
   RO: 'http://purl.obolibrary.org/obo/RO_'
   RXNORM: 'http://purl.bioontology.org/ontology/RXNORM/'
-  RXCUI: 'https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm='
+  RXCUI: 'https://bioregistry.io/rxnorm:'
   schema: 'http://schema.org/'
-  ScopusID: 'https://www.scopus.com/authid/detail.uri?authorId='
+  ScopusID: 'https://bioregistry.io/scopus:'
   SEED.REACTION: 'https://modelseed.org/biochem/reactions/'
   SEMMEDDB: 'https://skr3.nlm.nih.gov/SemMedDB'
   SIO: 'http://semanticscience.org/resource/SIO_'
   SNOMEDCT: 'http://snomed.info/id/'
+  # NCBI SPDI is distinct from Bioregistry's SPDI alias for UniProt disease.
   SPDI: 'https://api.ncbi.nlm.nih.gov/variation/v0/spdi/'
   UBERGRAPH: 'http://translator.renci.org/ubergraph-axioms.ofn#'
   UBERON_CORE: 'http://purl.obolibrary.org/obo/uberon/core#'
@@ -161,7 +163,7 @@ prefixes:
   WIKIDATA_PROPERTY: 'https://www.wikidata.org/prop/'
   wgs: 'http://www.w3.org/2003/01/geo/wgs84_pos'
   XPO: 'http://purl.obolibrary.org/obo/XPO_'   #  Xenopus Phenotype Ontology
-  Xenbase: 'http://www.xenbase.org/gene/showgene.do?method=display&geneId='
+  Xenbase: 'https://bioregistry.io/xenbase:'
   PMC: 'http://europepmc.org/articles/PMC'
 
 default_prefix: biolink
@@ -1153,9 +1155,9 @@ slots:
   authors:
     is_a: node property
     description: >-
-      connects an publication to the list of authors who contributed to the publication.
-      This property should be a comma-delimited list of author names. It is recommended that an author's name
-      be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing
+      Connects a publication to the agents who contributed as authors. Each value is an agent identifier,
+      not an author name or a comma-delimited string of names. Record each author's name in the corresponding
+      agent's name property. Note that this property is a node annotation expressing
       the citation list of authorship which might typically otherwise be more completely documented in
       biolink:PublicationToProviderAssociation defined edges which point to full details about an author
       and possibly, some qualifiers which clarify the specific status of a given author in the publication.
@@ -5236,7 +5238,7 @@ slots:
     is_a: participates in
     description: >-
       holds between a physical entity and a process, where the physical entity executes the process
-    domain: physical entity
+    domain: physical essence
     range: biological process or activity
     annotations:
       canonical_predicate: true
@@ -5250,7 +5252,7 @@ slots:
     description: >-
       holds between a process and a physical entity, where the physical entity executes the process
     domain: biological process or activity
-    range: physical entity
+    range: physical essence
     in_subset:
       - translator_minimal
     inverse: enables
@@ -9998,6 +10000,7 @@ classes:
       partial sequences of various kinds are included, even if they do not
       represent a physical molecule.
     mixins:
+      - physical essence
       - chemical entity or gene or gene product
       - chemical entity or gene product or macromolecular complex
     id_prefixes:

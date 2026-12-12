@@ -1,6 +1,17 @@
 import json
+from urllib.parse import urlsplit
+from pathlib import Path
 
 import yaml
+
+
+def test_single_prefix_map():
+    project_dir = Path("project/prefixmap")
+    package_dir = Path("src/biolink_model/prefixmaps")
+    name = "biolink-model-prefix-map.json"
+    for directory in (project_dir, package_dir):
+        assert sorted(directory.glob("biolink*prefix*map.json")) == [directory / name]
+    assert json.loads((project_dir / name).read_text()) == json.loads((package_dir / name).read_text())
 
 
 def test_ordo_prefix():
@@ -28,3 +39,55 @@ def test_cob_prefix_mapping():
         assert cob_context["@prefix"] is True
     else:
         assert cob_context == expected
+
+
+def test_persistent_prefix_expansions():
+    expected = {
+        "AspGD": "https://bioregistry.io/aspgd.locus:",
+        "CAID": "https://bioregistry.io/clingen.allele:",
+        "ChemBank": "https://bioregistry.io/chembank:",
+        "CLINVAR": "https://bioregistry.io/clinvar.variation:",
+        "CTD.CHEMICAL": "https://bioregistry.io/ctd.chemical:",
+        "CTD.DISEASE": "https://bioregistry.io/ctd.disease:",
+        "CTD.GENE": "https://bioregistry.io/ctd.gene:",
+        "GSID": "https://bioregistry.io/google.scholar:",
+        "GTOPDB": "https://bioregistry.io/iuphar.ligand:",
+        "HANCESTRO": "http://purl.obolibrary.org/obo/HANCESTRO_",
+        "KEGG": "https://bioregistry.io/kegg:",
+        "KEGG.BRITE": "https://bioregistry.io/kegg.brite:",
+        "KEGG.GENES": "https://bioregistry.io/kegg.genes:",
+        "KEGG.PATHWAY": "https://bioregistry.io/kegg.pathway:",
+        "KEGG.RCLASS": "https://bioregistry.io/kegg.rclass:",
+        "metacyc.reaction": "https://bioregistry.io/metacyc.reaction:",
+        "mirbase": "https://bioregistry.io/mirbase:",
+        "ncats.bioplanet": "https://bioregistry.io/ncats.bioplanet:",
+        "NCBIGene": "https://bioregistry.io/ncbigene:",
+        "NLMID": "https://bioregistry.io/nlm:",
+        "PANTHER.FAMILY": "https://bioregistry.io/panther.family:",
+        "RXCUI": "https://bioregistry.io/rxnorm:",
+        "ScopusID": "https://bioregistry.io/scopus:",
+        "Xenbase": "https://bioregistry.io/xenbase:",
+    }
+    for path in ("biolink-model.yaml", "attributes.yaml"):
+        with open(path) as schema_file:
+            prefixes = yaml.safe_load(schema_file)["prefixes"]
+        assert {prefix: prefixes[prefix] for prefix in expected} == expected
+        for uri in prefixes.values():
+            parsed = urlsplit(uri)
+            assert not parsed.query
+            assert parsed.hostname != "identifiers.org"
+
+        assert prefixes["HANCESTRO"] + "0301" == "http://purl.obolibrary.org/obo/HANCESTRO_0301"
+        assert prefixes["KEGG.GENES"] + "bsu:BSU01340" == "https://bioregistry.io/kegg.genes:bsu:BSU01340"
+        assert prefixes["PANTHER.FAMILY"] + "PTHR10000:SF1" == "https://bioregistry.io/panther.family:PTHR10000:SF1"
+        assert prefixes["CLINVAR"] + "17681" == "https://bioregistry.io/clinvar.variation:17681"
+        assert prefixes["SPDI"] + "NG_012345.1:4:G:T" == (
+            "https://api.ncbi.nlm.nih.gov/variation/v0/spdi/NG_012345.1:4:G:T"
+        )
+        assert prefixes["schema"] == "http://schema.org/"
+        assert prefixes["UBERON_CORE"] == "http://purl.obolibrary.org/obo/uberon/core#"
+        assert prefixes["UBERON_NONAMESPACE"] == "http://purl.obolibrary.org/obo/core#"
+
+    with open("biolink-model.yaml") as schema_file:
+        prefixes = yaml.safe_load(schema_file)["prefixes"]
+    assert prefixes["IUPHARobj"] == "https://bioregistry.io/iuphar.receptor:"
