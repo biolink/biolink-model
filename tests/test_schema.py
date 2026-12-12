@@ -70,3 +70,12 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_chemical_entity_association_context_qualifiers():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical entity association")}
+    assert "context qualifier" in slots
+    assert slots["species context qualifier"].range == "organism taxon"
