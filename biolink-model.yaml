@@ -2172,6 +2172,20 @@ slots:
     in_subset:
       - translator_minimal
 
+  hazard classification qualifier:
+    is_a: qualifier
+    description: >-
+      A qualifier that specifies the hazard classification assigned to a chemical substance based on
+      a standardized regulatory framework such as GHS, EPA, or another established classification system.
+    range: string
+    examples:
+      - value: GHS_acute_toxicity_category_4
+      - value: EPA_toxicity_category_III
+      - value: GHS_carcinogenicity_category_1B
+    notes:
+      - Used for standardized hazard classifications from regulatory frameworks.
+      - Common frameworks include GHS, EPA, IARC, and EU CLP.
+
   statistical significance qualifier:
     is_a: statement qualifier
     description: >-
@@ -10867,6 +10881,7 @@ classes:
       - evidence count
       - semmed agreement count
       - association basis qualifier
+      - hazard classification qualifier
       - species context qualifier
     slot_usage:
       type:

@@ -70,3 +70,17 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_hazard_classification_qualifier():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+    name = "hazard classification qualifier"
+
+    assert "qualifier" in schema.slot_ancestors(name)
+    for association in ("association", "chemical entity to disease or phenotypic feature association"):
+        slot = schema.induced_slot(name, association)
+        assert name in {s.name for s in schema.class_induced_slots(association)}
+        assert slot.domain == "association"
+        assert slot.range == "string"
+        assert not slot.multivalued
