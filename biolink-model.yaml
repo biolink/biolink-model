@@ -6657,6 +6657,20 @@ slots:
       rather than expressing a statement of inequality (P<. 05), unless P<.
     range: float
 
+  p value adjustment type:
+    is_a: association slot
+    range: PValueAdjustmentTypeEnum
+    description: >-
+      The multiple-testing correction used to compute the companion
+      'adjusted p value'.
+    notes:
+      - >-
+        This slot should only be populated when 'adjusted p value' is also
+        populated. Enforced via a class rule on `association`.
+    examples:
+      - value: benjamini_hochberg
+      - value: bonferroni
+
   bonferonni adjusted p value:
     is_a: adjusted p value
     description: >-
@@ -10853,6 +10867,7 @@ classes:
       - retrieval source ids
       - p value
       - adjusted p value
+      - p value adjustment type
       - statistical significance qualifier
       - effect size
       - effect type
@@ -10879,6 +10894,15 @@ classes:
       has supporting studies:
         inlined: true
     rules:
+      - description: >-
+          A p value adjustment type may only be set when the companion
+          adjusted p value is also populated.
+        preconditions:
+          slot_conditions:
+            p value adjustment type: {}
+        postconditions:
+          slot_conditions:
+            adjusted p value: {}
       - description: >-
           A statistical significance qualifier may only be set when at least one
           numeric p-value slot (p value or adjusted p value) is also populated.
@@ -14358,6 +14382,55 @@ enums:
         is_a: molecular_modification
       carboxylation:
         is_a: molecular_modification
+
+  PValueAdjustmentTypeEnum:
+    description: >-
+      Methods used to adjust p-values for multiple testing, grouped by the
+      error rate controlled. The numeric result is stored in 'adjusted p value'.
+    permissible_values:
+      fwer:
+        description: >-
+          An adjustment controlling the family-wise error rate, the probability
+          of at least one false rejection in a family of tests.
+      bonferroni:
+        is_a: fwer
+        description: >-
+          The Bonferroni correction, which multiplies each p-value by the number
+          of tests, capped at one.
+      holm:
+        is_a: fwer
+        description: >-
+          The Holm step-down procedure for controlling the family-wise error rate.
+      hochberg:
+        is_a: fwer
+        description: >-
+          The Hochberg step-up procedure for controlling the family-wise error rate
+          under independence or suitable positive dependence.
+      sidak:
+        is_a: fwer
+        description: >-
+          The Sidak correction for controlling the family-wise error rate under
+          independence.
+      fdr:
+        description: >-
+          A false discovery rate adjustment, used when the specific method is
+          unspecified. The false discovery rate is the expected proportion of
+          false rejections among rejected hypotheses.
+      benjamini_hochberg:
+        is_a: fdr
+        description: >-
+          The Benjamini-Hochberg step-up procedure for controlling the false
+          discovery rate under independence or suitable positive dependence.
+      benjamini_yekutieli:
+        is_a: fdr
+        description: >-
+          The Benjamini-Yekutieli procedure for controlling the false discovery
+          rate under arbitrary dependence.
+      storey_qvalue:
+        is_a: fdr
+        description: >-
+          Storey's q-value procedure, which estimates the proportion of true
+          null hypotheses to estimate false discovery rates.
 
   EffectTypeEnum:
     description: >-
