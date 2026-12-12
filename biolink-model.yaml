@@ -3055,13 +3055,21 @@ slots:
     domain: named thing
     range: named thing
 
+  affects or interacts with:
+    domain: named thing
+    range: named thing
+    description: >-
+      holds between any two entities that directly or indirectly interact with each other in a physical or
+      functional way, or possibly affect one another.
+    is_a: related to at instance level
+
   interacts with:
     domain: named thing
     range: named thing
     description: >-
       holds between any two entities that directly or indirectly interact with each other in a physical or
       functional way.
-    is_a: related to at instance level
+    is_a: affects or interacts with
     in_subset:
       - translator_minimal
     symmetric: true
@@ -3205,7 +3213,7 @@ slots:
     symmetric: true
 
   affects:
-    is_a: related to at instance level
+    is_a: affects or interacts with
     description: >-
       Describes an entity that has an effect on the state or quality of another existing entity.
     notes:
@@ -11622,12 +11630,13 @@ classes:
     slot_usage:
       subject:
         range: chemical entity
-        description: "the chemical entity that affects the biological process"
+        description: "the chemical entity that affects or interacts with the biological process"
+      predicate:
+        subproperty_of: affects or interacts with
       object:
         range: biological process
-        description: "the biological process that is affected by the chemical entity"
-      predicate:
-        subproperty_of: related to at instance level
+        description: "the biological process that is affected by, or interacts with, the chemical entity"
+
 
   named thing associated with likelihood of named thing association:
      # TODO: better name
@@ -11746,12 +11755,19 @@ classes:
           publications: ["https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/761177Orig1s000lbl.pdf"]
 
   macromolecular machine has substrate association:
+    deprecated: "True"
     is_a: association
     description: >-
-      Describes the relationship between an enzyme (usually a macromolecular
-      complex or gene product) and the molecules it acts on (substrate).
-      The substrate can be a chemical, gene product (polypeptide or RNA) or
-      macromolecular complex.
+      Substrate was considered a 'role' rather than an object category,so it is now preferable to use 
+      "macromolecular machine has chemical or gene product or macromolecular complex association".
+
+  macromolecular machine has chemical or gene product or macromolecular complex association:
+    is_a: association
+    description: >-
+      Describes the relationship between a macromolecular machine and an chemical entity, 
+      gene product (polypeptide or RNA) or macromolecular complex.
+      A typical application is to the relationship between an enzyme 
+      and the molecules ("substrate") upon which it acts.
     notes:
       - >-
         Using macromolecular machine should cover cases of gene-protein conflation.
@@ -11783,24 +11799,25 @@ classes:
           subject: NCBIGene:6530  # SLC6A2
           predicate: biolink:has_substrate
           object: CHEBI:5557  # guanethidine
-          category: biolink:MacromolecularMachineHasSubstrateAssociation
+          category: biolink:MacromolecularMachineHasChemicalOrGeneProductOrMacromolecularComplexAssociation
           knowledge_level: knowledge_assertion
           agent_type: manual_agent
       - object:
           subject: NCBIGene:50719  # Slc7a5
           predicate: biolink:has_substrate
           object: UNII:UID84303EL  # borofalan (10B)
-          category: biolink:MacromolecularMachineHasSubstrateAssociation
+          category: biolink:MacromolecularMachineHasChemicalOrGeneProductOrMacromolecularComplexAssociation
           knowledge_level: knowledge_assertion
           agent_type: manual_agent
 
-  ligand has macromolecular machine association:
+  chemical or gene product or macromolecular complex affects macromolecular machine association:
     is_a: association
     description: >-
-      Describes the relationship between an ligand and a macromolecular machine.
-      The "ligand" can be a chemical, a gene product (polypeptide or RNA)
-      or possibly, a macromolecular complex. This association is obviously 
-      mainly of interest when the ligand has a definitive impact on its target.
+      Describes the relationship between an chemical entity, gene product (polypeptide or RNA)
+      or macromolecular complex and a macromolecular machine. This relationship is
+      broad enough to capture significant biochemical regulatory interactions
+      and behaviour, such as ligand modulation of a biological molecular and
+      transcriptional regulation of a gene.
     slots:
       - subject form or variant qualifier
       - subject part qualifier
@@ -11819,11 +11836,13 @@ classes:
       subject:
         range: chemical entity or gene product or macromolecular complex
       predicate:
-        subproperty_of: affects
+        subproperty_of: affects or interacts with
         description: >-
-          The 'regulates' predicate is a child of affects and
-          can be used to imply a stronger regulatory impact of
-          ligand binding upon the target macromolecular machine.
+          This association could document a non-impactful direct binding interaction
+          or a stronger effect of the subject on its object.
+          Note that the 'regulates' predicate is a child of affects
+          and can thus be used to imply a stronger regulatory impact of the
+          subject entity binding upon the target macromolecular machine.
       object:
         range: macromolecular machine mixin
       causal mechanism qualifier:
@@ -11833,13 +11852,13 @@ classes:
           subject: UniProtKB:P06881  # α-CGRP
           predicate: biolink:regulates
           object: IUPHARobj:49  # AM1 receptor
-          category: biolink:LigandHasMacromolecularMachineAssociation
+          category: biolink:ChemicalOrGeneProductOrMacromolecularComplexAffectsMacromolecularMachineAssociation
           causal mechanism qualifier: activation
       - object:
           subject: UniProtKB:P85092  # ρ-Da1a, a snake toxin peptide, GtoPdb ligand 6663
           predicate: biolink:affects
           object: UniProtKB:P35348  # α1A-adrenoceptor
-          category: biolink:LigandHasMacromolecularMachineAssociation
+          category: biolink:ChemicalOrGeneProductOrMacromolecularComplexAffectsMacromolecularMachineAssociation
           causal mechanism qualifier: irreversible_inhibition
 
   gene regulates gene association:
