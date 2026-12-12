@@ -36,6 +36,21 @@ def test_genome_build_range_and_mappings():
     assert "gff3:strand" not in genome_build.get("exact_mappings", [])
 
 
+def test_drug_delivery_injection_routes():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    routes = schema.get_slot("routes of delivery")
+    assert routes.range == "DrugDeliveryEnum"
+    assert routes.multivalued
+
+    values = schema.get_enum(routes.range).permissible_values
+    assert "injection" in values
+    for route in ("intravenous_injection", "subcutaneous_injection", "intramuscular_injection"):
+        assert route in values
+        assert values[route].is_a == "injection"
+
+
 def test_proteins_in_predicate_domains():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
