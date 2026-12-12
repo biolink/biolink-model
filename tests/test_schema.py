@@ -70,3 +70,20 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_routes_of_delivery_for_chemical_entities():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    descendants = schema.class_descendants("chemical entity")
+    assert {"chemical entity", "chemical mixture", "small molecule", "drug"} <= set(descendants)
+    for class_name in descendants:
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        assert "routes of delivery" in slots, class_name
+        assert slots["routes of delivery"].range == "DrugDeliveryEnum", class_name
+        assert slots["routes of delivery"].multivalued, class_name
+
+    assert "routes of delivery" not in {
+        slot.name for slot in schema.class_induced_slots("named thing")
+    }
