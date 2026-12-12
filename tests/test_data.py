@@ -75,3 +75,63 @@ def test_examples_present():
     """Both fixture directories must be non-empty, so the globs cannot pass vacuously."""
     assert _examples("valid"), "no fixtures found in src/data/examples/valid"
     assert _examples("invalid"), "no fixtures found in src/data/examples/invalid"
+
+
+@pytest.mark.parametrize(
+    "adjustment_type",
+    [
+        "fwer", "bonferroni", "holm", "hochberg", "sidak", "fdr",
+        "benjamini_hochberg", "benjamini_yekutieli", "storey_qvalue",
+    ],
+)
+def test_p_value_adjustment_types(adjustment_type):
+    association = {
+        "id": "test:adjustment-type",
+        "subject": "NCBIGene:1401",
+        "predicate": "biolink:associated_with",
+        "object": "MONDO:0005148",
+        "knowledge_level": "statistical_association",
+        "agent_type": "computational_model",
+        "adjusted_p_value": 0.0,
+        "p_value_adjustment_type": adjustment_type,
+    }
+    report = validate(association, SCHEMA, "association")
+    assert not report.results, "\n".join(r.message for r in report.results)
+
+
+@pytest.mark.parametrize(
+    "values,error",
+    [
+        ({"adjusted_p_value": 0.03}, None),
+        ({"p_value_adjustment_type": "bonferroni"}, "'adjusted_p_value' is a required property"),
+        (
+            {"p_value_adjustment_type": "bonferroni", "p_value": 0.03},
+            "'adjusted_p_value' is a required property",
+        ),
+        ({"p_value_adjustment_type": "unknown", "adjusted_p_value": 0.03}, "'unknown' is not one of"),
+    ],
+)
+def test_p_value_adjustment_rule(values, error):
+    association = {
+        "id": "test:adjustment-rule",
+        "subject": "NCBIGene:1401",
+        "predicate": "biolink:associated_with",
+        "object": "MONDO:0005148",
+        "knowledge_level": "statistical_association",
+        "agent_type": "computational_model",
+        **values,
+    }
+    report = validate(association, SCHEMA, "association")
+    messages = [r.message for r in report.results]
+    if error:
+        assert any(error in message for message in messages), messages
+    else:
+        assert not messages, messages
+
+
+def test_p_value_adjustment_type_hierarchy():
+    values = SchemaView(SCHEMA).get_enum("PValueAdjustmentTypeEnum").permissible_values
+    for name in ("bonferroni", "holm", "hochberg", "sidak"):
+        assert values[name].is_a == "fwer"
+    for name in ("benjamini_hochberg", "benjamini_yekutieli", "storey_qvalue"):
+        assert values[name].is_a == "fdr"
