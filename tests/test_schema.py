@@ -70,3 +70,23 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_organism_taxon_has_habitat():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    habitat = schema.get_slot("has habitat")
+    assert "related to" in schema.slot_ancestors("has habitat")
+    assert habitat.domain == "organism taxon"
+    assert habitat.range == "named thing"
+    assert habitat.annotations["canonical_predicate"].value
+
+    association = schema.get_class("organism taxon to environment association")
+    assert not association.abstract
+    assert set(association.defining_slots) == {"subject", "predicate", "object"}
+    assert schema.induced_slot("subject", association.name).range == habitat.domain
+    assert schema.induced_slot("object", association.name).range == habitat.range
+    assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
+    for environment in ("environmental feature", "geographic location"):
+        assert habitat.range in schema.class_ancestors(environment)
