@@ -6,7 +6,7 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
-version: 4.4.6
+version: 4.5.0
 
 ## ------------
 ##
@@ -35,7 +35,7 @@ prefixes:
   ChemBank: 'https://bioregistry.io/chembank:'
   CHEMBL.MECHANISM: 'https://www.ebi.ac.uk/chembl/mechanism/inspect/'
   CID: 'http://pubchem.ncbi.nlm.nih.gov/compound/'
-  CLINVAR: 'https://bioregistry.io/clinvar.variation:'
+  CLINVAR: 'http://identifiers.org/clinvar/'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
   COB: 'http://purl.obolibrary.org/obo/COB_'
@@ -7402,6 +7402,66 @@ classes:
       - MESH
       - UMLS
       - KEGG.BRITE  ## br/ko number
+      - AISM
+      - APO
+      - BFO
+      - BSPO
+      - CARO
+      - CHEBI
+      - CHMO
+      - CL
+      - CLAO
+      - COB
+      - COLAO
+      - DPO
+      - ECO
+      - ECTO
+      - EFO
+      - EMAPA
+      - ENVO
+      - FBbt
+      - FBcv
+      - FBdv
+      - FOODON
+      - FYPO
+      - GO
+      - HAO
+      - HP
+      - HsapDv
+      - IAO
+      - LEPAO
+      - MA
+      - MAXO
+      - MBA
+      - MI
+      - MmusDv
+      - MMO
+      - MONDO
+      - MP
+      - MRO
+      - NBO
+      - NCBITaxon
+      - NCIT
+      - OARCS
+      - OBA
+      - OBI
+      - PATO
+      - PCL
+      - PCO
+      - PECO
+      - PO
+      - PPO
+      - PR
+      - RO
+      - SO
+      - TO
+      - UBERON
+      - UO
+      - VBO
+      - WBbt
+      - WBls
+      - WBPhenotype
+      - ZFA
 
   annotation:
     description: >-
