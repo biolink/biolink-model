@@ -378,6 +378,7 @@
 <p>Aliases: amino acid entity  </p>
 <div class="mermaid"> classDiagram
     class Polypeptide
+      PhysicalEssence &lt;|-- Polypeptide
       ChemicalEntityOrGeneOrGeneProduct &lt;|-- Polypeptide
       ChemicalEntityOrProteinOrPolypeptide &lt;|-- Polypeptide
       BiologicalEntity &lt;|-- Polypeptide
@@ -439,7 +440,7 @@
 <li><a href="../Entity/">Entity</a><ul>
 <li><a href="../NamedThing/">NamedThing</a><ul>
 <li><a href="../BiologicalEntity/">BiologicalEntity</a> [ <a href="../ThingWithTaxon/">ThingWithTaxon</a>]<ul>
-<li><strong>Polypeptide</strong> [ <a href="../ChemicalEntityOrGeneOrGeneProduct/">ChemicalEntityOrGeneOrGeneProduct</a> <a href="../ChemicalEntityOrProteinOrPolypeptide/">ChemicalEntityOrProteinOrPolypeptide</a>]<ul>
+<li><strong>Polypeptide</strong> [ <a href="../PhysicalEssence/">PhysicalEssence</a> <a href="../ChemicalEntityOrGeneOrGeneProduct/">ChemicalEntityOrGeneOrGeneProduct</a> <a href="../ChemicalEntityOrProteinOrPolypeptide/">ChemicalEntityOrProteinOrPolypeptide</a>]<ul>
 <li><a href="../Protein/">Protein</a> [ <a href="../GeneProductMixin/">GeneProductMixin</a>]</li>
 </ul>
 </li>
@@ -645,6 +646,7 @@ narrow_mappings:
 - STY:T087
 is_a: biological entity
 mixins:
+- physical essence
 - chemical entity or gene or gene product
 - chemical entity or protein or polypeptide
 

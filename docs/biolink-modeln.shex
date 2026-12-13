@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 4.4.6
+# version: 4.5.0
 BASE <https://w3id.org/biolink/vocab/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -607,7 +607,7 @@ linkml:Sparqlpath xsd:string
              rdf:type [ <OntologyClass> ] ? ;
              <has_input> @<NamedThing> * ;
              <has_output> @<NamedThing> * ;
-             <enabled_by> @<PhysicalEntity> * ;
+             <enabled_by> @<PhysicalEssence> * ;
              <subsets> @<String> *
           ) ;
           rdf:type [ <BiologicalProcessOrActivity> ]
@@ -8290,6 +8290,8 @@ linkml:Sparqlpath xsd:string
     CLOSED {
        (  $<Polypeptide_tes> (  &<BiologicalEntity_tes> ;
              rdf:type [ <BiologicalEntity> ] ? ;
+             &<PhysicalEssence_tes> ;
+             rdf:type [ <PhysicalEssence> ] ? ;
              &<ChemicalEntityOrGeneOrGeneProduct_tes> ;
              rdf:type [ <ChemicalEntityOrGeneOrGeneProduct> ] ? ;
              &<ChemicalEntityOrProteinOrPolypeptide_tes> ;
