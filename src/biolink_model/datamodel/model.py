@@ -8164,6 +8164,7 @@ class Association(Entity):
     retrieval_source_ids: Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]] = empty_list()
     p_value: Optional[float] = None
     adjusted_p_value: Optional[float] = None
+    p_value_adjustment_type: Optional[Union[str, "PValueAdjustmentTypeEnum"]] = None
     statistical_significance_qualifier: Optional[Union[str, "StatisticalSignificanceQualifierEnum"]] = None
     effect_size: Optional[float] = None
     effect_type: Optional[Union[str, "EffectTypeEnum"]] = None
@@ -8310,6 +8311,9 @@ class Association(Entity):
 
         if self.adjusted_p_value is not None and not isinstance(self.adjusted_p_value, float):
             self.adjusted_p_value = float(self.adjusted_p_value)
+
+        if self.p_value_adjustment_type is not None and not isinstance(self.p_value_adjustment_type, PValueAdjustmentTypeEnum):
+            self.p_value_adjustment_type = PValueAdjustmentTypeEnum(self.p_value_adjustment_type)
 
         if self.statistical_significance_qualifier is not None and not isinstance(self.statistical_significance_qualifier, StatisticalSignificanceQualifierEnum):
             self.statistical_significance_qualifier = StatisticalSignificanceQualifierEnum(self.statistical_significance_qualifier)
@@ -15926,6 +15930,44 @@ class GeneOrGeneProductOrChemicalEntityAspectEnum(EnumDefinitionImpl):
         setattr(cls, "ADP-ribosylation",
             PermissibleValue(text="ADP-ribosylation"))
 
+class PValueAdjustmentTypeEnum(EnumDefinitionImpl):
+    """
+    Methods used to adjust p-values for multiple testing, grouped by the error rate controlled. The numeric result is
+    stored in 'adjusted p value'.
+    """
+    fwer = PermissibleValue(
+        text="fwer",
+        description="""An adjustment controlling the family-wise error rate, the probability of at least one false rejection in a family of tests.""")
+    bonferroni = PermissibleValue(
+        text="bonferroni",
+        description="""The Bonferroni correction, which multiplies each p-value by the number of tests, capped at one.""")
+    holm = PermissibleValue(
+        text="holm",
+        description="The Holm step-down procedure for controlling the family-wise error rate.")
+    hochberg = PermissibleValue(
+        text="hochberg",
+        description="""The Hochberg step-up procedure for controlling the family-wise error rate under independence or suitable positive dependence.""")
+    sidak = PermissibleValue(
+        text="sidak",
+        description="The Sidak correction for controlling the family-wise error rate under independence.")
+    fdr = PermissibleValue(
+        text="fdr",
+        description="""A false discovery rate adjustment, used when the specific method is unspecified. The false discovery rate is the expected proportion of false rejections among rejected hypotheses.""")
+    benjamini_hochberg = PermissibleValue(
+        text="benjamini_hochberg",
+        description="""The Benjamini-Hochberg step-up procedure for controlling the false discovery rate under independence or suitable positive dependence.""")
+    benjamini_yekutieli = PermissibleValue(
+        text="benjamini_yekutieli",
+        description="""The Benjamini-Yekutieli procedure for controlling the false discovery rate under arbitrary dependence.""")
+    storey_qvalue = PermissibleValue(
+        text="storey_qvalue",
+        description="""Storey's q-value procedure, which estimates the proportion of true null hypotheses to estimate false discovery rates.""")
+
+    _defn = EnumDefinition(
+        name="PValueAdjustmentTypeEnum",
+        description="""Methods used to adjust p-values for multiple testing, grouped by the error rate controlled. The numeric result is stored in 'adjusted p value'.""",
+    )
+
 class EffectTypeEnum(EnumDefinitionImpl):
     """
     An enumeration of statistical metrics and estimators used to quantify the magnitude and direction of an effect or
@@ -18126,6 +18168,9 @@ slots.relative_frequency_object_confidence_interval = Slot(uri=BIOLINK.relative_
 
 slots.adjusted_p_value = Slot(uri=BIOLINK.adjusted_p_value, name="adjusted p value", curie=BIOLINK.curie('adjusted_p_value'),
                    model_uri=BIOLINK.adjusted_p_value, domain=Association, range=Optional[float])
+
+slots.p_value_adjustment_type = Slot(uri=BIOLINK.p_value_adjustment_type, name="p value adjustment type", curie=BIOLINK.curie('p_value_adjustment_type'),
+                   model_uri=BIOLINK.p_value_adjustment_type, domain=Association, range=Optional[Union[str, "PValueAdjustmentTypeEnum"]])
 
 slots.bonferonni_adjusted_p_value = Slot(uri=BIOLINK.bonferonni_adjusted_p_value, name="bonferonni adjusted p value", curie=BIOLINK.curie('bonferonni_adjusted_p_value'),
                    model_uri=BIOLINK.bonferonni_adjusted_p_value, domain=Association, range=Optional[float])
