@@ -73,9 +73,17 @@ def test_publication_authors_reference_named_agents():
 
 
 def test_chemical_entity_association_context_qualifiers():
+    # ChEMBL drug metabolism edges need species and enzyme context (see #1631):
+    # species via species_context_qualifier, enzyme via the existing
+    # catalyst_qualifier on the derivation subclass, not the abstract context_qualifier
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
 
-    slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical entity association")}
-    assert "context qualifier" in slots
-    assert slots["species context qualifier"].range == "organism taxon"
+    parent_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical entity association")}
+    assert "species context qualifier" in parent_slots
+    assert parent_slots["species context qualifier"].range == "organism taxon"
+
+    derivation_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical derivation association")}
+    assert "catalyst qualifier" in derivation_slots
+    assert derivation_slots["catalyst qualifier"].multivalued
+    assert derivation_slots["catalyst qualifier"].range == "macromolecular machine mixin"
