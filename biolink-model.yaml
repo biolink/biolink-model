@@ -837,6 +837,7 @@ slots:
         knowledge.
     multivalued: true
     range: retrieval source
+    inlined_as_list: true
     in_subset:
       - translator_minimal
 
@@ -2174,6 +2175,20 @@ slots:
     range: AssociationBasisEnum
     in_subset:
       - translator_minimal
+
+  hazard classification qualifier:
+    is_a: qualifier
+    description: >-
+      A qualifier that specifies the hazard classification assigned to a chemical substance based on
+      a standardized regulatory framework such as GHS, EPA, or another established classification system.
+    range: string
+    examples:
+      - value: GHS_acute_toxicity_category_4
+      - value: EPA_toxicity_category_III
+      - value: GHS_carcinogenicity_category_1B
+    notes:
+      - Used for standardized hazard classifications from regulatory frameworks.
+      - Common frameworks include GHS, EPA, IARC, and EU CLP.
 
   statistical significance qualifier:
     is_a: statement qualifier
@@ -8255,7 +8270,7 @@ classes:
       - NCIT-OBO:C41203
 
   retrieval source:
-    is_a: information content entity
+    is_a: annotation
     description: >-
       Provides information about how a particular InformationResource
       served as a source from which knowledge expressed in an Edge, or
@@ -8289,8 +8304,6 @@ classes:
           in the Edge.
     examples:
       - object:
-          id: urn:uuid:id
-          category: biolink:RetrievalSource
           resource_id: infores:text-mining-provider-targeted
           resource_role: primary_knowledge_source
           upstream_resource_ids:
@@ -10959,6 +10972,7 @@ classes:
       - evidence count
       - semmed agreement count
       - association basis qualifier
+      - hazard classification qualifier
       - species context qualifier
     slot_usage:
       type:
