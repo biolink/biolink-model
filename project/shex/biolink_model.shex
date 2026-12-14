@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 4.4.6
+# version: 4.5.0
 BASE <https://w3id.org/biolink/vocab/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -267,6 +267,15 @@ linkml:Sparqlpath xsd:string
              <retrieval_source_ids> @<RetrievalSource> * ;
              <p_value> @<Float> ? ;
              <adjusted_p_value> @<Float> ? ;
+             <p_value_adjustment_type> [ <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fwer>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#bonferroni>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#holm>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#sidak>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fdr>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_yekutieli>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#storey_qvalue> ] ? ;
              <statistical_significance_qualifier> [
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#very_strongly_significant>
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#strongly_significant>
