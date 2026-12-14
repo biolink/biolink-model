@@ -55,6 +55,15 @@ def test_genome_build_range_and_mappings():
     assert "gff3:strand" not in genome_build.get("exact_mappings", [])
 
 
+def test_gross_anatomical_structure_maps_fully_formed_anatomical_structure():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    mappings = schema["classes"]["gross anatomical structure"]["narrow_mappings"]
+    assert "STY:T021" in mappings
+
+
 def test_proteins_in_predicate_domains():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
