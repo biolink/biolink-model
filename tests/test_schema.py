@@ -14,6 +14,25 @@ def test_ontology_class_description_uses_biolink_prefix():
     assert "use bl:BiologicalProcess as the type." not in description
 
 
+def test_ontology_class_id_prefixes():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    prefixes = schema["classes"]["ontology class"]["id_prefixes"]
+    # Ubergraph inputs: https://github.com/INCATools/ubergraph/blob/master/ontologies.txt
+    expected = {
+        "AISM", "APO", "BFO", "BSPO", "CARO", "CHEBI", "CHMO", "CL", "CLAO", "COB", "COLAO",
+        "DPO", "ECO", "ECTO", "EFO", "EMAPA", "ENVO", "FBbt", "FBcv", "FBdv", "FOODON",
+        "FYPO", "GO", "HAO", "HP", "HsapDv", "IAO", "KEGG.BRITE", "LEPAO", "MA", "MAXO",
+        "MBA", "MESH", "MI", "MmusDv", "MMO", "MONDO", "MP", "MRO", "NBO", "NCBITaxon",
+        "NCIT", "OARCS", "OBA", "OBI", "PATO", "PCL", "PCO", "PECO", "PO", "PPO", "PR",
+        "RO", "SO", "TO", "UBERON", "UMLS", "UO", "VBO", "WBbt", "WBls", "WBPhenotype", "ZFA",
+    }
+    assert expected <= set(prefixes)
+    assert len(prefixes) == len(set(prefixes))
+
+
 def test_processed_material_mapping_not_obsolete():
     # OBI:0000047 was obsoleted by OBI and replaced with COB:0000026 (see #1739)
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
@@ -71,7 +90,6 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
 
-
 def test_organism_taxon_has_habitat():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
@@ -90,3 +108,16 @@ def test_organism_taxon_has_habitat():
     assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
     for environment in ("environmental feature", "geographic location"):
         assert habitat.range in schema.class_ancestors(environment)
+        
+def test_hazard_classification_qualifier():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+    name = "hazard classification qualifier"
+
+    assert "qualifier" in schema.slot_ancestors(name)
+    for association in ("association", "chemical entity to disease or phenotypic feature association"):
+        slot = schema.induced_slot(name, association)
+        assert name in {s.name for s in schema.class_induced_slots(association)}
+        assert slot.domain == "association"
+        assert slot.range == "string"
+        assert not slot.multivalued

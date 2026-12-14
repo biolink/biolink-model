@@ -989,6 +989,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -1353,6 +1371,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -1605,6 +1638,24 @@
         "AnatomicalEntityPartOfAnatomicalEntityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -1972,6 +2023,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -2224,6 +2290,24 @@
         "AnatomicalEntityToAnatomicalEntityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -2591,6 +2675,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -2834,6 +2933,24 @@
         "AnatomicalEntityToAnatomicalEntityOntogenicAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -3199,6 +3316,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -3774,6 +3906,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -4186,6 +4336,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -5078,6 +5243,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -5546,6 +5729,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -6993,6 +7191,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -7357,6 +7573,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -7600,6 +7831,24 @@
         "BiologicalProcessOrActivityToBiologicalProcessOrActivityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -7967,6 +8216,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "One biological processes or activities is a subclass of another.",
                     "enum": [
@@ -8213,6 +8477,24 @@
         "BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -8578,6 +8860,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -10055,6 +10352,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -10426,6 +10741,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -10669,6 +10999,24 @@
         "CaseToGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -11036,6 +11384,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -11279,6 +11642,24 @@
         "CaseToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -11759,6 +12140,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -12065,6 +12461,24 @@
         "CaseToVariantAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -12439,6 +12853,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -12682,6 +13111,24 @@
         "CausalGeneToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -13070,6 +13517,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -13866,6 +14328,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -14334,6 +14814,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -14643,6 +15138,24 @@
         "CellLineToDiseaseOrPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -15086,6 +15599,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -15793,6 +16321,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -16261,6 +16807,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -16612,6 +17173,24 @@
         "ChemicalAffectsGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -17163,6 +17742,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -17808,6 +18402,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -18172,6 +18784,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -18432,6 +19059,24 @@
         "ChemicalEntityOrGeneOrGeneProductRegulatesGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -18814,6 +19459,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "the direction is always from regulator to regulated",
                     "enum": [
@@ -19066,6 +19726,24 @@
         "ChemicalEntityToAnatomicalEntityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -19433,6 +20111,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -19676,6 +20369,24 @@
         "ChemicalEntityToBiologicalProcessAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -20073,6 +20784,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -20564,6 +21290,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -20938,6 +21682,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -21185,6 +21944,24 @@
         "ChemicalEntityToChemicalEntityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -21578,6 +22355,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -21821,6 +22613,24 @@
         "ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -22284,6 +23094,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -22583,6 +23408,24 @@
         "ChemicalEntityToPathwayAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -22948,6 +23791,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -23454,6 +24312,24 @@
         "ChemicalGeneInteractionAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -23971,6 +24847,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -24290,6 +25181,24 @@
         "ChemicalGeneSensitivityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -24771,6 +25680,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -25450,6 +26374,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -25903,6 +26845,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -26205,6 +27162,24 @@
         "ChemicalOrDrugOrTreatmentSideEffectAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -26650,6 +27625,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -26952,6 +27942,24 @@
         "ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -27450,6 +28458,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -31959,6 +32982,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -32323,6 +33364,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "generally one of the predicate values 'provider', 'publisher', 'editor' or 'author'",
                     "enum": [
@@ -32573,6 +33629,24 @@
         "CorrelatedGeneToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -33075,6 +34149,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -34851,6 +35940,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -35213,6 +36320,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -35955,6 +37077,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -36322,6 +37462,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -36572,6 +37727,24 @@
         "DiseaseOrPhenotypicFeatureToLocationAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -36942,6 +38115,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -37189,6 +38377,24 @@
         "DiseaseToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -37660,6 +38866,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -37996,6 +39217,24 @@
         "DiseaseToExposureEventAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -38363,6 +39602,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -38609,6 +39863,24 @@
         "DiseaseToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -39087,6 +40359,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -40268,6 +41555,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -40630,6 +41935,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -41160,6 +42480,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -41661,6 +42999,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -42103,6 +43456,24 @@
         "EntityToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -42646,6 +44017,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -43304,6 +44690,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -43834,6 +45238,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -45997,6 +47416,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -46359,6 +47796,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -46858,6 +48310,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -47222,6 +48692,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -47480,6 +48965,24 @@
         "ExposureEventToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -47951,6 +49454,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -48903,6 +50421,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -49269,6 +50805,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -49930,6 +51481,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -50444,6 +52013,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -50791,6 +52375,24 @@
         "GeneAsAModelOfDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -51282,6 +52884,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -51859,6 +53476,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -52223,6 +53858,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "membership of a gene or gene product, or strict subset relationship gene family, in the given gene family.",
                     "enum": [
@@ -52493,6 +54143,24 @@
         "GeneHasVariantThatContributesToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -52986,6 +54654,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -53425,6 +55108,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -53789,6 +55490,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -54032,6 +55748,24 @@
         "GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -54399,6 +56133,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "participation of a gene or gene product or gene family in a given biological process or activity (e.g., gene product participates in biological process; gene catalyzes molecular activity; gene family is actively involved in a pathway).",
                     "enum": [
@@ -54723,6 +56472,24 @@
         "GeneRegulatesGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -55126,6 +56893,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -55385,6 +57167,24 @@
         "GeneToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -55896,6 +57696,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -56230,6 +58045,24 @@
         "GeneToExpressionSiteAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -56607,6 +58440,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "expression relationship",
                     "enum": [
@@ -56870,6 +58718,24 @@
         "GeneToGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -57303,6 +59169,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -57607,6 +59488,24 @@
         "GeneToGeneCoexpressionAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -58050,6 +59949,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "phenotypic_state": {
                     "description": "in experiments (e.g. gene expression) assaying diseased or unhealthy tissue, the phenotypic state can be put here, e.g. MONDO ID. For healthy tissues, use XXX.",
                     "type": [
@@ -58381,6 +60295,24 @@
         "GeneToGeneFamilyAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -58748,6 +60680,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "membership of the gene in the given gene family.",
                     "enum": [
@@ -58994,6 +60941,24 @@
         "GeneToGeneHomologyAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -59427,6 +61392,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "homology relationship type",
                     "enum": [
@@ -59737,6 +61717,24 @@
         "GeneToGeneProductRelationship": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -60104,6 +62102,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -60350,6 +62363,24 @@
         "GeneToGoTermAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -60800,6 +62831,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -61046,6 +63092,24 @@
         "GeneToPathwayAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -61413,6 +63477,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -61656,6 +63735,24 @@
         "GeneToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -62135,6 +64232,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -63181,6 +65293,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -63557,6 +65687,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "phase": {
@@ -64054,6 +66199,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -64522,6 +66685,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -64831,6 +67009,24 @@
         "GenotypeToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -65302,6 +67498,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -65611,6 +67822,24 @@
         "GenotypeToGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -65978,6 +68207,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "the relationship type used to connect genotype to gene",
                     "type": "string"
@@ -66221,6 +68465,24 @@
         "GenotypeToGenotypePartAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -66588,6 +68850,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -66834,6 +69111,24 @@
         "GenotypeToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -67307,6 +69602,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -67616,6 +69926,24 @@
         "GenotypeToVariantAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -67981,6 +70309,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -70529,6 +72872,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -70891,6 +73252,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -73334,6 +75710,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -73812,6 +76206,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -74157,6 +76566,24 @@
         "MacromolecularMachineToBiologicalProcessAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -74528,6 +76955,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -74774,6 +77216,24 @@
         "MacromolecularMachineToCellularComponentAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -75145,6 +77605,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -75391,6 +77866,24 @@
         "MacromolecularMachineToMolecularActivityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -75760,6 +78253,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -76398,6 +78906,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -76762,6 +79288,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "derivation relationship",
                     "enum": [
@@ -77009,6 +79550,24 @@
         "MaterialSampleToDiseaseOrPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -77452,6 +80011,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -78182,6 +80756,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -78546,6 +81138,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -78789,6 +81396,24 @@
         "MolecularActivityToMolecularActivityAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -79156,6 +81781,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -79399,6 +82039,24 @@
         "MolecularActivityToPathwayAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -79764,6 +82422,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -80807,6 +83480,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -81193,6 +83884,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -83215,6 +85921,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -83579,6 +86303,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "predicate describing the relationship between the taxon and the environment",
                     "type": "string"
@@ -83822,6 +86561,24 @@
         "OrganismTaxonToOrganismTaxonAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -84189,6 +86946,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -84432,6 +87204,24 @@
         "OrganismTaxonToOrganismTaxonInteraction": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -84806,6 +87596,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -85061,6 +87866,24 @@
         "OrganismTaxonToOrganismTaxonSpecialization": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -85428,6 +88251,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -85674,6 +88512,24 @@
         "OrganismToOrganismAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -86039,6 +88895,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -86477,6 +89348,24 @@
         "OrganismalEntityAsAModelOfDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -86948,6 +89837,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -87260,9 +90164,43 @@
             "title": "Outcome",
             "type": "object"
         },
+        "PValueAdjustmentTypeEnum": {
+            "description": "Methods used to adjust p-values for multiple testing, grouped by the error rate controlled. The numeric result is stored in 'adjusted p value'.",
+            "enum": [
+                "fwer",
+                "bonferroni",
+                "holm",
+                "hochberg",
+                "sidak",
+                "fdr",
+                "benjamini_hochberg",
+                "benjamini_yekutieli",
+                "storey_qvalue"
+            ],
+            "title": "PValueAdjustmentTypeEnum",
+            "type": "string"
+        },
         "PairwiseGeneToGeneInteraction": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -87696,6 +90634,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "interaction relationship type",
                     "enum": [
@@ -88012,6 +90965,24 @@
         "PairwiseMolecularInteraction": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -88455,6 +91426,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -90643,6 +93629,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -91109,6 +94113,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -91587,6 +94606,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -92055,6 +95092,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "population_context_qualifier": {
@@ -93966,6 +97018,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -94328,6 +97398,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -95472,6 +98557,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -95834,6 +98937,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -98182,6 +101300,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -98546,6 +101682,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -98818,6 +101969,24 @@
         "ReactionToParticipantAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -99183,6 +102352,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -100385,6 +103569,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -100749,6 +103951,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "type": "string"
@@ -101001,6 +104218,24 @@
         "SequenceFeatureRelationship": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -101366,6 +104601,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -101848,6 +105098,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -102210,6 +105478,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -105258,6 +108541,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -105620,6 +108921,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -106392,6 +109708,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -106754,6 +110088,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -107506,6 +110855,24 @@
                 {
                     "if": {
                         "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
                             "statistical_significance_qualifier": {}
                         },
                         "required": [
@@ -107974,6 +111341,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -108286,6 +111668,24 @@
         "VariantToDiseaseAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -108757,6 +112157,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -109069,6 +112484,24 @@
         "VariantToGeneAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -109436,6 +112869,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "predicate": {
                     "description": "Has a value from the Biolink 'related_to' hierarchy. In RDF,  this corresponds to rdf:predicate and in Neo4j this corresponds to the relationship type. The convention is for an edge label in snake_case form. For example, biolink:related_to, biolink:causes, biolink:treats",
                     "enum": [
@@ -109688,6 +113136,24 @@
         "VariantToGeneExpressionAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -110065,6 +113531,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "phenotypic_state": {
                     "description": "in experiments (e.g. gene expression) assaying diseased or unhealthy tissue, the phenotypic state can be put here, e.g. MONDO ID. For healthy tissues, use XXX.",
                     "type": [
@@ -110345,6 +113826,24 @@
         "VariantToPhenotypicFeatureAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -110818,6 +114317,21 @@
                         "null"
                     ]
                 },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
+                    ]
+                },
                 "population_context_qualifier": {
                     "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
                     "type": [
@@ -111128,6 +114642,24 @@
         "VariantToPopulationAssociation": {
             "additionalProperties": false,
             "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "p_value_adjustment_type": {}
+                        },
+                        "required": [
+                            "p_value_adjustment_type"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "adjusted_p_value": {}
+                        },
+                        "required": [
+                            "adjusted_p_value"
+                        ]
+                    }
+                },
                 {
                     "if": {
                         "properties": {
@@ -111540,6 +115072,21 @@
                     "type": [
                         "number",
                         "null"
+                    ]
+                },
+                "p_value_adjustment_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PValueAdjustmentTypeEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+                    "examples": [
+                        "benjamini_hochberg",
+                        "bonferroni"
                     ]
                 },
                 "predicate": {
@@ -113758,5 +117305,5 @@
     },
     "title": "Biolink-Model",
     "type": "object",
-    "version": "4.4.6"
+    "version": "4.5.0"
 }
