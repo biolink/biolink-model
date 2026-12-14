@@ -20136,60 +20136,16 @@ message RelativeFrequencyAnalysisResult {
 }
 // Provides information about how a particular InformationResource served as a source from which knowledge expressed in an Edge, or data used to generate this knowledge, was retrieved.
 message RetrievalSource {
-  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
-  string id = 1;
-  // An IRI for an entity. This is determined by the id using expansion rules.
-  string iri = 2;
-  // An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.
-  repeated string type = 3;
-  // A human-readable name for an attribute or entity.
-  string name = 4;
-  // a human-readable description of an entity
-  string description = 5;
-  // connects any entity to an attribute
-  repeated Attribute has_attribute = 6;
-  // A boolean flag indicating that an entity is no longer considered current or valid.
-  bool deprecated = 7;
-  // The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.
-  repeated string provided_by = 8;
-  // a long-form human readable name for a thing
-  string full_name = 9;
-  // Alternate human-readable names for a thing
-  repeated string synonym = 10;
-  // An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.
-  repeated string exact_synonym = 11;
-  // An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.
-  repeated string broad_synonym = 12;
-  // An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.
-  repeated string narrow_synonym = 13;
-  // An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.
-  repeated string related_synonym = 14;
-  // A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.
-  repeated string equivalent_identifiers = 15;
-  // Information content (IC) value for a term, primarily from Automats.
-  float information_content = 16;
-  // A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.
-  string taxon = 17;
-  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
-  repeated string category = 18;
-  // A legal instrument under which the information content entity is made available, typically identified by a URL or CURIE pointing to a license document.
-  string license = 19;
-  // A statement describing rights held in or over the information content entity, such as copyright, intellectual property, or access and usage rights.
-  string rights = 20;
-  // The file format, physical medium, or representational form of the information content entity; for digital resources typically a MIME type or format identifier. Corresponds to dct:format.
-  string format = 21;
-  // date on which an entity was created. This can be applied to nodes or edges
-  string creation_date = 22;
   // The InformationResource that served as a source for the knowledge expressed in an Edge, or data used to generate this knowledge.
-  string resource_id = 23;
+  string resource_id = 1;
   // The role of the InformationResource in the retrieval of the knowledge expressed in an Edge, or data used to generate this knowledge.
-  ResourceRoleEnum resource_role = 24;
+  ResourceRoleEnum resource_role = 2;
   // A list of upstream InformationResources from which the resource being described directly retrieved a record of the knowledge expressed in the Edge, or data used to generate this knowledge.
-  repeated string upstream_resource_ids = 25;
+  repeated string upstream_resource_ids = 3;
   // One or more URLs that link to a specific web page or document provided by the InformationResource, that contains a record of the knowledge expressed in the Edge.
-  repeated string source_record_urls = 26;
+  repeated string source_record_urls = 4;
   // A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.
-  repeated string xref = 27;
+  repeated string xref = 5;
 }
 // High molecular weight, linear polymers, composed of nucleotides containing ribose and linked by phosphodiester bonds typically synthesized by a DNA- or RNA-dependent RNA polymerase that constitutes the product of a gene. Distinct in emphasis from `biolink:Transcript`, which denotes the informational output of transcription at the gene-model level rather than the chemical species itself.
 message RNAProduct {
