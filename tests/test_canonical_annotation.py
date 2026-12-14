@@ -41,6 +41,16 @@ def test_protein_accepts_ncit_prefix(load_biolink_model):
     assert protein is not None
     assert "NCIT" in protein.id_prefixes
 
+
+def test_disease_accepts_distinct_icd10_and_icd10cm_prefixes(load_biolink_model):
+    model = SchemaView(load_biolink_model)
+    prefixes = model.get_class("disease").id_prefixes
+
+    assert prefixes.index("ICD10CM") == prefixes.index("ICD10") + 1
+    assert model.schema.prefixes["ICD10"].prefix_reference == "https://icd.who.int/browse10/2016/en#/"
+    assert model.schema.prefixes["ICD10CM"].prefix_reference == "https://bioregistry.io/icd10cm:"
+
+
 def test_active_in_is_a_located_in(load_biolink_model):
     """Ensure active in is modeled as a specialization of located in."""
     model = SchemaView(load_biolink_model)
@@ -59,6 +69,33 @@ def test_macromolecular_complex_accepts_iuphar_target_prefix(load_biolink_model)
         model.schema.prefixes["IUPHARobj"].prefix_reference
         == "https://bioregistry.io/iuphar.receptor:"
     )
+
+# Every identifier type the PathBank RIG emits per node category (issue #1713):
+# https://github.com/NCATSTranslator/translator-ingests/blob/main/src/translator_ingest/ingests/pathbank/pathbank_rig.yaml
+PATHBANK_RIG_PREFIXES = {
+    "pathway": ["SMPDB", "PathBank"],
+    "small molecule": ["CHEBI", "DRUGBANK", "KEGG.COMPOUND", "PathBank"],
+    "protein": ["UniProtKB", "PathBank"],
+    "macromolecular complex": ["PathBank"],
+    "nucleic acid entity": ["CHEBI", "PathBank"],
+    "molecular activity": ["EC", "PathBank"],
+    "chemical entity": ["CHEBI", "UniProtKB", "KEGG.COMPOUND", "PathBank"],
+    "cellular component": ["GO"],
+    "anatomical entity": ["BTO"],
+}
+
+
+@pytest.mark.parametrize("class_name", sorted(PATHBANK_RIG_PREFIXES))
+def test_pathbank_prefix_for_ingest_classes(load_biolink_model, class_name):
+    model = SchemaView(load_biolink_model)
+    prefixes = model.get_class(class_name).id_prefixes
+
+    for required in PATHBANK_RIG_PREFIXES[class_name]:
+        assert required in prefixes, f"{class_name} is missing id_prefix {required}"
+    # PathBank is a source-local fallback, so it must never outrank the external vocabularies.
+    if "PathBank" in PATHBANK_RIG_PREFIXES[class_name]:
+        assert prefixes[-1] == "PathBank"
+    assert model.schema.prefixes["PathBank"].prefix_reference == "https://pathbank.org/view/"
 
 def test_chemical_classes_accept_comptox_after_chemical_prefixes(load_biolink_model):
     """Ensure EPA DSSTox substance IDs (COMPTOX:DTXSID...) are valid for every chemical class, ranked below the
