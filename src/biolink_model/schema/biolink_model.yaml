@@ -837,6 +837,7 @@ slots:
         knowledge.
     multivalued: true
     range: retrieval source
+    inlined_as_list: true
     in_subset:
       - translator_minimal
 
@@ -8251,7 +8252,7 @@ classes:
       - NCIT-OBO:C41203
 
   retrieval source:
-    is_a: information content entity
+    is_a: annotation
     description: >-
       Provides information about how a particular InformationResource
       served as a source from which knowledge expressed in an Edge, or
@@ -8285,8 +8286,6 @@ classes:
           in the Edge.
     examples:
       - object:
-          id: urn:uuid:id
-          category: biolink:RetrievalSource
           resource_id: infores:text-mining-provider-targeted
           resource_role: primary_knowledge_source
           upstream_resource_ids:

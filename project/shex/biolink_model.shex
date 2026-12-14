@@ -195,12 +195,14 @@ linkml:Sparqlpath xsd:string
 }
 
 <Annotation>  (
-    {
-       (  $<Annotation_tes> rdf:type . * ;
-          rdf:type [ <Annotation> ] ?
-       )
-    } OR @<QuantityValue>
+    @<QuantityValue> OR @<RetrievalSource>
 )
+
+<Annotation_struct> {
+    (  $<Annotation_tes> rdf:type . * ;
+       rdf:type [ <Annotation> ] ?
+    )
+}
 
 <Article>  (
     CLOSED {
@@ -6507,7 +6509,7 @@ linkml:Sparqlpath xsd:string
 
 <InformationContentEntity>  (
     @<CommonDataElement> OR @<ConfidenceLevel> OR @<Dataset> OR @<DatasetDistribution> OR @<DatasetSummary> OR @<DatasetVersion> OR
-    @<Evidence> OR @<Publication> OR @<RetrievalSource> OR @<StudyVariable>
+    @<Evidence> OR @<Publication> OR @<StudyVariable>
 )
 
 <InformationContentEntity_struct> {
@@ -8813,16 +8815,17 @@ linkml:Sparqlpath xsd:string
 }
 
 <RetrievalSource> CLOSED {
-    (  $<RetrievalSource_tes> (  &<InformationContentEntity_tes> ;
-          rdf:type [ <InformationContentEntity> ] ? ;
+    (  $<RetrievalSource_tes> (  &<Annotation_tes> ;
+          rdf:type [ <Annotation> ] ? ;
           <resource_id> @<Uriorcurie> ;
           <resource_role> [ <https://w3id.org/biolink/vocab/ResourceRoleEnum#primary_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#aggregator_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#supporting_data_source> ] ;
           <upstream_resource_ids> @<Uriorcurie> * ;
-          <source_record_urls> @<Uriorcurie> *
+          <source_record_urls> @<Uriorcurie> * ;
+          <xref> @<Uriorcurie> *
        ) ;
-       rdf:type [ <RetrievalSource> ]
+       rdf:type [ <RetrievalSource> ] ?
     )
 }
 

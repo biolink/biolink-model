@@ -3840,6 +3840,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -15283,6 +15285,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -31097,8 +31101,6 @@
       "examples": [
         {
           "object": {
-            "id": "urn:uuid:id",
-            "category": "biolink:RetrievalSource",
             "resource_id": "infores:text-mining-provider-targeted",
             "resource_role": "primary_knowledge_source",
             "upstream_resource_ids": [
@@ -31109,30 +31111,8 @@
         }
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "InformationContentEntity",
+      "is_a": "Annotation",
       "slots": [
-        "id",
-        "iri",
-        "type",
-        "name",
-        "description",
-        "has_attribute",
-        "deprecated",
-        "provided_by",
-        "full_name",
-        "synonym",
-        "exact_synonym",
-        "broad_synonym",
-        "narrow_synonym",
-        "related_synonym",
-        "equivalent_identifiers",
-        "information_content",
-        "taxon",
-        "named_thing_category",
-        "license",
-        "rights",
-        "format",
-        "creation_date",
         "retrieval_source_resource_id",
         "retrieval_source_resource_role",
         "retrieval_source_upstream_resource_ids",
@@ -47125,8 +47105,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-13T19:11:34",
-  "source_file_size": 546683,
+  "source_file_date": "2026-12-13T19:32:10",
+  "source_file_size": 546623,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
