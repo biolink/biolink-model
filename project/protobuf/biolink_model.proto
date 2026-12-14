@@ -306,7 +306,7 @@ message AnatomicalEntityHasPartAnatomicalEntityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -425,7 +425,7 @@ message AnatomicalEntityPartOfAnatomicalEntityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -546,7 +546,7 @@ message AnatomicalEntityToAnatomicalEntityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -663,7 +663,7 @@ message AnatomicalEntityToAnatomicalEntityOntogenicAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -862,7 +862,7 @@ message Association {
   float adjusted_p_value = 40;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 41;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 42;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 43;
@@ -1124,7 +1124,7 @@ message BehaviorToBehavioralFeatureAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -1538,7 +1538,7 @@ message BiologicalProcessOrActivityToAnatomicalEntityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -1655,7 +1655,7 @@ message BiologicalProcessOrActivityToBiologicalProcessOrActivityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -1774,7 +1774,7 @@ message BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -2182,7 +2182,7 @@ message CaseToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -2303,7 +2303,7 @@ message CaseToGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -2424,7 +2424,7 @@ message CaseToPhenotypicFeatureAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -2574,7 +2574,7 @@ message CaseToVariantAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -2697,7 +2697,7 @@ message CausalGeneToDiseaseAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -2918,7 +2918,7 @@ message CellLineAsAModelOfDiseaseAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -3070,7 +3070,7 @@ message CellLineToDiseaseOrPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -3299,7 +3299,7 @@ message ChemicalAffectsBiologicalEntityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -3446,7 +3446,7 @@ message ChemicalAffectsGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -3663,7 +3663,7 @@ message ChemicalEntityAssessesNamedThingAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -3785,7 +3785,7 @@ message ChemicalEntityOrGeneOrGeneProductRegulatesGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -3911,7 +3911,7 @@ message ChemicalEntityToAnatomicalEntityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -4028,7 +4028,7 @@ message ChemicalEntityToBiologicalProcessAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -4153,7 +4153,7 @@ message ChemicalEntityToChemicalDerivationAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -4274,7 +4274,7 @@ message ChemicalEntityToChemicalEntityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -4397,7 +4397,7 @@ message ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -4536,7 +4536,7 @@ message ChemicalEntityToPathwayAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -4716,7 +4716,7 @@ message ChemicalGeneInteractionAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -4863,7 +4863,7 @@ message ChemicalGeneSensitivityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -5088,7 +5088,7 @@ message ChemicalOrDrugOrTreatmentAdverseEventAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -5231,7 +5231,7 @@ message ChemicalOrDrugOrTreatmentSideEffectAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -5372,7 +5372,7 @@ message ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -6393,7 +6393,7 @@ message ContributorAssociation {
   float adjusted_p_value = 36;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 37;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 38;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 39;
@@ -6514,7 +6514,7 @@ message CorrelatedGeneToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -7011,7 +7011,7 @@ message DiseaseAssociatedWithResponseToChemicalEntityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -7247,7 +7247,7 @@ message DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -7368,7 +7368,7 @@ message DiseaseOrPhenotypicFeatureToLocationAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -7485,7 +7485,7 @@ message DiseaseToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -7637,7 +7637,7 @@ message DiseaseToExposureEventAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -7756,7 +7756,7 @@ message DiseaseToPhenotypicFeatureAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -8107,7 +8107,7 @@ message DrugToGeneAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -8289,7 +8289,7 @@ message DruggableGeneToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -8477,7 +8477,7 @@ message EntityToDiseaseAssociation {
   float adjusted_p_value = 40;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 41;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 42;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 43;
@@ -8701,7 +8701,7 @@ message EntityToPhenotypicFeatureAssociation {
   float adjusted_p_value = 40;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 41;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 42;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 43;
@@ -9285,7 +9285,7 @@ message ExonToTranscriptRelationship {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -9467,7 +9467,7 @@ message ExposureEventToOutcomeAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -9590,7 +9590,7 @@ message ExposureEventToPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -9886,7 +9886,7 @@ message FunctionalAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -10098,7 +10098,7 @@ message GeneAffectsChemicalAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -10247,7 +10247,7 @@ message GeneAsAModelOfDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -10463,7 +10463,7 @@ message GeneFamilyToGeneOrGeneProductOrGeneFamilyAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -10587,7 +10587,7 @@ message GeneHasVariantThatContributesToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -10757,7 +10757,7 @@ message GeneOrGeneProductOrGeneFamilyToAnatomicalEntityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -10874,7 +10874,7 @@ message GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11011,7 +11011,7 @@ message GeneRegulatesGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11138,7 +11138,7 @@ message GeneToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11296,7 +11296,7 @@ message GeneToExpressionSiteAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11421,7 +11421,7 @@ message GeneToGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11560,7 +11560,7 @@ message GeneToGeneCoexpressionAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11707,7 +11707,7 @@ message GeneToGeneFamilyAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11826,7 +11826,7 @@ message GeneToGeneHomologyAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -11965,7 +11965,7 @@ message GeneToGeneProductRelationship {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -12086,7 +12086,7 @@ message GeneToGoTermAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -12205,7 +12205,7 @@ message GeneToPathwayAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -12322,7 +12322,7 @@ message GeneToPhenotypicFeatureAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -12644,7 +12644,7 @@ message GenomicSequenceLocalization {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -12824,7 +12824,7 @@ message GenotypeAsAModelOfDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -12974,7 +12974,7 @@ message GenotypeToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -13124,7 +13124,7 @@ message GenotypeToGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -13243,7 +13243,7 @@ message GenotypeToGenotypePartAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -13364,7 +13364,7 @@ message GenotypeToPhenotypicFeatureAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -13512,7 +13512,7 @@ message GenotypeToVariantAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -14171,7 +14171,7 @@ message InformationContentEntityToNamedThingAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -14552,7 +14552,7 @@ message MacromolecularMachineHasSubstrateAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -14706,7 +14706,7 @@ message MacromolecularMachineToBiologicalProcessAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -14825,7 +14825,7 @@ message MacromolecularMachineToCellularComponentAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -14944,7 +14944,7 @@ message MacromolecularMachineToMolecularActivityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -15151,7 +15151,7 @@ message MaterialSampleDerivationAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -15274,7 +15274,7 @@ message MaterialSampleToDiseaseOrPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -15511,7 +15511,7 @@ message MolecularActivityToChemicalEntityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -15630,7 +15630,7 @@ message MolecularActivityToMolecularActivityAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -15747,7 +15747,7 @@ message MolecularActivityToPathwayAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -16052,7 +16052,7 @@ message NamedThingAssociatedWithLikelihoodOfNamedThingAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -16588,7 +16588,7 @@ message OrganismTaxonToEnvironmentAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -16709,7 +16709,7 @@ message OrganismTaxonToOrganismTaxonAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -16826,7 +16826,7 @@ message OrganismTaxonToOrganismTaxonInteraction {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -16947,7 +16947,7 @@ message OrganismTaxonToOrganismTaxonSpecialization {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -17068,7 +17068,7 @@ message OrganismToOrganismAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -17232,7 +17232,7 @@ message OrganismalEntityAsAModelOfDiseaseAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -17383,7 +17383,7 @@ message PairwiseGeneToGeneInteraction {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -17520,7 +17520,7 @@ message PairwiseMolecularInteraction {
   float adjusted_p_value = 36;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 37;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 38;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 39;
@@ -18106,7 +18106,7 @@ message PhenotypicFeatureToDiseaseAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -18284,7 +18284,7 @@ message PhenotypicFeatureToPhenotypicFeatureAssociation {
   float adjusted_p_value = 40;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 41;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 42;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 43;
@@ -18801,7 +18801,7 @@ message PopulationToPopulationAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -19114,7 +19114,7 @@ message ProcessRegulatesProcessAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -19621,7 +19621,7 @@ message ReactionToCatalystAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -19746,7 +19746,7 @@ message ReactionToParticipantAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -20176,7 +20176,7 @@ message SequenceAssociation {
   float adjusted_p_value = 40;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 41;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 42;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 43;
@@ -20291,7 +20291,7 @@ message SequenceFeatureRelationship {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -20463,7 +20463,7 @@ message SequenceVariantModulatesTreatmentAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -21176,7 +21176,7 @@ message TaxonToTaxonAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -21409,7 +21409,7 @@ message TranscriptToGeneRelationship {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -21642,7 +21642,7 @@ message VariantAsAModelOfDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -21792,7 +21792,7 @@ message VariantToDiseaseAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -21942,7 +21942,7 @@ message VariantToGeneAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -22061,7 +22061,7 @@ message VariantToGeneExpressionAssociation {
   float adjusted_p_value = 37;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 38;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 39;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 40;
@@ -22192,7 +22192,7 @@ message VariantToPhenotypicFeatureAssociation {
   float adjusted_p_value = 39;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 40;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 41;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 42;
@@ -22340,7 +22340,7 @@ message VariantToPopulationAssociation {
   float adjusted_p_value = 38;
   // The multiple-testing correction used to compute the companion 'adjusted p value'.
   PValueAdjustmentTypeEnum p_value_adjustment_type = 39;
-  // A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.
+  // A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.
   StatisticalSignificanceQualifierEnum statistical_significance_qualifier = 40;
   // A quantitative measure of the magnitude and direction of an effect or association between the subject and object of an edge, as estimated by a statistical method. The specific metric used (e.g. Cohen's d, odds ratio, Pearson's r) is indicated by the companion 'effect type' slot.
   float effect_size = 41;
@@ -23043,7 +23043,7 @@ enum SequenceEnum {
   SEQUENCE_ENUM_NA = 1;
   SEQUENCE_ENUM_AA = 2;
 }
-// An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.
+// An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.
 enum StatisticalSignificanceQualifierEnum {
   STATISTICAL_SIGNIFICANCE_QUALIFIER_ENUM_UNSPECIFIED = 0;
   STATISTICAL_SIGNIFICANCE_QUALIFIER_ENUM_VERY_STRONGLY_SIGNIFICANT = 1;

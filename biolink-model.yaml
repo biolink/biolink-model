@@ -10965,18 +10965,6 @@ classes:
           slot_conditions:
             adjusted p value: {}
       - description: >-
-          A statistical significance qualifier may only be set when at least one
-          numeric p-value slot (p value or adjusted p value) is also populated.
-        preconditions:
-          slot_conditions:
-            statistical significance qualifier: {}
-        postconditions:
-          any_of:
-            - slot_conditions:
-                p value: {}
-            - slot_conditions:
-                adjusted p value: {}
-      - description: >-
           An effect type may only be set when the companion effect size slot
           is also populated, because the effect type disambiguates the numeric
           value and is meaningless without it.

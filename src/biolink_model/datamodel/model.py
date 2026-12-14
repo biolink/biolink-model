@@ -16057,30 +16057,30 @@ class EffectTypeEnum(EnumDefinitionImpl):
 
 class StatisticalSignificanceQualifierEnum(EnumDefinitionImpl):
     """
-    An enumeration used as a qualifier to categorize the statistical significance of an association's supporting
-    evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not
-    significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and
-    'adjusted p value' slots, which remain authoritative.
+    An enumeration used as a qualifier to categorize a source's significance judgment about an association's
+    supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement
+    when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05
+    thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.
     """
     very_strongly_significant = PermissibleValue(
         text="very_strongly_significant",
-        description="""A significance band denoting that the association meets the most stringent conventional threshold (significance statistic at or below 0.001), such that, under the null hypothesis of no association, an effect at least this large would be expected in no more than about one in a thousand comparable studies.""")
+        description="""A significance band denoting the source's most stringent significance judgment. By default, the significance statistic is at or below 0.001.""")
     strongly_significant = PermissibleValue(
         text="strongly_significant",
-        description="""A significance band denoting that the association meets a stringent conventional threshold (significance statistic at or below 0.01).""")
+        description="""A significance band denoting a stringent significance judgment. By default, the significance statistic is at or below 0.01.""")
     significant = PermissibleValue(
         text="significant",
-        description="""A significance band denoting that the association meets the standard conventional threshold (significance statistic at or below alpha = 0.05), such that, under the null hypothesis, an effect at least this large would be expected in no more than about one in twenty comparable studies.""")
+        description="""A significance band denoting that the association meets the source's standard for significance. By default, the significance statistic is at or below alpha = 0.05.""")
     suggestive = PermissibleValue(
         text="suggestive",
-        description="""A significance band denoting a borderline result (significance statistic above 0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as genetics) that is suggestive of, but does not conclusively support, an association.""")
+        description="""A significance band denoting a borderline result that is suggestive of, but does not conclusively support, an association. By default, the significance statistic is above 0.05 but at or below roughly 0.10; some fields, such as genetics, extend this to 0.20.""")
     not_significant = PermissibleValue(
         text="not_significant",
-        description="""A significance band denoting that the association does not meet the conventional threshold (significance statistic above 0.05), such that there is insufficient evidence to rule out the null hypothesis of no association.""")
+        description="""A significance band denoting that the association does not meet the source's standard for significance. By default, the significance statistic is above 0.05.""")
 
     _defn = EnumDefinition(
         name="StatisticalSignificanceQualifierEnum",
-        description="""An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.""",
+        description="""An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.""",
     )
 
 class CausalMechanismQualifierEnum(EnumDefinitionImpl):
