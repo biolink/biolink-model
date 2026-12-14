@@ -322,6 +322,7 @@ linkml:Sparqlpath xsd:string
              <association_basis_qualifier> [ <https://w3id.org/biolink/vocab/AssociationBasisEnum#statistical>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#functional>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#genetic> ] ? ;
+             <hazard_classification_qualifier> @<String> ? ;
              <species_context_qualifier> @<OrganismTaxon> ? ;
              rdf:type @<String> * ;
              <category> @<Uriorcurie> *
