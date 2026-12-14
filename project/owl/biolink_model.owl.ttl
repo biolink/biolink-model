@@ -5211,7 +5211,7 @@ biolink:has_part a owl:DatatypeProperty ;
 biolink:has_participant a owl:ObjectProperty ;
 	rdfs:domain biolink:BiologicalProcessOrActivity ;
 	rdfs:label "has participant" ;
-	rdfs:range biolink:Occurrent ;
+	rdfs:range biolink:NamedThing ;
 	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
 	skos:closeMatch WIKIDATA_PROPERTY:P2283 ;
 	skos:definition "holds between a process and a continuant, where the continuant is somehow involved in the process" ;
@@ -6400,7 +6400,7 @@ biolink:part_qualifier a owl:DatatypeProperty ;
 	skos:definition "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it)." ;
 	skos:inScheme biolink: .
 biolink:participates_in a owl:ObjectProperty ;
-	rdfs:domain biolink:Occurrent ;
+	rdfs:domain biolink:NamedThing ;
 	rdfs:label "participates in" ;
 	rdfs:range biolink:BiologicalProcessOrActivity ;
 	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
