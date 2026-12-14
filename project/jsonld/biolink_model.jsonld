@@ -11628,10 +11628,8 @@
       "inherited": true,
       "owner": "has_participant",
       "inverse": "participates_in",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11650,7 +11648,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/catalyzes",
       "inherited": true,
       "owner": "catalyzes",
@@ -11669,10 +11667,8 @@
       "inherited": true,
       "owner": "has_catalyst",
       "inverse": "catalyzes",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11741,7 +11737,7 @@
         "http://purl.obolibrary.org/obo/SNOMED_has_direct_device"
       ],
       "is_a": "related_to_at_instance_level",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/participates_in",
       "inherited": true,
       "owner": "participates_in",
@@ -47244,8 +47240,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-14T16:21:13",
-  "source_file_size": 547545,
+  "source_file_date": "2026-12-14T17:20:28",
+  "source_file_size": 547549,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
