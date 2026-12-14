@@ -70,16 +70,31 @@ def test_macromolecular_complex_accepts_iuphar_target_prefix(load_biolink_model)
         == "https://bioregistry.io/iuphar.receptor:"
     )
 
-@pytest.mark.parametrize(
-    "class_name",
-    ["pathway", "small molecule", "protein", "macromolecular complex",
-     "nucleic acid entity", "molecular activity", "chemical entity"],
-)
+# Every identifier type the PathBank RIG emits per node category (issue #1713):
+# https://github.com/NCATSTranslator/translator-ingests/blob/main/src/translator_ingest/ingests/pathbank/pathbank_rig.yaml
+PATHBANK_RIG_PREFIXES = {
+    "pathway": ["SMPDB", "PathBank"],
+    "small molecule": ["CHEBI", "DRUGBANK", "KEGG.COMPOUND", "PathBank"],
+    "protein": ["UniProtKB", "PathBank"],
+    "macromolecular complex": ["PathBank"],
+    "nucleic acid entity": ["CHEBI", "PathBank"],
+    "molecular activity": ["EC", "PathBank"],
+    "chemical entity": ["CHEBI", "UniProtKB", "KEGG.COMPOUND", "PathBank"],
+    "cellular component": ["GO"],
+    "anatomical entity": ["BTO"],
+}
+
+
+@pytest.mark.parametrize("class_name", sorted(PATHBANK_RIG_PREFIXES))
 def test_pathbank_prefix_for_ingest_classes(load_biolink_model, class_name):
     model = SchemaView(load_biolink_model)
     prefixes = model.get_class(class_name).id_prefixes
 
-    assert prefixes[-1] == "PathBank"
+    for required in PATHBANK_RIG_PREFIXES[class_name]:
+        assert required in prefixes, f"{class_name} is missing id_prefix {required}"
+    # PathBank is a source-local fallback, so it must never outrank the external vocabularies.
+    if "PathBank" in PATHBANK_RIG_PREFIXES[class_name]:
+        assert prefixes[-1] == "PathBank"
     assert model.schema.prefixes["PathBank"].prefix_reference == "https://pathbank.org/view/"
 
 def test_chemical_classes_accept_comptox_after_chemical_prefixes(load_biolink_model):

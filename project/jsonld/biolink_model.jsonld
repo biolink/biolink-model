@@ -386,6 +386,10 @@
       "prefix_reference": "https://bioregistry.io/panther.family:"
     },
     {
+      "prefix_prefix": "PathBank",
+      "prefix_reference": "https://pathbank.org/view/"
+    },
+    {
       "prefix_prefix": "PathWhiz",
       "prefix_reference": "http://smpdb.ca/pathways/#"
     },
@@ -31918,7 +31922,9 @@
         "KEGG.ENVIRON",
         "KEGG",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "UniProtKB",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntity",
       "description": "A chemical entity is a physical entity that pertains to chemistry or biochemistry.",
@@ -32011,7 +32017,8 @@
         "KEGG.ENVIRON",
         "KEGG",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/SmallMolecule",
       "description": "A small molecule entity is a molecular entity characterized by availability in small-molecule databases of SMILES, InChI, IUPAC, or other unambiguous representation of its precise chemical structure; for convenience of representation, any valid chemical representation is included, even if it is not strictly molecular (e.g., sodium ion).",
@@ -32189,7 +32196,8 @@
         "BIGG.METABOLITE",
         "foodb.compound",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/NucleicAcidEntity",
       "description": "A nucleic acid entity is a molecular entity characterized by availability in gene databases of nucleotide-based sequence representations of its precise sequence; for convenience of representation, partial sequences of various kinds are included.",
@@ -32614,7 +32622,8 @@
         "UMLS",
         "BIGG.REACTION",
         "SEED.REACTION",
-        "METANETX.REACTION"
+        "METANETX.REACTION",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MolecularActivity",
       "description": "An execution of a molecular function carried out by a gene product or macromolecular complex.",
@@ -32737,7 +32746,8 @@
         "FB",
         "PANTHER.PATHWAY",
         "KEGG.PATHWAY",
-        "ncats.bioplanet"
+        "ncats.bioplanet",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Pathway",
       "description": "A hierarchical ordering of connected molecular reactions (steps) that represent a specific biological process, such as signaling or metabolism.",
@@ -34293,7 +34303,8 @@
         "FBbt",
         "WBbt",
         "FMA",
-        "PO"
+        "PO",
+        "BTO"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/AnatomicalEntity",
       "description": "A part of a cellular organism at or above the granularity of a protein complex. This is a grouping class with three concrete subclasses that should be preferred when applicable: \"biolink:Cell\" for whole cells, \"biolink:CellularComponent\" for subcellular and intracellular structures (organelles, membranes, bacterial flagella, etc.), and \"biolink:GrossAnatomcialStructure\" for multicellular parts (tissues, organs, body parts). Excludes viral and other acellular biological entities.",
@@ -34854,7 +34865,8 @@
         "REACT",
         "CHEMBL.TARGET",
         "ComplexPortal",
-        "IUPHARobj"
+        "IUPHARobj",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MacromolecularComplex",
       "description": "A stable assembly of two or more macromolecules, i.e. proteins, nucleic acids, carbohydrates or lipids, in which at least one component is a protein and the constituent parts function together.",
@@ -35178,7 +35190,8 @@
         "UMLS",
         "NCIT",
         "MESH",
-        "ncats.drug"
+        "ncats.drug",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Protein",
       "description": "A gene product that is composed of a chain of amino acid sequences and is produced by ribosome-mediated translation of mRNA",
@@ -47112,8 +47125,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-14T02:59:29",
-  "source_file_size": 546408,
+  "source_file_date": "2026-12-13T19:11:34",
+  "source_file_size": 546683,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
