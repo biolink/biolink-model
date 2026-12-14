@@ -119,6 +119,8 @@ prefixes:
   ORDO: 'http://www.orpha.net/ORDO/'
   os: 'https://github.com/cmungall/owlstar/blob/master/owlstar.ttl'
   PANTHER.FAMILY: 'https://bioregistry.io/panther.family:'
+  # PathBank's view URL is for pathway IDs; source-local entity IDs may not resolve.
+  PathBank: 'https://pathbank.org/view/'
   PathWhiz: 'http://smpdb.ca/pathways/#'   #  See also https://smpdb.ca/pathwhiz/
   pav: 'http://purl.org/pav/'
   PHARMGKB.DRUG: 'https://www.pharmgkb.org/chemical/'
@@ -8679,6 +8681,8 @@ classes:
       - KEGG
       - COMPTOX
       - UMLS
+      - UniProtKB
+      - PathBank
 
   small molecule:
     is_a: molecular entity
@@ -8729,6 +8733,7 @@ classes:
       - KEGG
       - COMPTOX
       - UMLS
+      - PathBank
     in_subset:
       - model_organism_database
       - translator_minimal
@@ -8824,6 +8829,7 @@ classes:
       - foodb.compound
       - COMPTOX
       - UMLS
+      - PathBank
 
   regulatory region:
     aliases: ['regulatory element']
@@ -8994,6 +9000,7 @@ classes:
       - BIGG.REACTION
       - SEED.REACTION
       - METANETX.REACTION
+      - PathBank
 
   biological process:
     is_a: biological process or activity
@@ -9042,6 +9049,7 @@ classes:
       - PANTHER.PATHWAY
       - KEGG.PATHWAY
       - ncats.bioplanet
+      - PathBank
 
   physiological process:
     description: >-
@@ -9709,6 +9717,7 @@ classes:
       - WBbt
       - FMA
       - PO
+      - BTO
     in_subset:
       - model_organism_database
 
@@ -9983,6 +9992,7 @@ classes:
       - CHEMBL.TARGET
       - ComplexPortal
       - IUPHARobj
+      - PathBank
     in_subset:
       - model_organism_database
 
@@ -10094,6 +10104,7 @@ classes:
       - NCIT
       - MESH
       - ncats.drug
+      - PathBank
     broad_mappings:
       - bioschemas:Protein
     exact_mappings:
