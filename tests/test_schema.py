@@ -44,6 +44,15 @@ def test_processed_material_mapping_not_obsolete():
     assert "OBI:0000047" not in exact_mappings
 
 
+def test_biological_process_genetic_function_mapping():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    narrow_mappings = schema["classes"]["biological process"]["narrow_mappings"]
+    assert "STY:T045" in narrow_mappings
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
