@@ -4603,7 +4603,7 @@ slots:
     description: >-
       Holds between a chemical entity (e.g., metabolite) or gene (i.e., RNA transcript)
       or gene product (i.e.,protein) and a material sample (i.e., biospecimen) within
-      which it has a possible presence, as detected by an appropriate experimental assay.
+      which it is present, as detected by an appropriate experimental assay.
     domain: chemical entity or gene or gene product
     range: material sample
     multivalued: true
@@ -4616,7 +4616,7 @@ slots:
     is_a: location of
     description: >-
       Holds between a material sample (i.e., biospecimen) and a chemical entity (e.g., metabolite)
-      or gene (i.e., RNA transcript) or gene product (i.e., protein), possibly present therein,
+      or gene (i.e., RNA transcript) or gene product (i.e., protein) present therein,
       as detected by an appropriate experimental assay.
     domain: material sample
     range: chemical entity or gene or gene product
