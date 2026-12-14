@@ -8181,6 +8181,7 @@ class Association(Entity):
     evidence_count: Optional[int] = None
     semmed_agreement_count: Optional[int] = None
     association_basis_qualifier: Optional[Union[str, "AssociationBasisEnum"]] = None
+    hazard_classification_qualifier: Optional[str] = None
     species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
     type: Optional[Union[str, list[str]]] = empty_list()
     category: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
@@ -8358,6 +8359,9 @@ class Association(Entity):
 
         if self.association_basis_qualifier is not None and not isinstance(self.association_basis_qualifier, AssociationBasisEnum):
             self.association_basis_qualifier = AssociationBasisEnum(self.association_basis_qualifier)
+
+        if self.hazard_classification_qualifier is not None and not isinstance(self.hazard_classification_qualifier, str):
+            self.hazard_classification_qualifier = str(self.hazard_classification_qualifier)
 
         if self.species_context_qualifier is not None and not isinstance(self.species_context_qualifier, OrganismTaxonId):
             self.species_context_qualifier = OrganismTaxonId(self.species_context_qualifier)
@@ -17216,6 +17220,9 @@ slots.disease_context_qualifier = Slot(uri=BIOLINK.disease_context_qualifier, na
 
 slots.association_basis_qualifier = Slot(uri=BIOLINK.association_basis_qualifier, name="association basis qualifier", curie=BIOLINK.curie('association_basis_qualifier'),
                    model_uri=BIOLINK.association_basis_qualifier, domain=Association, range=Optional[Union[str, "AssociationBasisEnum"]])
+
+slots.hazard_classification_qualifier = Slot(uri=BIOLINK.hazard_classification_qualifier, name="hazard classification qualifier", curie=BIOLINK.curie('hazard_classification_qualifier'),
+                   model_uri=BIOLINK.hazard_classification_qualifier, domain=Association, range=Optional[str])
 
 slots.statistical_significance_qualifier = Slot(uri=BIOLINK.statistical_significance_qualifier, name="statistical significance qualifier", curie=BIOLINK.curie('statistical_significance_qualifier'),
                    model_uri=BIOLINK.statistical_significance_qualifier, domain=Association, range=Optional[Union[str, "StatisticalSignificanceQualifierEnum"]])
