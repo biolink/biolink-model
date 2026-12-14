@@ -6,7 +6,7 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
-version: 4.4.6
+version: 4.5.0
 
 ## ------------
 ##
@@ -35,7 +35,7 @@ prefixes:
   ChemBank: 'https://bioregistry.io/chembank:'
   CHEMBL.MECHANISM: 'https://www.ebi.ac.uk/chembl/mechanism/inspect/'
   CID: 'http://pubchem.ncbi.nlm.nih.gov/compound/'
-  CLINVAR: 'https://bioregistry.io/clinvar.variation:'
+  CLINVAR: 'http://identifiers.org/clinvar/'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
   COB: 'http://purl.obolibrary.org/obo/COB_'
@@ -80,6 +80,7 @@ prefixes:
   HCPCS: 'http://purl.bioontology.org/ontology/HCPCS/'
   HsapDv: 'http://purl.obolibrary.org/obo/HsapDv_'
   ICD10: 'https://icd.who.int/browse10/2016/en#/'
+  ICD10CM: 'https://bioregistry.io/icd10cm:'
   ICD9: 'http://translator.ncats.nih.gov/ICD9_'
   icd11: 'http://id.who.int/icd/entity/'
   icd11.foundation: 'http://id.who.int/icd/entity/'
@@ -6671,6 +6672,20 @@ slots:
       rather than expressing a statement of inequality (P<. 05), unless P<.
     range: float
 
+  p value adjustment type:
+    is_a: association slot
+    range: PValueAdjustmentTypeEnum
+    description: >-
+      The multiple-testing correction used to compute the companion
+      'adjusted p value'.
+    notes:
+      - >-
+        This slot should only be populated when 'adjusted p value' is also
+        populated. Enforced via a class rule on `association`.
+    examples:
+      - value: benjamini_hochberg
+      - value: bonferroni
+
   bonferonni adjusted p value:
     is_a: adjusted p value
     description: >-
@@ -7402,6 +7417,66 @@ classes:
       - MESH
       - UMLS
       - KEGG.BRITE  ## br/ko number
+      - AISM
+      - APO
+      - BFO
+      - BSPO
+      - CARO
+      - CHEBI
+      - CHMO
+      - CL
+      - CLAO
+      - COB
+      - COLAO
+      - DPO
+      - ECO
+      - ECTO
+      - EFO
+      - EMAPA
+      - ENVO
+      - FBbt
+      - FBcv
+      - FBdv
+      - FOODON
+      - FYPO
+      - GO
+      - HAO
+      - HP
+      - HsapDv
+      - IAO
+      - LEPAO
+      - MA
+      - MAXO
+      - MBA
+      - MI
+      - MmusDv
+      - MMO
+      - MONDO
+      - MP
+      - MRO
+      - NBO
+      - NCBITaxon
+      - NCIT
+      - OARCS
+      - OBA
+      - OBI
+      - PATO
+      - PCL
+      - PCO
+      - PECO
+      - PO
+      - PPO
+      - PR
+      - RO
+      - SO
+      - TO
+      - UBERON
+      - UO
+      - VBO
+      - WBbt
+      - WBls
+      - WBPhenotype
+      - ZFA
 
   annotation:
     description: >-
@@ -9518,6 +9593,7 @@ classes:
       - icd11
       - icd11.foundation
       - ICD10
+      - ICD10CM
       - ICD9
       - KEGG.DISEASE  ## H number
       - HP
@@ -10867,6 +10943,7 @@ classes:
       - retrieval source ids
       - p value
       - adjusted p value
+      - p value adjustment type
       - statistical significance qualifier
       - effect size
       - effect type
@@ -10894,6 +10971,15 @@ classes:
       has supporting studies:
         inlined: true
     rules:
+      - description: >-
+          A p value adjustment type may only be set when the companion
+          adjusted p value is also populated.
+        preconditions:
+          slot_conditions:
+            p value adjustment type: {}
+        postconditions:
+          slot_conditions:
+            adjusted p value: {}
       - description: >-
           A statistical significance qualifier may only be set when at least one
           numeric p-value slot (p value or adjusted p value) is also populated.
@@ -14373,6 +14459,55 @@ enums:
         is_a: molecular_modification
       carboxylation:
         is_a: molecular_modification
+
+  PValueAdjustmentTypeEnum:
+    description: >-
+      Methods used to adjust p-values for multiple testing, grouped by the
+      error rate controlled. The numeric result is stored in 'adjusted p value'.
+    permissible_values:
+      fwer:
+        description: >-
+          An adjustment controlling the family-wise error rate, the probability
+          of at least one false rejection in a family of tests.
+      bonferroni:
+        is_a: fwer
+        description: >-
+          The Bonferroni correction, which multiplies each p-value by the number
+          of tests, capped at one.
+      holm:
+        is_a: fwer
+        description: >-
+          The Holm step-down procedure for controlling the family-wise error rate.
+      hochberg:
+        is_a: fwer
+        description: >-
+          The Hochberg step-up procedure for controlling the family-wise error rate
+          under independence or suitable positive dependence.
+      sidak:
+        is_a: fwer
+        description: >-
+          The Sidak correction for controlling the family-wise error rate under
+          independence.
+      fdr:
+        description: >-
+          A false discovery rate adjustment, used when the specific method is
+          unspecified. The false discovery rate is the expected proportion of
+          false rejections among rejected hypotheses.
+      benjamini_hochberg:
+        is_a: fdr
+        description: >-
+          The Benjamini-Hochberg step-up procedure for controlling the false
+          discovery rate under independence or suitable positive dependence.
+      benjamini_yekutieli:
+        is_a: fdr
+        description: >-
+          The Benjamini-Yekutieli procedure for controlling the false discovery
+          rate under arbitrary dependence.
+      storey_qvalue:
+        is_a: fdr
+        description: >-
+          Storey's q-value procedure, which estimates the proportion of true
+          null hypotheses to estimate false discovery rates.
 
   EffectTypeEnum:
     description: >-
