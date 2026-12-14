@@ -89,3 +89,16 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["id"].identifier
     assert agent_slots["id"].required
     assert agent_slots["name"].range == "label type"
+
+
+def test_binding_site_is_not_limited_to_regulatory_regions():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    binding_site = schema.get_class("binding site")
+    transcription_factor_site = schema.get_class("transcription factor binding site")
+    assert binding_site.is_a == "biological entity"
+    assert "regulatory region" not in schema.class_ancestors("binding site")
+    assert transcription_factor_site.is_a == "regulatory region"
+    assert "binding site" not in transcription_factor_site.aliases
+    assert "SO:0000235" in transcription_factor_site.exact_mappings
