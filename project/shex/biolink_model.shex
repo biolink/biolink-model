@@ -654,7 +654,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<BiologicalProcessOrActivity> ;
           rdf:object @<GeneOrGeneProductOrGeneFamily> ;
           rdf:predicate [ <actively_involves> <can_be_carried_out_by> <consumes> <enabled_by> <has_catalyst> <has_input>
-             <has_output> <has_participant> <has_substrate> ]
+             <has_output> <has_participant> ]
        ) ;
        rdf:type [ <BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation> ]
     )
@@ -5105,7 +5105,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<GeneOrGeneProductOrGeneFamily> ;
           rdf:object @<BiologicalProcessOrActivity> ;
           rdf:predicate [ <actively_involved_in> <capable_of> <catalyzes> <consumed_by> <enables> <is_input_of> <is_output_of>
-             <is_substrate_of> <participates_in> ]
+             <participates_in> ]
        ) ;
        rdf:type [ <GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation> ]
     )

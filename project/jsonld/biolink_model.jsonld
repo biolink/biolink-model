@@ -11685,10 +11685,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction.",
+      "description": "Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "has_participant",
-      "domain": "ChemicalEntityOrGeneOrGeneProduct",
+      "is_a": "related_to_at_instance_level",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/has_substrate",
       "inherited": true,
       "owner": "has_substrate",
@@ -11702,17 +11702,16 @@
     {
       "name": "is_substrate_of",
       "definition_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
+      "description": "Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "participates_in",
+      "is_a": "related_to_at_instance_level",
       "domain": "ChemicalEntityOrGeneOrGeneProduct",
       "slot_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
       "inherited": true,
       "owner": "is_substrate_of",
       "inverse": "has_substrate",
-      "range": "ChemicalEntityOrGeneOrGeneProduct",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -40842,7 +40841,7 @@
         {
           "object": {
             "subject": "UNII:5V9KLZ54CY",
-            "predicate": "biolink:has_substrate",
+            "predicate": "biolink:is_substrate_of",
             "object": "NCBIGene:5244",
             "category": "biolink:ChemicalAffectsGeneAssociation",
             "knowledge_level": "knowledge_assertion",
@@ -41109,9 +41108,9 @@
         },
         {
           "object": {
-            "subject": "CHEBI:3172",
+            "subject": "NCBIGene:6530",
             "predicate": "biolink:has_substrate",
-            "object": "NCBIGene:6530",
+            "object": "CHEBI:3172",
             "category": "biolink:GeneAffectsChemicalAssociation",
             "knowledge_level": "knowledge_assertion",
             "agent_type": "manual_agent",
@@ -47245,8 +47244,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-13T20:10:35",
-  "source_file_size": 547265,
+  "source_file_date": "2026-12-14T16:21:13",
+  "source_file_size": 547545,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

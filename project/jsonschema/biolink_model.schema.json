@@ -8995,8 +8995,7 @@
                         "biolink:has_catalyst",
                         "biolink:has_input",
                         "biolink:has_output",
-                        "biolink:has_participant",
-                        "biolink:has_substrate"
+                        "biolink:has_participant"
                     ],
                     "type": "string"
                 },
@@ -17480,7 +17479,7 @@
                     "category": "biolink:ChemicalAffectsGeneAssociation",
                     "knowledge_level": "knowledge_assertion",
                     "object": "NCBIGene:5244",
-                    "predicate": "biolink:has_substrate",
+                    "predicate": "biolink:is_substrate_of",
                     "publications": [
                         "PMID:20190787"
                     ],
@@ -52131,7 +52130,7 @@
                     "agent_type": "manual_agent",
                     "category": "biolink:GeneAffectsChemicalAssociation",
                     "knowledge_level": "knowledge_assertion",
-                    "object": "NCBIGene:6530",
+                    "object": "CHEBI:3172",
                     "predicate": "biolink:has_substrate",
                     "publications": [
                         "ISBN:9780702034718 PP. 190-191",
@@ -52139,7 +52138,7 @@
                         "PMID:9142404"
                     ],
                     "species_context_qualifier": "NCBITaxon:9606",
-                    "subject": "CHEBI:3172"
+                    "subject": "NCBIGene:6530"
                 }
             ],
             "properties": {
@@ -56794,7 +56793,6 @@
                         "biolink:enables",
                         "biolink:is_input_of",
                         "biolink:is_output_of",
-                        "biolink:is_substrate_of",
                         "biolink:participates_in"
                     ],
                     "type": "string"
