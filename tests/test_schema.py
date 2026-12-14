@@ -14,6 +14,25 @@ def test_ontology_class_description_uses_biolink_prefix():
     assert "use bl:BiologicalProcess as the type." not in description
 
 
+def test_ontology_class_id_prefixes():
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    with open(schema_path) as schema_file:
+        schema = yaml.safe_load(schema_file)
+
+    prefixes = schema["classes"]["ontology class"]["id_prefixes"]
+    # Ubergraph inputs: https://github.com/INCATools/ubergraph/blob/master/ontologies.txt
+    expected = {
+        "AISM", "APO", "BFO", "BSPO", "CARO", "CHEBI", "CHMO", "CL", "CLAO", "COB", "COLAO",
+        "DPO", "ECO", "ECTO", "EFO", "EMAPA", "ENVO", "FBbt", "FBcv", "FBdv", "FOODON",
+        "FYPO", "GO", "HAO", "HP", "HsapDv", "IAO", "KEGG.BRITE", "LEPAO", "MA", "MAXO",
+        "MBA", "MESH", "MI", "MmusDv", "MMO", "MONDO", "MP", "MRO", "NBO", "NCBITaxon",
+        "NCIT", "OARCS", "OBA", "OBI", "PATO", "PCL", "PCO", "PECO", "PO", "PPO", "PR",
+        "RO", "SO", "TO", "UBERON", "UMLS", "UO", "VBO", "WBbt", "WBls", "WBPhenotype", "ZFA",
+    }
+    assert expected <= set(prefixes)
+    assert len(prefixes) == len(set(prefixes))
+
+
 def test_processed_material_mapping_not_obsolete():
     # OBI:0000047 was obsoleted by OBI and replaced with COB:0000026 (see #1739)
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
