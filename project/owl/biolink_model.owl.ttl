@@ -5379,11 +5379,11 @@ biolink:has_study_results a owl:ObjectProperty ;
 	skos:definition "Connects an study to instances of its study result" ;
 	skos:inScheme biolink: .
 biolink:has_substrate a owl:ObjectProperty ;
-	rdfs:domain biolink:ChemicalEntityOrGeneOrGeneProduct ;
+	rdfs:domain biolink:NamedThing ;
 	rdfs:label "has substrate" ;
 	rdfs:range biolink:ChemicalEntityOrGeneOrGeneProduct ;
-	rdfs:subPropertyOf biolink:has_participant ;
-	skos:definition "Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction." ;
+	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
+	skos:definition "Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead." ;
 	skos:inScheme biolink: ;
 	biolink:canonical_predicate true .
 biolink:has_supporting_studies a owl:ObjectProperty ;
@@ -5809,9 +5809,10 @@ biolink:is_splice_site_variant_of a owl:ObjectProperty ;
 biolink:is_substrate_of a owl:ObjectProperty ;
 	rdfs:domain biolink:ChemicalEntityOrGeneOrGeneProduct ;
 	rdfs:label "is substrate of" ;
-	rdfs:range biolink:ChemicalEntityOrGeneOrGeneProduct ;
-	rdfs:subPropertyOf biolink:participates_in ;
+	rdfs:range biolink:NamedThing ;
+	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
 	owl:inverseOf biolink:has_substrate ;
+	skos:definition "Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead." ;
 	skos:inScheme biolink: .
 biolink:is_supplement a owl:DatatypeProperty ;
 	rdfs:domain biolink:ChemicalMixture ;
