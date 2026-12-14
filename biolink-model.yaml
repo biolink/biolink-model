@@ -4598,7 +4598,7 @@ slots:
     exact_mappings:
       - RO:0002292
 
-  detected in:
+  present in:
     is_a: located in
     description: >-
       Holds between a chemical entity (e.g., metabolite) or gene (i.e., RNA transcript)
@@ -4612,7 +4612,7 @@ slots:
     in_subset:
       - translator_minimal
 
-  has detected:
+  has presence of:
     is_a: location of
     description: >-
       Holds between a material sample (i.e., biospecimen) and a chemical entity (e.g., metabolite)
@@ -4623,7 +4623,7 @@ slots:
     multivalued: true
     in_subset:
       - translator_minimal
-    inverse: detected in
+    inverse: present in
 
   has phenotype:
     is_a: related to at instance level
@@ -12219,7 +12219,7 @@ classes:
         description: >-
           The material sample being described
       predicate:
-        subproperty_of: has detected
+        subproperty_of: has presence of
       object:
         range: chemical entity or gene or gene product
         description: >-
@@ -12239,7 +12239,7 @@ classes:
       subject:
         range: chemical entity or gene or gene product
       predicate:
-        subproperty_of: detected in
+        subproperty_of: present in
       object:
         range: material sample
 
