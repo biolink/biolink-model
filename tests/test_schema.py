@@ -302,6 +302,55 @@ def test_hazard_classification_qualifier():
         assert slot.range == "string"
         assert not slot.multivalued
 
+
+def test_qualifier_placement_annotations():
+    schema = schema_view()
+    slots = schema_dict()["slots"]
+    qualifier_types = (
+        "aspect", "specialization", "form or variant", "part", "derivative",
+        "activity", "process", "context", "direction",
+    )
+    expected = {
+        f"{side} {kind} qualifier": side
+        for side in ("subject", "object")
+        for kind in qualifier_types
+    }
+    expected.update({
+        "qualified predicate": "predicate",
+        "statement qualifier": "statement",
+        "causal mechanism qualifier": "statement",
+        "anatomical context qualifier": "statement",
+        "species context qualifier": "statement",
+        "disease context qualifier": "statement",
+        "association basis qualifier": "statement",
+        "statistical significance qualifier": "statement",
+        "response context qualifier": "statement",
+        "response target context qualifier": "statement",
+        "population context qualifier": "statement",
+        "temporal context qualifier": "statement",
+        "temporal interval qualifier": "statement",
+        "frequency qualifier": "statement",
+        "sex qualifier": "statement",
+        "stage qualifier": "statement",
+        "catalyst qualifier": "statement",
+        "onset qualifier": "object",
+    })
+    for name, placement in expected.items():
+        assert slots[name]["annotations"]["qualifier_applies_to"] == placement
+        assert schema.get_slot(name).annotations["qualifier_applies_to"].value == placement
+
+    for name in ("qualifier", "context qualifier", "hazard classification qualifier", "quantifier qualifier"):
+        assert "qualifier_applies_to" not in slots[name].get("annotations", {})
+
+    for name, association in (
+        ("subject context qualifier", "gene to gene association"),
+        ("object direction qualifier", "gene to gene association"),
+        ("species context qualifier", "association"),
+        ("qualified predicate", "gene to gene association"),
+    ):
+        assert schema.induced_slot(name, association).annotations["qualifier_applies_to"].value == expected[name]
+
+
 def test_care_site_is_a_geographic_location():
     # Care sites are facilities/sites of care delivery, not organizations:
     # OPMI places 'care site' under BFO site, NCIT puts 'Site of Care
