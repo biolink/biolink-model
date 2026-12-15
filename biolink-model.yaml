@@ -8570,6 +8570,30 @@ classes:
     slots:
       - timepoint
 
+  care site:
+    is_a: geographic location
+    description: >-
+      A site at which healthcare is delivered, such as a hospital, clinic, ward,
+      or other healthcare facility or a unit within one. Corresponds to the
+      OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the
+      care site identifier and name.
+    exact_mappings:
+       # care site (OMOP-aligned)
+      - OPMI:0000479
+       # Site of Care Delivery
+      - NCIT:C19696
+       # Site of care (environment)
+      - SNOMEDCT:43741000
+    narrow_mappings:
+       # Healthcare Facility
+      - NCIT:C21541
+       # healthcare facility
+      - ENVO:03501134
+       # healthcare facility
+      - OMRSE:00000102
+       # Healthcare facility (environment)
+      - SNOMEDCT:257622000
+
    ## Biological Sciences
 
   thing with taxon:
