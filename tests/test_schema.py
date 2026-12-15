@@ -177,6 +177,24 @@ def test_routes_of_delivery_for_chemical_entities():
         slot.name for slot in schema.class_induced_slots("named thing")
     }
     
+def test_chemical_entity_association_context_qualifiers():
+    # ChEMBL drug metabolism edges need species and enzyme context (see #1631):
+    # species via species_context_qualifier, enzyme via the existing
+    # catalyst_qualifier on the derivation subclass, not the abstract context_qualifier
+    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
+    schema = SchemaView(schema_path)
+
+    parent_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical entity association")}
+    assert "species context qualifier" in parent_slots
+    assert parent_slots["species context qualifier"].range == "organism taxon"
+
+    derivation_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical derivation association")}
+    assert "catalyst qualifier" in derivation_slots
+    assert derivation_slots["catalyst qualifier"].multivalued
+    # biological entity (identifier-bearing) rather than macromolecular machine mixin,
+    # so values can be CURIEs like UniProtKB:P23141 (see #1631)
+    assert derivation_slots["catalyst qualifier"].range == "biological entity"
+
 def test_retrieval_source_is_an_embedded_annotation():
     schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
     schema = SchemaView(schema_path)
@@ -234,4 +252,3 @@ def test_hazard_classification_qualifier():
         assert slot.domain == "association"
         assert slot.range == "string"
         assert not slot.multivalued
-
