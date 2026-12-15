@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://biolink.github.io/biolink-model/RetrievalSource/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Class: RetrievalSource - Biolink Model Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
@@ -386,45 +386,7 @@
 </div>
 <div class="mermaid"> classDiagram
     class RetrievalSource
-      InformationContentEntity &lt;|-- RetrievalSource
-
-      RetrievalSource : broad_synonym
-
-      RetrievalSource : category
-
-      RetrievalSource : creation_date
-
-      RetrievalSource : deprecated
-
-      RetrievalSource : description
-
-      RetrievalSource : equivalent_identifiers
-
-      RetrievalSource : exact_synonym
-
-      RetrievalSource : format
-
-      RetrievalSource : full_name
-
-      RetrievalSource : has_attribute
-
-          RetrievalSource --|&gt; Attribute : has_attribute
-
-      RetrievalSource : id
-
-      RetrievalSource : information_content
-
-      RetrievalSource : iri
-
-      RetrievalSource : license
-
-      RetrievalSource : name
-
-      RetrievalSource : narrow_synonym
-
-      RetrievalSource : provided_by
-
-      RetrievalSource : related_synonym
+      Annotation &lt;|-- RetrievalSource
 
       RetrievalSource : resource_id
 
@@ -432,15 +394,7 @@
 
           RetrievalSource --|&gt; ResourceRoleEnum : resource_role
 
-      RetrievalSource : rights
-
       RetrievalSource : source_record_urls
-
-      RetrievalSource : synonym
-
-      RetrievalSource : taxon
-
-      RetrievalSource : type
 
       RetrievalSource : upstream_resource_ids
 
@@ -450,14 +404,8 @@
 </div>
 <h2 id="inheritance">Inheritance</h2>
 <ul>
-<li><a href="../Entity/">Entity</a><ul>
-<li><a href="../NamedThing/">NamedThing</a><ul>
-<li><a href="../InformationContentEntity/">InformationContentEntity</a><ul>
+<li><a href="../Annotation/">Annotation</a><ul>
 <li><strong>RetrievalSource</strong></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -500,138 +448,6 @@
 <td><a href="../xref/">xref</a>: <br/> <i> A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references. </i></td>
 <td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
 <td>direct</td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../license/">license</a>: <br/> <i> A legal instrument under which the information content entity is made available, typically identified by a URL or CURIE pointing to a license document. </i></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td><a href="../InformationContentEntity/">InformationContentEntity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../rights/">rights</a>: <br/> <i> A statement describing rights held in or over the information content entity, such as copyright, intellectual property, or access and usage rights. </i></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td><a href="../InformationContentEntity/">InformationContentEntity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../format/">format</a>: <br/> <i> The file format, physical medium, or representational form of the information content entity; for digital resources typically a MIME type or format identifier. Corresponds to dct:format. </i></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td><a href="../InformationContentEntity/">InformationContentEntity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../creation_date/">creation_date</a>: <br/> <i> date on which an entity was created. This can be applied to nodes or edges </i></td>
-<td>0..1 <br/> <a href="../Date/">Date</a></td>
-<td><a href="../InformationContentEntity/">InformationContentEntity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../provided_by/">provided_by</a>: <br/> <i> The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph. </i></td>
-<td>* <br/> <a href="../String/">String</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../full_name/">full_name</a>: <br/> <i> a long-form human readable name for a thing </i></td>
-<td>0..1 <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../synonym/">synonym</a>: <br/> <i> Alternate human-readable names for a thing </i></td>
-<td>* <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../exact_synonym/">exact_synonym</a>: <br/> <i> An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts. </i></td>
-<td>* <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../broad_synonym/">broad_synonym</a>: <br/> <i> An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative. </i></td>
-<td>* <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../narrow_synonym/">narrow_synonym</a>: <br/> <i> An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type. </i></td>
-<td>* <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../related_synonym/">related_synonym</a>: <br/> <i> An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym. </i></td>
-<td>* <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../equivalent_identifiers/">equivalent_identifiers</a>: <br/> <i> A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources. </i></td>
-<td>* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../information_content/">information_content</a>: <br/> <i> Information content (IC) value for a term, primarily from Automats. </i></td>
-<td>0..1 <br/> <a href="../Float/">Float</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../taxon/">taxon</a>: <br/> <i> A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology. </i></td>
-<td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../NamedThing/">NamedThing</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../id/">id</a>: <br/> <i> A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI </i></td>
-<td>1 <br/> <a href="../String/">String</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../iri/">iri</a>: <br/> <i> An IRI for an entity. This is determined by the id using expansion rules. </i></td>
-<td>0..1 <br/> <a href="../IriType/">IriType</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../category/">category</a>: <br/> <i> Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values <code>biolink:Protein</code>, <code>biolink:GeneProduct</code>, <code>biolink:MolecularEntity</code>. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature <code>f</code> may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing} </i></td>
-<td>1..* <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../type/">type</a>: <br/> <i> An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance. </i></td>
-<td>* <br/> <a href="../String/">String</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../name/">name</a>: <br/> <i> A human-readable name for an attribute or entity. </i></td>
-<td>0..1 <br/> <a href="../LabelType/">LabelType</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../description/">description</a>: <br/> <i> a human-readable description of an entity </i></td>
-<td>0..1 <br/> <a href="../NarrativeText/">NarrativeText</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../has_attribute/">has_attribute</a>: <br/> <i> connects any entity to an attribute </i></td>
-<td>* <br/> <a href="../Attribute/">Attribute</a></td>
-<td><a href="../Entity/">Entity</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../deprecated/">deprecated</a>: <br/> <i> A boolean flag indicating that an entity is no longer considered current or valid. </i></td>
-<td>0..1 <br/> <a href="../Boolean/">Boolean</a></td>
-<td><a href="../Entity/">Entity</a></td>
 <td></td>
 </tr>
 </tbody>
@@ -1980,14 +1796,12 @@ description: Provides information about how a particular InformationResource ser
   this knowledge, was retrieved.
 examples:
 - object:
-    id: urn:uuid:id
-    category: biolink:RetrievalSource
     resource_id: infores:text-mining-provider-targeted
     resource_role: primary_knowledge_source
     upstream_resource_ids:
     - infores:pubmed
 from_schema: https://w3id.org/biolink/vocab/
-is_a: information content entity
+is_a: annotation
 slots:
 - resource id
 - resource role
@@ -2042,8 +1856,8 @@ slot_usage:
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>

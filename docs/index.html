@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1042,6 +1042,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <td>An outcome resulting from an exposure event which is the manifestation of human behavior.</td>
 </tr>
 <tr>
+<td><a href="BindingSite/">BindingSite</a></td>
+<td>A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.</td>
+</tr>
+<tr>
 <td><a href="BiologicalEntity/">BiologicalEntity</a></td>
 <td>A heterogeneous substance that contains genomic material or is the product of a biological process.</td>
 </tr>
@@ -1068,6 +1072,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <tr>
 <td><a href="BookChapter/">BookChapter</a></td>
 <td>A section of a book that forms a discrete unit of a larger published work and may be independently authored or cited.</td>
+</tr>
+<tr>
+<td><a href="CareSite/">CareSite</a></td>
+<td>A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.</td>
 </tr>
 <tr>
 <td><a href="Case/">Case</a></td>
@@ -2608,6 +2616,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <td>holds between two genes whose phenotypic effects are dependent on each other in some way - such that their combined phenotypic effects are the result of some interaction between the activity of their gene products. Examples include epistasis and synthetic lethality.</td>
 </tr>
 <tr>
+<td><a href="habitat_of/">habitat_of</a></td>
+<td>Relates a habitat, biome, or other environmental context to an organism taxon whose members occur in it.</td>
+</tr>
+<tr>
 <td><a href="has_active_component/">has_active_component</a></td>
 <td>None</td>
 </tr>
@@ -2674,6 +2686,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <tr>
 <td><a href="has_gene_product/">has_gene_product</a></td>
 <td>holds between a gene and a transcribed and/or translated product generated from it</td>
+</tr>
+<tr>
+<td><a href="has_habitat/">has_habitat</a></td>
+<td>Relates an organism taxon to a habitat, biome, or other environmental context in which members of the taxon occur: populations of the taxon possess adaptations (evolved naturally or via artificial selection) that permit them to exist and grow there.</td>
 </tr>
 <tr>
 <td><a href="has_increased_amount/">has_increased_amount</a></td>
@@ -2793,7 +2809,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="has_substrate/">has_substrate</a></td>
-<td>Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction.</td>
+<td>Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead.</td>
 </tr>
 <tr>
 <td><a href="has_synonymous_variant/">has_synonymous_variant</a></td>
@@ -2937,7 +2953,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="is_substrate_of/">is_substrate_of</a></td>
-<td>None</td>
+<td>Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead.</td>
 </tr>
 <tr>
 <td><a href="is_synonymous_variant_of/">is_synonymous_variant_of</a></td>
@@ -3315,6 +3331,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <td>a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject</td>
 </tr>
 <tr>
+<td><a href="hazard_classification_qualifier/">hazard_classification_qualifier</a></td>
+<td>A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system.</td>
+</tr>
+<tr>
 <td><a href="object_activity_qualifier/">object_activity_qualifier</a></td>
 <td>None</td>
 </tr>
@@ -3408,7 +3428,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="statistical_significance_qualifier/">statistical_significance_qualifier</a></td>
-<td>A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.</td>
+<td>A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.</td>
 </tr>
 <tr>
 <td><a href="subject_activity_qualifier/">subject_activity_qualifier</a></td>
@@ -3795,7 +3815,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="OrganismTaxonToEnvironmentAssociation/">OrganismTaxonToEnvironmentAssociation</a></td>
-<td>An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.</td>
+<td>An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.</td>
 </tr>
 <tr>
 <td><a href="OrganismTaxonToOrganismTaxonAssociation/">OrganismTaxonToOrganismTaxonAssociation</a></td>
@@ -4069,6 +4089,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <td>Studies that produced information used as evidence to generate the knowledge expressed in an Association.</td>
 </tr>
 <tr>
+<td><a href="hazard_classification_qualifier/">hazard_classification_qualifier</a></td>
+<td>A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system.</td>
+</tr>
+<tr>
 <td><a href="interacting_molecules_category/">interacting_molecules_category</a></td>
 <td>None</td>
 </tr>
@@ -4191,6 +4215,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <tr>
 <td><a href="p_value/">p_value</a></td>
 <td>A quantitative confidence value that represents the probability of obtaining a result at least as extreme as that actually obtained, assuming that the actual value was the result of chance alone.</td>
+</tr>
+<tr>
+<td><a href="p_value_adjustment_type/">p_value_adjustment_type</a></td>
+<td>The multiple-testing correction used to compute the companion 'adjusted p value'.</td>
 </tr>
 <tr>
 <td><a href="part_qualifier/">part_qualifier</a></td>
@@ -4326,7 +4354,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="statistical_significance_qualifier/">statistical_significance_qualifier</a></td>
-<td>A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.</td>
+<td>A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.</td>
 </tr>
 <tr>
 <td><a href="stoichiometry/">stoichiometry</a></td>
@@ -4572,6 +4600,10 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 <td>phase</td>
 </tr>
 <tr>
+<td><a href="PValueAdjustmentTypeEnum/">PValueAdjustmentTypeEnum</a></td>
+<td>Methods used to adjust p-values for multiple testing, grouped by the error rate controlled. The numeric result is stored in 'adjusted p value'.</td>
+</tr>
+<tr>
 <td><a href="ReactionDirectionEnum/">ReactionDirectionEnum</a></td>
 <td>An enumeration of possible directions for a biochemical reaction, indicating whether it proceeds left-to-right, right-to-left, is bidirectional (reversible), or has no net direction.</td>
 </tr>
@@ -4601,7 +4633,7 @@ databases and formats.  For more information, see: <a href="understanding-the-mo
 </tr>
 <tr>
 <td><a href="StatisticalSignificanceQualifierEnum/">StatisticalSignificanceQualifierEnum</a></td>
-<td>An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.</td>
+<td>An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.</td>
 </tr>
 <tr>
 <td><a href="StrandEnum/">StrandEnum</a></td>
@@ -4699,10 +4731,10 @@ Biolink Model: A universal schema for knowledge graphs in clinical, biomedical, 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.tabs.link"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.tabs.link"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

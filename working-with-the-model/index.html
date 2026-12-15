@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -474,6 +474,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#identifiers-for-local-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiers for local instances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#node-semantics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -834,6 +845,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#identifiers-for-local-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifiers for local instances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#node-semantics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -956,6 +978,37 @@ NCBIGene:2081   ERN1    biolink:Gene    STRING  ENSEMBL:ENSG00000178607 SO:00012
 <blockquote>
 <p><strong>Note:</strong> While the entity classes are defined as <code>gene</code> and <code>protein</code> in the model, when using them the reference to the class should always be in their CURIE form which includes the <code>biolink</code> prefix.</p>
 </blockquote>
+<h3 id="identifiers-for-local-instances">Identifiers for local instances</h3>
+<p>Prefer an existing, appropriate identifier namespace when one is available. For locally
+created instances, use a stable, dataset- or provider-specific prefix and URI base that
+the provider controls. The prefix identifies the issuing namespace; the node's
+<code>category</code> identifies its Biolink class. Generic prefixes such as <code>person:</code>, <code>visit:</code>,
+<code>observation:</code>, <code>condition_occurrence:</code>, <code>device_exposure:</code>, and <code>measurement:</code> do
+not identify a particular provider and must not be assumed to have a universal
+Biolink expansion. Different datasets may use the same local identifier for different
+records.</p>
+<p>For example, a provider could use the following mapping in its own JSON-LD context,
+in addition to the Biolink context:</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: {
+    &quot;EXAMPLE&quot;: &quot;https://example.org/dataset/records/&quot;
+  }
+}
+</code></pre>
+<p><code>EXAMPLE:person-123</code> then expands to <code>https://example.org/dataset/records/person-123</code>;
+the node can have category <code>biolink:IndividualOrganism</code>. This is an illustrative
+namespace, not a Biolink-registered prefix: replace both <code>EXAMPLE</code> and the URI base
+with values unique to your organization or dataset. Keep identifiers stable and
+avoid putting identifying or sensitive information in them.</p>
+<p>Share the mapping with consumers and configure it in each transformation or
+validation tool that uses the identifiers. For example, KGX supports custom
+<a href="https://github.com/biolink/kgx/blob/master/docs/reference/prefix_manager.md">prefix mappings</a> for
+expansion and contraction. A transform prefix map does not necessarily change the
+context used by KGX validation: a validator checking only the Biolink JSON-LD context
+can still report the local prefix as unknown. Where supported, configure validation
+with a context that includes both the Biolink mappings and the local mapping; otherwise,
+consult the tool's documentation or maintainers. Recognizing a prefix alone does not
+guarantee that the node meets all class-specific or other validation requirements.</p>
 <h3 id="node-semantics">Node semantics</h3>
 <p>There are three ways of attaching semantics to a node:
 - using Biolink slot <code>category</code>
@@ -1168,10 +1221,10 @@ properties of this reified node.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

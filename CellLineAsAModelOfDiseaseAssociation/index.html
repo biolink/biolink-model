@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://biolink.github.io/biolink-model/CellLineAsAModelOfDiseaseAssociation/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Class: CellLineAsAModelOfDiseaseAssociation - Biolink Model Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
@@ -433,6 +433,8 @@
 
       CellLineAsAModelOfDiseaseAssociation : has_total
 
+      CellLineAsAModelOfDiseaseAssociation : hazard_classification_qualifier
+
       CellLineAsAModelOfDiseaseAssociation : id
 
       CellLineAsAModelOfDiseaseAssociation : iri
@@ -484,6 +486,10 @@
       CellLineAsAModelOfDiseaseAssociation : original_subject
 
       CellLineAsAModelOfDiseaseAssociation : p_value
+
+      CellLineAsAModelOfDiseaseAssociation : p_value_adjustment_type
+
+          CellLineAsAModelOfDiseaseAssociation --|&gt; PValueAdjustmentTypeEnum : p_value_adjustment_type
 
       CellLineAsAModelOfDiseaseAssociation : population_context_qualifier
 
@@ -600,7 +606,7 @@
 <tr>
 <td><a href="../object/">object</a>: <br/> <i> disease </i></td>
 <td>1 <br/> <a href="../Disease/">Disease</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../Association/">Association</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../Association/">Association</a></td>
 <td>MONDO:0020066</td>
 </tr>
 <tr>
@@ -612,67 +618,67 @@
 <tr>
 <td><a href="../frequency_qualifier/">frequency_qualifier</a>: <br/> <i> a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject </i></td>
 <td>0..1 <br/> <a href="../FrequencyValue/">FrequencyValue</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../subject_aspect_qualifier/">subject_aspect_qualifier</a>: <br/> <i> Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement). </i></td>
 <td>0..1 <br/> <a href="../GeneOrGeneProductOrChemicalEntityAspectEnum/">GeneOrGeneProductOrChemicalEntityAspectEnum</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>stability, abundance, expression, exposure</td>
 </tr>
 <tr>
 <td><a href="../subject_direction_qualifier/">subject_direction_qualifier</a>: <br/> <i> Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement). </i></td>
 <td>0..1 <br/> <a href="../DirectionQualifierEnum/">DirectionQualifierEnum</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>increased, downregulated</td>
 </tr>
 <tr>
 <td><a href="../object_aspect_qualifier/">object_aspect_qualifier</a>: <br/> <i> Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement). </i></td>
 <td>0..1 <br/> <a href="../GeneOrGeneProductOrChemicalEntityAspectEnum/">GeneOrGeneProductOrChemicalEntityAspectEnum</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>stability, abundance, expression, exposure</td>
 </tr>
 <tr>
 <td><a href="../object_direction_qualifier/">object_direction_qualifier</a>: <br/> <i> Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement). </i></td>
 <td>0..1 <br/> <a href="../DirectionQualifierEnum/">DirectionQualifierEnum</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>increased, downregulated</td>
 </tr>
 <tr>
 <td><a href="../qualified_predicate/">qualified_predicate</a>: <br/> <i> Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading. </i></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>biolink:causes</td>
 </tr>
 <tr>
 <td><a href="../disease_context_qualifier/">disease_context_qualifier</a>: <br/> <i> A context qualifier representing a disease or condition in which a relationship expressed in an association took place. </i></td>
 <td>0..1 <br/> <a href="../Disease/">Disease</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>MONDO:0004979, MONDO:0005148</td>
 </tr>
 <tr>
 <td><a href="../subject_specialization_qualifier/">subject_specialization_qualifier</a>: <br/> <i> A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier. </i></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../object_specialization_qualifier/">object_specialization_qualifier</a>: <br/> <i> A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier. </i></td>
 <td>0..1 <br/> <a href="../Uriorcurie/">Uriorcurie</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../anatomical_context_qualifier/">anatomical_context_qualifier</a>: <br/> <i> A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location). </i></td>
 <td>* <br/> <a href="../String/">String</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td>UBERON:0000178, UBERON:0000956, GO:0005794</td>
 </tr>
 <tr>
 <td><a href="../population_context_qualifier/">population_context_qualifier</a>: <br/> <i> a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association. </i></td>
 <td>0..1 <br/> <a href="../PopulationOfIndividualOrganisms/">PopulationOfIndividualOrganisms</a></td>
-<td><a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a>, <a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a></td>
+<td><a href="../EntityToDiseaseOrPhenotypicFeatureAssociationMixin/">EntityToDiseaseOrPhenotypicFeatureAssociationMixin</a>, <a href="../EntityToDiseaseAssociationMixin/">EntityToDiseaseAssociationMixin</a></td>
 <td></td>
 </tr>
 <tr>
@@ -874,7 +880,13 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="../statistical_significance_qualifier/">statistical_significance_qualifier</a>: <br/> <i> A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements. </i></td>
+<td><a href="../p_value_adjustment_type/">p_value_adjustment_type</a>: <br/> <i> The multiple-testing correction used to compute the companion 'adjusted p value'. </i></td>
+<td>0..1 <br/> <a href="../PValueAdjustmentTypeEnum/">PValueAdjustmentTypeEnum</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>benjamini_hochberg, bonferroni</td>
+</tr>
+<tr>
+<td><a href="../statistical_significance_qualifier/">statistical_significance_qualifier</a>: <br/> <i> A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments. </i></td>
 <td>0..1 <br/> <a href="../StatisticalSignificanceQualifierEnum/">StatisticalSignificanceQualifierEnum</a></td>
 <td><a href="../Association/">Association</a></td>
 <td>very_strongly_significant, strongly_significant, significant, suggestive, not_significant</td>
@@ -956,6 +968,12 @@
 <td>0..1 <br/> <a href="../AssociationBasisEnum/">AssociationBasisEnum</a></td>
 <td><a href="../Association/">Association</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="../hazard_classification_qualifier/">hazard_classification_qualifier</a>: <br/> <i> A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system. </i></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>GHS_acute_toxicity_category_4, EPA_toxicity_category_III, GHS_carcinogenicity_category_1B</td>
 </tr>
 <tr>
 <td><a href="../species_context_qualifier/">species_context_qualifier</a>: <br/> <i> A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place. </i></td>
@@ -1088,8 +1106,8 @@ defining_slots:
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>

@@ -427,6 +427,10 @@
                         "parent": "related_to_at_instance_level"
                     },
                     {
+                        "name": "habitat_of",
+                        "parent": "related_to_at_instance_level"
+                    },
+                    {
                         "name": "has_completed",
                         "parent": "related_to_at_instance_level"
                     },
@@ -462,6 +466,10 @@
                     },
                     {
                         "name": "has_gene_product",
+                        "parent": "related_to_at_instance_level"
+                    },
+                    {
+                        "name": "has_habitat",
                         "parent": "related_to_at_instance_level"
                     },
                     {
@@ -521,10 +529,6 @@
                             {
                                 "name": "has_output",
                                 "parent": "has_participant"
-                            },
-                            {
-                                "name": "has_substrate",
-                                "parent": "has_participant"
                             }
                         ]
                     },
@@ -569,6 +573,10 @@
                                 "parent": "has_sequence_variant"
                             }
                         ]
+                    },
+                    {
+                        "name": "has_substrate",
+                        "parent": "related_to_at_instance_level"
                     },
                     {
                         "name": "has_target",
@@ -697,6 +705,10 @@
                                 "parent": "is_sequence_variant_of"
                             }
                         ]
+                    },
+                    {
+                        "name": "is_substrate_of",
+                        "parent": "related_to_at_instance_level"
                     },
                     {
                         "name": "lacks_part",
@@ -898,10 +910,6 @@
                             },
                             {
                                 "name": "is_output_of",
-                                "parent": "participates_in"
-                            },
-                            {
-                                "name": "is_substrate_of",
                                 "parent": "participates_in"
                             }
                         ]

@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://biolink.github.io/biolink-model/GeneToGeneCoexpressionAssociation/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Class: GeneToGeneCoexpressionAssociation - Biolink Model Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
@@ -425,6 +425,8 @@
 
           GeneToGeneCoexpressionAssociation --|&gt; Study : has_supporting_studies
 
+      GeneToGeneCoexpressionAssociation : hazard_classification_qualifier
+
       GeneToGeneCoexpressionAssociation : id
 
       GeneToGeneCoexpressionAssociation : iri
@@ -486,6 +488,10 @@
       GeneToGeneCoexpressionAssociation : original_subject
 
       GeneToGeneCoexpressionAssociation : p_value
+
+      GeneToGeneCoexpressionAssociation : p_value_adjustment_type
+
+          GeneToGeneCoexpressionAssociation --|&gt; PValueAdjustmentTypeEnum : p_value_adjustment_type
 
       GeneToGeneCoexpressionAssociation : phenotypic_state
 
@@ -920,7 +926,13 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="../statistical_significance_qualifier/">statistical_significance_qualifier</a>: <br/> <i> A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements. </i></td>
+<td><a href="../p_value_adjustment_type/">p_value_adjustment_type</a>: <br/> <i> The multiple-testing correction used to compute the companion 'adjusted p value'. </i></td>
+<td>0..1 <br/> <a href="../PValueAdjustmentTypeEnum/">PValueAdjustmentTypeEnum</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>benjamini_hochberg, bonferroni</td>
+</tr>
+<tr>
+<td><a href="../statistical_significance_qualifier/">statistical_significance_qualifier</a>: <br/> <i> A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments. </i></td>
 <td>0..1 <br/> <a href="../StatisticalSignificanceQualifierEnum/">StatisticalSignificanceQualifierEnum</a></td>
 <td><a href="../Association/">Association</a></td>
 <td>very_strongly_significant, strongly_significant, significant, suggestive, not_significant</td>
@@ -1002,6 +1014,12 @@
 <td>0..1 <br/> <a href="../AssociationBasisEnum/">AssociationBasisEnum</a></td>
 <td><a href="../Association/">Association</a></td>
 <td></td>
+</tr>
+<tr>
+<td><a href="../hazard_classification_qualifier/">hazard_classification_qualifier</a>: <br/> <i> A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system. </i></td>
+<td>0..1 <br/> <a href="../String/">String</a></td>
+<td><a href="../Association/">Association</a></td>
+<td>GHS_acute_toxicity_category_4, EPA_toxicity_category_III, GHS_carcinogenicity_category_1B</td>
 </tr>
 <tr>
 <td><a href="../id/">id</a>: <br/> <i> A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI </i></td>
@@ -1097,8 +1115,8 @@ defining_slots:
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>

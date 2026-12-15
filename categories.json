@@ -100,6 +100,10 @@
                 "parent": "NamedThing",
                 "children": [
                     {
+                        "name": "binding_site",
+                        "parent": "biological_entity"
+                    },
+                    {
                         "name": "biological_process_or_activity",
                         "parent": "biological_entity",
                         "children": [
@@ -594,10 +598,6 @@
                         ]
                     },
                     {
-                        "name": "retrieval_source",
-                        "parent": "information_content_entity"
-                    },
-                    {
                         "name": "study_variable",
                         "parent": "information_content_entity"
                     }
@@ -637,6 +637,10 @@
                         "name": "geographic_location",
                         "parent": "planetary_entity",
                         "children": [
+                            {
+                                "name": "care_site",
+                                "parent": "geographic_location"
+                            },
                             {
                                 "name": "geographic_location_at_time",
                                 "parent": "geographic_location"

@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://biolink.github.io/biolink-model/Disease/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Class: Disease - Biolink Model Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
@@ -479,7 +479,7 @@
 <tr>
 <td><a href="../id/">id</a>: <br/> <i> A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI </i></td>
 <td>1 <br/> <a href="../String/">String</a></td>
-<td><a href="../Entity/">Entity</a>, <a href="../OntologyClass/">OntologyClass</a></td>
+<td><a href="../OntologyClass/">OntologyClass</a>, <a href="../Entity/">Entity</a></td>
 <td></td>
 </tr>
 <tr>
@@ -953,7 +953,7 @@
 <tbody>
 <tr>
 <td>MONDO</td>
-<td><a href="./">Disease</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="./">Disease</a><br/></td>
 </tr>
 <tr>
 <td>DOID</td>
@@ -973,7 +973,7 @@
 </tr>
 <tr>
 <td>EFO</td>
-<td><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/><a href="../ClinicalFinding/">ClinicalFinding</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/><a href="../ClinicalFinding/">ClinicalFinding</a><br/></td>
 </tr>
 <tr>
 <td>UMLS</td>
@@ -989,7 +989,7 @@
 </tr>
 <tr>
 <td>NCIT</td>
-<td><a href="../GeneticInheritance/">GeneticInheritance</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/><a href="../AnatomicalEntity/">AnatomicalEntity</a><br/><a href="../CellularComponent/">CellularComponent</a><br/><a href="../Cell/">Cell</a><br/><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a><br/><a href="../Protein/">Protein</a><br/><a href="../ClinicalFinding/">ClinicalFinding</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="../GeneticInheritance/">GeneticInheritance</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/><a href="../AnatomicalEntity/">AnatomicalEntity</a><br/><a href="../CellularComponent/">CellularComponent</a><br/><a href="../Cell/">Cell</a><br/><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a><br/><a href="../Protein/">Protein</a><br/><a href="../ClinicalFinding/">ClinicalFinding</a><br/></td>
 </tr>
 <tr>
 <td>SNOMEDCT</td>
@@ -1012,6 +1012,10 @@
 <td><a href="./">Disease</a><br/></td>
 </tr>
 <tr>
+<td>ICD10CM</td>
+<td><a href="./">Disease</a><br/></td>
+</tr>
+<tr>
 <td>ICD9</td>
 <td><a href="./">Disease</a><br/></td>
 </tr>
@@ -1021,11 +1025,11 @@
 </tr>
 <tr>
 <td>HP</td>
-<td><a href="../GeneticInheritance/">GeneticInheritance</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="../GeneticInheritance/">GeneticInheritance</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/></td>
 </tr>
 <tr>
 <td>MP</td>
-<td><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="./">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/></td>
 </tr>
 <tr>
 <td>PHARMGKB.DISEASE</td>
@@ -1052,6 +1056,7 @@ id_prefixes:
 - icd11
 - icd11.foundation
 - ICD10
+- ICD10CM
 - ICD9
 - KEGG.DISEASE
 - HP
@@ -1083,7 +1088,6 @@ narrow_mappings:
 - STY:T019
 - STY:T020
 - STY:T048
-- STY:T049
 - STY:T191
 - MONDO:0042489
 is_a: disease or phenotypic feature
@@ -1114,8 +1118,8 @@ is_a: disease or phenotypic feature
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>

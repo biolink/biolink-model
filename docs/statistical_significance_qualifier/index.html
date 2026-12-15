@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -757,11 +757,11 @@
 
 
 <h1 id="slot-statistical_significance_qualifier"><strong> Slot: statistical_significance_qualifier </strong></h1>
-<div class="highlight-box"><strong>Description:</strong><i> A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.</i><br>
+<div class="highlight-box"><strong>Description:</strong><i> A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.</i><br>
 
 
 <br>
- <strong> Notes:</strong> Enforced via a class rule on `association`: this qualifier may only be set when 'p value' or 'adjusted p value' is also populated (the numeric slots remain authoritative). Bands use conventional defaults (alpha = 0.05); when a source's cutoffs differ, place the value in the closest band and always also populate the numeric slot(s). 
+ <strong> Notes:</strong> For a statistically derived assessment, also populate 'p value' or 'adjusted p value' with the underlying statistic. Numeric values remain authoritative whenever present. Record the basis of a domain-specific judgment in the association's description or provenance when available. 
 </div>
 
 <p><strong>Domain:</strong> <a href="../Association/">Association</a><br>
@@ -831,18 +831,19 @@
 <details open>
 
 <pre><code class="language-yaml">name: statistical significance qualifier
-description: A statement qualifier that categorizes an association's evidence by statistical
-  significance into coarse bands, as a categorical companion to the numeric 'p value'
-  and 'adjusted p value' slots. It applies only to assessments derived from a quantitative
-  significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR),
-  and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels
-  (e.g. clinical trial phases) that are not statistical-significance statements.
+description: A statement qualifier that categorizes a source's significance judgment
+  about an association's evidence into coarse bands, as a categorical companion to
+  the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific
+  definition, including a domain expert's judgment, governs band placement when provided
+  by the source. Otherwise, use the conventional alpha = 0.05 thresholds described
+  in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier,
+  or confidence-level labels (e.g. clinical trial phases) that are not significance
+  judgments.
 notes:
-- 'Enforced via a class rule on `association`: this qualifier may only be set when
-  ''p value'' or ''adjusted p value'' is also populated (the numeric slots remain
-  authoritative).'
-- Bands use conventional defaults (alpha = 0.05); when a source's cutoffs differ,
-  place the value in the closest band and always also populate the numeric slot(s).
+- For a statistically derived assessment, also populate 'p value' or 'adjusted p value'
+  with the underlying statistic. Numeric values remain authoritative whenever present.
+- Record the basis of a domain-specific judgment in the association's description
+  or provenance when available.
 examples:
 - value: very_strongly_significant
 - value: strongly_significant
@@ -915,10 +916,10 @@ range: StatisticalSignificanceQualifierEnum
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1038,6 +1038,11 @@
 <td>A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.</td>
 </tr>
 <tr>
+<td>sequestering</td>
+<td>None</td>
+<td>A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.</td>
+</tr>
+<tr>
 <td>oxidoreduction</td>
 <td>None</td>
 <td>A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.</td>
@@ -1580,6 +1585,8 @@ permissible_values:
     description: A covalent binding mechanism in which an effector induces cross-linking
       of target proteins or nucleic acids - covalently joining them into a rigid structure.
     is_a: covalent_binding
+    close_mappings:
+    - CHEMBL.MECHANISM:cross_linking_agent
   transglutamination:
     text: transglutamination
     description: A covalent binding mechanism involving formation of a covalent bond
@@ -1643,6 +1650,8 @@ permissible_values:
     description: A modulation mechanism in which an effector binds to a metal ion
       target, reducing its availability/reactivity for further interactions.
     is_a: modulation
+    close_mappings:
+    - CHEMBL.MECHANISM:chelating_agent
   release:
     text: release
     description: A modulation mechanism in which an effector reverses the normal functioning
@@ -1656,6 +1665,14 @@ permissible_values:
       such as a drug, toxin or metabolite and reduces its availability for further
       interactions.
     is_a: modulation
+  sequestering:
+    text: sequestering
+    description: A modulation mechanism in which an effector binds to a substance
+      such as a drug, toxin or metabolite and reduces its availability for further
+      interactions.
+    is_a: modulation
+    close_mappings:
+    - CHEMBL.MECHANISM:sequestering_agent
   oxidoreduction:
     text: oxidoreduction
     description: A modulation mechanism in which in which electrons are transferred
@@ -1667,12 +1684,16 @@ permissible_values:
       acts as a substitute or supplement for a specific protein which is absent or
       has reduced function in an affected target/subject.
     is_a: modulation
+    close_mappings:
+    - CHEMBL.MECHANISM:exogenous_protein
   exogenous_gene:
     text: exogenous_gene
     description: A modulation mechanism in which a nucleic acid from an exogenous
       source acts as a substitute or supplement for a specific gene which is absent
       or has reduced function in an affected target/subject.
     is_a: modulation
+    close_mappings:
+    - CHEMBL.MECHANISM:exogenous_gene
   transcriptional_regulation:
     text: transcriptional_regulation
     description: A modulation mechanism mediated by through the control of target
@@ -1782,6 +1803,8 @@ permissible_values:
     description: A molecular modification mechanism in which an effector modifies
       a target substrate via an oxidation reaction.
     is_a: molecular_modification
+    close_mappings:
+    - CHEMBL.MECHANISM:oxidative_enzyme
   acetylation:
     text: acetylation
     is_a: molecular_modification
@@ -1883,10 +1906,10 @@ permissible_values:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

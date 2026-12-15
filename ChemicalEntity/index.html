@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <link href="https://biolink.github.io/biolink-model/ChemicalEntity/" rel="canonical"/>
 <link href="../assets/images/favicon.png" rel="icon"/>
-<meta content="mkdocs-1.6.1, mkdocs-material-9.7.7" name="generator"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
 <title>Class: ChemicalEntity - Biolink Model Documentation</title>
-<link href="../assets/stylesheets/main.ec1eaa64.min.css" rel="stylesheet"/>
-<link href="../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
@@ -945,7 +945,7 @@
 <tbody>
 <tr>
 <td>CHEBI</td>
-<td><a href="../ChemicalRole/">ChemicalRole</a><br/><a href="../ChemicalOrDrugOrTreatment/">ChemicalOrDrugOrTreatment</a><br/><a href="../MolecularEntity/">MolecularEntity</a><br/><a href="./">ChemicalEntity</a><br/><a href="../SmallMolecule/">SmallMolecule</a><br/><a href="../ChemicalMixture/">ChemicalMixture</a><br/><a href="../NucleicAcidEntity/">NucleicAcidEntity</a><br/><a href="../MolecularMixture/">MolecularMixture</a><br/><a href="../ComplexMolecularMixture/">ComplexMolecularMixture</a><br/><a href="../ProcessedMaterial/">ProcessedMaterial</a><br/><a href="../Drug/">Drug</a><br/><a href="../EnvironmentalFoodContaminant/">EnvironmentalFoodContaminant</a><br/><a href="../FoodAdditive/">FoodAdditive</a><br/><a href="../Food/">Food</a><br/><a href="../has_chemical_role/">has_chemical_role</a><br/></td>
+<td><a href="../OntologyClass/">OntologyClass</a><br/><a href="../ChemicalRole/">ChemicalRole</a><br/><a href="../ChemicalOrDrugOrTreatment/">ChemicalOrDrugOrTreatment</a><br/><a href="../MolecularEntity/">MolecularEntity</a><br/><a href="./">ChemicalEntity</a><br/><a href="../SmallMolecule/">SmallMolecule</a><br/><a href="../ChemicalMixture/">ChemicalMixture</a><br/><a href="../NucleicAcidEntity/">NucleicAcidEntity</a><br/><a href="../MolecularMixture/">MolecularMixture</a><br/><a href="../ComplexMolecularMixture/">ComplexMolecularMixture</a><br/><a href="../ProcessedMaterial/">ProcessedMaterial</a><br/><a href="../Drug/">Drug</a><br/><a href="../EnvironmentalFoodContaminant/">EnvironmentalFoodContaminant</a><br/><a href="../FoodAdditive/">FoodAdditive</a><br/><a href="../Food/">Food</a><br/><a href="../has_chemical_role/">has_chemical_role</a><br/></td>
 </tr>
 <tr>
 <td>UNII</td>
@@ -1043,6 +1043,14 @@
 <td>UMLS</td>
 <td><a href="../OntologyClass/">OntologyClass</a><br/><a href="../OrganismTaxon/">OrganismTaxon</a><br/><a href="../MolecularEntity/">MolecularEntity</a><br/><a href="./">ChemicalEntity</a><br/><a href="../SmallMolecule/">SmallMolecule</a><br/><a href="../ChemicalMixture/">ChemicalMixture</a><br/><a href="../NucleicAcidEntity/">NucleicAcidEntity</a><br/><a href="../MolecularMixture/">MolecularMixture</a><br/><a href="../ComplexMolecularMixture/">ComplexMolecularMixture</a><br/><a href="../MolecularActivity/">MolecularActivity</a><br/><a href="../BiologicalProcess/">BiologicalProcess</a><br/><a href="../ProcessedMaterial/">ProcessedMaterial</a><br/><a href="../Drug/">Drug</a><br/><a href="../EnvironmentalFoodContaminant/">EnvironmentalFoodContaminant</a><br/><a href="../FoodAdditive/">FoodAdditive</a><br/><a href="../Food/">Food</a><br/><a href="../Disease/">Disease</a><br/><a href="../PhenotypicFeature/">PhenotypicFeature</a><br/><a href="../AnatomicalEntity/">AnatomicalEntity</a><br/><a href="../CellularComponent/">CellularComponent</a><br/><a href="../Cell/">Cell</a><br/><a href="../GrossAnatomicalStructure/">GrossAnatomicalStructure</a><br/><a href="../Gene/">Gene</a><br/><a href="../Polypeptide/">Polypeptide</a><br/><a href="../Protein/">Protein</a><br/></td>
 </tr>
+<tr>
+<td>UniProtKB</td>
+<td><a href="./">ChemicalEntity</a><br/><a href="../GeneProductMixin/">GeneProductMixin</a><br/><a href="../Polypeptide/">Polypeptide</a><br/><a href="../Protein/">Protein</a><br/><a href="../ProteinIsoform/">ProteinIsoform</a><br/></td>
+</tr>
+<tr>
+<td>PathBank</td>
+<td><a href="./">ChemicalEntity</a><br/><a href="../SmallMolecule/">SmallMolecule</a><br/><a href="../NucleicAcidEntity/">NucleicAcidEntity</a><br/><a href="../MolecularActivity/">MolecularActivity</a><br/><a href="../Pathway/">Pathway</a><br/><a href="../MacromolecularComplex/">MacromolecularComplex</a><br/><a href="../Protein/">Protein</a><br/></td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -1074,6 +1082,8 @@ id_prefixes:
 - KEGG
 - COMPTOX
 - UMLS
+- UniProtKB
+- PathBank
 description: A chemical entity is a physical entity that pertains to chemistry or
   biochemistry.
 in_subset:
@@ -1084,8 +1094,10 @@ exact_mappings:
 - SIO:010004
 - WIKIDATA:Q79529
 - STY:T103
+- STY:T120
 narrow_mappings:
 - WIKIDATA:Q43460564
+- STY:T122
 - STY:T123
 - STY:T131
 broad_mappings:
@@ -1136,8 +1148,8 @@ slots:
 <div class="md-dialog" data-md-component="dialog">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>
