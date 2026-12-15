@@ -17,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: [ "3.11", "3.12", "3.13", "3.14" ]
+        # Test only the lowest and highest supported Python versions;
+        # the middle versions add CI time without extra signal.
+        python: [ "3.11", "3.14" ]
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
