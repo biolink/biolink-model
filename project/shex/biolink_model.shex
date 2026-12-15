@@ -707,6 +707,14 @@ linkml:Sparqlpath xsd:string
     )
 }
 
+<CareSite> CLOSED {
+    (  $<CareSite_tes> (  &<GeographicLocation_tes> ;
+          rdf:type [ <GeographicLocation> ] ?
+       ) ;
+       rdf:type [ <CareSite> ]
+    )
+}
+
 <Case> CLOSED {
     (  $<Case_tes> (  &<IndividualOrganism_tes> ;
           rdf:type [ <IndividualOrganism> ] ? ;
@@ -6433,7 +6441,7 @@ linkml:Sparqlpath xsd:string
           ) ;
           rdf:type [ <GeographicLocation> ]
        )
-    } OR @<GeographicLocationAtTime>
+    } OR @<CareSite> OR @<GeographicLocationAtTime>
 )
 
 <GeographicLocationAtTime> CLOSED {
