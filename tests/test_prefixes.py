@@ -4,6 +4,8 @@ from pathlib import Path
 
 import yaml
 
+from _schema_cache import schema_dict
+
 
 def test_single_prefix_map():
     project_dir = Path("project/prefixmap")
@@ -15,8 +17,7 @@ def test_single_prefix_map():
 
 
 def test_ordo_prefix():
-    with open("biolink-model.yaml") as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     assert schema["prefixes"]["ORDO"] == "http://www.orpha.net/ORDO/"
     assert "orphanet" not in schema["prefixes"]
@@ -24,8 +25,7 @@ def test_ordo_prefix():
 
 def test_cob_prefix_mapping():
     expected = "http://purl.obolibrary.org/obo/COB_"
-    with open("biolink-model.yaml") as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
     with open("src/biolink_model/prefixmaps/biolink-model-prefix-map.json") as prefix_map_file:
         prefix_map = json.load(prefix_map_file)
     with open("project/jsonld/biolink_model.context.jsonld") as context_file:
@@ -70,8 +70,11 @@ def test_persistent_prefix_expansions():
         "Xenbase": "https://bioregistry.io/xenbase:",
     }
     for path in ("biolink-model.yaml", "attributes.yaml"):
-        with open(path) as schema_file:
-            prefixes = yaml.safe_load(schema_file)["prefixes"]
+        if path == "biolink-model.yaml":
+            prefixes = schema_dict()["prefixes"]
+        else:
+            with open(path) as schema_file:
+                prefixes = yaml.safe_load(schema_file)["prefixes"]
         assert {prefix: prefixes[prefix] for prefix in expected} == expected
         for prefix, uri in prefixes.items():
             parsed = urlsplit(uri)
@@ -91,6 +94,5 @@ def test_persistent_prefix_expansions():
         assert prefixes["UBERON_CORE"] == "http://purl.obolibrary.org/obo/uberon/core#"
         assert prefixes["UBERON_NONAMESPACE"] == "http://purl.obolibrary.org/obo/core#"
 
-    with open("biolink-model.yaml") as schema_file:
-        prefixes = yaml.safe_load(schema_file)["prefixes"]
+    prefixes = schema_dict()["prefixes"]
     assert prefixes["IUPHARobj"] == "https://bioregistry.io/iuphar.receptor:"
