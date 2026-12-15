@@ -6,8 +6,8 @@ the CamelCase form of the schema class the document is an instance of. Files in
 validation error.
 
 Validation goes through ``linkml.validator``, which evaluates class ``rules:``
-and so covers constraints such as the ``association`` rule requiring a numeric
-p-value whenever 'statistical significance qualifier' is asserted.
+and so covers constraints such as the ``association`` rule requiring an effect
+size whenever 'effect type' is asserted.
 
 When writing a fixture, omit ``category`` unless the target class relaxes it to
 ``required: false`` in ``slot_usage``. As of linkml 1.11.1 gen-json-schema emits
@@ -19,18 +19,16 @@ import os
 
 import pytest
 import yaml
-from linkml_runtime import SchemaView
 from linkml_runtime.utils.formatutils import camelcase
 
-from linkml.validator import validate
+from _schema_cache import schema_view, validate
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DATA_DIR = os.path.join(ROOT, "src", "data", "examples")
-SCHEMA = os.path.join(ROOT, "biolink-model.yaml")
 
 # Map CamelCase class name -> the schema's own class name (lowercase with spaces).
-# Built once at import; SchemaView over biolink-model.yaml is expensive.
-_CLASS_BY_CAMEL = {camelcase(c): c for c in SchemaView(SCHEMA).all_classes()}
+# Built once at import, from the session-shared SchemaView.
+_CLASS_BY_CAMEL = {camelcase(c): c for c in schema_view().all_classes()}
 
 
 def _load(path):
@@ -57,14 +55,14 @@ def _examples(subdir):
 @pytest.mark.parametrize("path", _examples("valid"))
 def test_valid_example(path):
     """Every file in valid/ must validate without errors."""
-    report = validate(_load(path), SCHEMA, _target_class(path))
+    report = validate(_load(path), _target_class(path))
     assert not report.results, "\n".join(r.message for r in report.results)
 
 
 @pytest.mark.parametrize("path", _examples("invalid"))
 def test_invalid_example(path):
     """Every file in invalid/ must be rejected, otherwise it is not a negative test."""
-    report = validate(_load(path), SCHEMA, _target_class(path))
+    report = validate(_load(path), _target_class(path))
     assert report.results, (
         f"{os.path.basename(path)} is in invalid/ but validated cleanly -- the "
         f"constraint it is meant to exercise is not being enforced."
@@ -75,3 +73,63 @@ def test_examples_present():
     """Both fixture directories must be non-empty, so the globs cannot pass vacuously."""
     assert _examples("valid"), "no fixtures found in src/data/examples/valid"
     assert _examples("invalid"), "no fixtures found in src/data/examples/invalid"
+
+
+@pytest.mark.parametrize(
+    "adjustment_type",
+    [
+        "fwer", "bonferroni", "holm", "hochberg", "sidak", "fdr",
+        "benjamini_hochberg", "benjamini_yekutieli", "storey_qvalue",
+    ],
+)
+def test_p_value_adjustment_types(adjustment_type):
+    association = {
+        "id": "test:adjustment-type",
+        "subject": "NCBIGene:1401",
+        "predicate": "biolink:associated_with",
+        "object": "MONDO:0005148",
+        "knowledge_level": "statistical_association",
+        "agent_type": "computational_model",
+        "adjusted_p_value": 0.0,
+        "p_value_adjustment_type": adjustment_type,
+    }
+    report = validate(association, "association")
+    assert not report.results, "\n".join(r.message for r in report.results)
+
+
+@pytest.mark.parametrize(
+    "values,error",
+    [
+        ({"adjusted_p_value": 0.03}, None),
+        ({"p_value_adjustment_type": "bonferroni"}, "'adjusted_p_value' is a required property"),
+        (
+            {"p_value_adjustment_type": "bonferroni", "p_value": 0.03},
+            "'adjusted_p_value' is a required property",
+        ),
+        ({"p_value_adjustment_type": "unknown", "adjusted_p_value": 0.03}, "'unknown' is not one of"),
+    ],
+)
+def test_p_value_adjustment_rule(values, error):
+    association = {
+        "id": "test:adjustment-rule",
+        "subject": "NCBIGene:1401",
+        "predicate": "biolink:associated_with",
+        "object": "MONDO:0005148",
+        "knowledge_level": "statistical_association",
+        "agent_type": "computational_model",
+        **values,
+    }
+    report = validate(association, "association")
+    messages = [r.message for r in report.results]
+    if error:
+        assert any(error in message for message in messages), messages
+    else:
+        assert not messages, messages
+
+
+def test_p_value_adjustment_type_hierarchy():
+    values = schema_view().get_enum("PValueAdjustmentTypeEnum").permissible_values
+    for name in ("bonferroni", "holm", "hochberg", "sidak"):
+        assert values[name].is_a == "fwer"
+    for name in ("benjamini_hochberg", "benjamini_yekutieli", "storey_qvalue"):
+        assert values[name].is_a == "fdr"
