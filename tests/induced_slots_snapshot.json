@@ -7545,6 +7545,37 @@
     "update date"
    ]
   },
+  "genetic code": {
+   "_class": "mixin=N abstract=N is_a=attribute",
+   "overrides": {
+    "name": "range=label type union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The human-readable 'attribute name' can be set to a string which reflects its context of interpretation, e.g. SEPIO evidence/provenance/confidence annotation or it can default to the name associated with the 'has attribute type' slot ontology term."
+   },
+   "slots": [
+    "broad synonym",
+    "category",
+    "deprecated",
+    "description",
+    "equivalent identifiers",
+    "exact synonym",
+    "full name",
+    "has attribute",
+    "has attribute type",
+    "has qualitative value",
+    "has quantitative value",
+    "id",
+    "information content",
+    "iri",
+    "name",
+    "narrow synonym",
+    "provided by",
+    "related synonym",
+    "subsets",
+    "synonym",
+    "taxon",
+    "type",
+    "xref"
+   ]
+  },
   "genetic inheritance": {
    "_class": "mixin=N abstract=N is_a=biological entity",
    "overrides": {},
