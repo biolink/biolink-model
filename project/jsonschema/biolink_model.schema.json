@@ -20488,6 +20488,7 @@
                         "biolink:genetic_neighborhood_of",
                         "biolink:genetically_associated_with",
                         "biolink:genetically_interacts_with",
+                        "biolink:habitat_of",
                         "biolink:has_active_component",
                         "biolink:has_active_ingredient",
                         "biolink:has_adverse_event",
@@ -20503,6 +20504,7 @@
                         "biolink:has_food_component",
                         "biolink:has_frameshift_variant",
                         "biolink:has_gene_product",
+                        "biolink:has_habitat",
                         "biolink:has_increased_amount",
                         "biolink:has_input",
                         "biolink:has_manifestation",
@@ -72960,6 +72962,9 @@
                                 "$ref": "#/$defs/BiologicalProcessOrActivityToAnatomicalEntityAssociation"
                             },
                             {
+                                "$ref": "#/$defs/OrganismTaxonToEnvironmentAssociation"
+                            },
+                            {
                                 "$ref": "#/$defs/OrganismTaxonToOrganismTaxonSpecialization"
                             },
                             {
@@ -73281,6 +73286,9 @@
                             },
                             {
                                 "$ref": "#/$defs/BiologicalProcessOrActivityToAnatomicalEntityAssociation"
+                            },
+                            {
+                                "$ref": "#/$defs/OrganismTaxonToEnvironmentAssociation"
                             },
                             {
                                 "$ref": "#/$defs/OrganismTaxonToOrganismTaxonSpecialization"
@@ -84497,7 +84505,7 @@
                     }
                 }
             ],
-            "description": "An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.",
+            "description": "An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.",
             "properties": {
                 "adjusted_p_value": {
                     "description": "The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.",
@@ -84844,6 +84852,9 @@
                 },
                 "predicate": {
                     "description": "predicate describing the relationship between the taxon and the environment",
+                    "enum": [
+                        "biolink:has_habitat"
+                    ],
                     "type": "string"
                 },
                 "primary_knowledge_source": {
@@ -114338,6 +114349,9 @@
                         "$ref": "#/$defs/BiologicalProcessOrActivityToAnatomicalEntityAssociation"
                     },
                     {
+                        "$ref": "#/$defs/OrganismTaxonToEnvironmentAssociation"
+                    },
+                    {
                         "$ref": "#/$defs/OrganismTaxonToOrganismTaxonSpecialization"
                     },
                     {
@@ -114659,6 +114673,9 @@
                     },
                     {
                         "$ref": "#/$defs/BiologicalProcessOrActivityToAnatomicalEntityAssociation"
+                    },
+                    {
+                        "$ref": "#/$defs/OrganismTaxonToEnvironmentAssociation"
                     },
                     {
                         "$ref": "#/$defs/OrganismTaxonToOrganismTaxonSpecialization"
