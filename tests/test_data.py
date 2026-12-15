@@ -152,6 +152,7 @@ def test_variant_pathogenicity_classification(target, condition, classification,
         "predicate": "biolink:is_pathogenic_for",
         "object": condition,
         "variant_pathogenicity_classification": classification,
+        "has_confidence_level": "moderate",
         "negated": negated,
         "knowledge_level": "knowledge_assertion",
         "agent_type": "manual_agent",
@@ -165,6 +166,7 @@ def test_variant_pathogenicity_classification(target, condition, classification,
     ("unknown_classification", True),
 ])
 def test_uncertain_variant_classification(classification, error):
+    # The non-causal relationship is independently supported, not inferred from the classification.
     association = {
         "id": "test:variant-classification",
         "subject": "CAID:CA115937",
