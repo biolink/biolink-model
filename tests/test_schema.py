@@ -253,3 +253,9 @@ def test_binding_site_is_not_limited_to_regulatory_regions():
     assert transcription_factor_site.is_a == "regulatory region"
     assert "binding site" not in transcription_factor_site.aliases
     assert "SO:0000235" in transcription_factor_site.exact_mappings
+    assert "SO:0000409" in binding_site.exact_mappings
+    # Both descend from biological entity. SO relates them more closely
+    # (SO:0000235 is a descendant of SO:0000409); Biolink deliberately does
+    # not yet -- the discrepancy is tracked in its own issue.
+    for name in ("binding site", "transcription factor binding site"):
+        assert "biological entity" in schema.class_ancestors(name)
