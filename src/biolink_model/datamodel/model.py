@@ -712,6 +712,10 @@ class AccessibleDnaRegionId(RegulatoryRegionId):
     pass
 
 
+class BindingSiteId(BiologicalEntityId):
+    pass
+
+
 class TranscriptionFactorBindingSiteId(RegulatoryRegionId):
     pass
 
@@ -4532,6 +4536,35 @@ class AccessibleDnaRegion(RegulatoryRegion):
         if not isinstance(self.subsets, list):
             self.subsets = [self.subsets] if self.subsets is not None else []
         self.subsets = [v if isinstance(v, str) else str(v) for v in self.subsets]
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
+class BindingSite(BiologicalEntity):
+    """
+    A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.
+    """
+    _inherited_slots: ClassVar[list[str]] = ["in_taxon"]
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["BindingSite"]
+    class_class_curie: ClassVar[str] = "biolink:BindingSite"
+    class_name: ClassVar[str] = "binding site"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.BindingSite
+
+    id: Union[str, BindingSiteId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, BindingSiteId):
+            self.id = BindingSiteId(self.id)
 
         super().__post_init__(**kwargs)
         if self._is_empty(self.category):

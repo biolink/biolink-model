@@ -576,11 +576,20 @@ linkml:Sparqlpath xsd:string
     )
 }
 
+<BindingSite> CLOSED {
+    (  $<BindingSite_tes> (  &<BiologicalEntity_tes> ;
+          rdf:type [ <BiologicalEntity> ] ?
+       ) ;
+       rdf:type [ <BindingSite> ]
+    )
+}
+
 <BiologicalEntity>  (
-    @<BiologicalProcessOrActivity> OR @<CodingSequence> OR @<DiseaseOrPhenotypicFeature> OR @<Exon> OR @<Gene> OR @<GeneFamily> OR
-    @<GeneticInheritance> OR @<Genome> OR @<Genotype> OR @<Haplotype> OR @<MacromolecularComplex> OR @<NucleicAcidSequenceMotif> OR
-    @<NucleosomeModification> OR @<OrganismalEntity> OR @<Polypeptide> OR @<PosttranslationalModification> OR @<ProteinDomain> OR
-    @<ProteinFamily> OR @<ReagentTargetedGene> OR @<RegulatoryRegion> OR @<SequenceVariant> OR @<Transcript>
+    @<BindingSite> OR @<BiologicalProcessOrActivity> OR @<CodingSequence> OR @<DiseaseOrPhenotypicFeature> OR @<Exon> OR @<Gene> OR
+    @<GeneFamily> OR @<GeneticInheritance> OR @<Genome> OR @<Genotype> OR @<Haplotype> OR @<MacromolecularComplex> OR
+    @<NucleicAcidSequenceMotif> OR @<NucleosomeModification> OR @<OrganismalEntity> OR @<Polypeptide> OR
+    @<PosttranslationalModification> OR @<ProteinDomain> OR @<ProteinFamily> OR @<ReagentTargetedGene> OR @<RegulatoryRegion> OR
+    @<SequenceVariant> OR @<Transcript>
 )
 
 <BiologicalEntity_struct> {
