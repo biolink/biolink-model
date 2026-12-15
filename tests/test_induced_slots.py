@@ -17,14 +17,15 @@ import os
 
 from linkml_runtime import SchemaView
 
+from _schema_cache import schema_view
+
 HERE = os.path.dirname(__file__)
-SCHEMA_PATH = os.path.join(HERE, "..", "biolink-model.yaml")
 SNAPSHOT_PATH = os.path.join(HERE, "induced_slots_snapshot.json")
 
 
-def build_snapshot(schema_path=SCHEMA_PATH):
+def build_snapshot(schema_path=None):
     """One compact line per induced slot, so git diffs pinpoint the change."""
-    sv = SchemaView(schema_path)
+    sv = schema_view() if schema_path is None else SchemaView(schema_path)
     out = {}
     for cname, c in sv.all_classes().items():
         entry = {
