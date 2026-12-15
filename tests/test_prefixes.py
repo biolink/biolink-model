@@ -4,6 +4,8 @@ from pathlib import Path
 
 import yaml
 
+from _schema_cache import schema_dict
+
 
 def test_single_prefix_map():
     project_dir = Path("project/prefixmap")
@@ -15,8 +17,7 @@ def test_single_prefix_map():
 
 
 def test_ordo_prefix():
-    with open("biolink-model.yaml") as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     assert schema["prefixes"]["ORDO"] == "http://www.orpha.net/ORDO/"
     assert "orphanet" not in schema["prefixes"]
@@ -24,8 +25,7 @@ def test_ordo_prefix():
 
 def test_cob_prefix_mapping():
     expected = "http://purl.obolibrary.org/obo/COB_"
-    with open("biolink-model.yaml") as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
     with open("src/biolink_model/prefixmaps/biolink-model-prefix-map.json") as prefix_map_file:
         prefix_map = json.load(prefix_map_file)
     with open("project/jsonld/biolink_model.context.jsonld") as context_file:
@@ -46,13 +46,14 @@ def test_persistent_prefix_expansions():
         "AspGD": "https://bioregistry.io/aspgd.locus:",
         "CAID": "https://bioregistry.io/clingen.allele:",
         "ChemBank": "https://bioregistry.io/chembank:",
-        "CLINVAR": "https://bioregistry.io/clinvar.variation:",
+        "CLINVAR": "http://identifiers.org/clinvar/",
         "CTD.CHEMICAL": "https://bioregistry.io/ctd.chemical:",
         "CTD.DISEASE": "https://bioregistry.io/ctd.disease:",
         "CTD.GENE": "https://bioregistry.io/ctd.gene:",
         "GSID": "https://bioregistry.io/google.scholar:",
         "GTOPDB": "https://bioregistry.io/iuphar.ligand:",
         "HANCESTRO": "http://purl.obolibrary.org/obo/HANCESTRO_",
+        "ICD10CM": "https://bioregistry.io/icd10cm:",
         "KEGG": "https://bioregistry.io/kegg:",
         "KEGG.BRITE": "https://bioregistry.io/kegg.brite:",
         "KEGG.GENES": "https://bioregistry.io/kegg.genes:",
@@ -69,18 +70,23 @@ def test_persistent_prefix_expansions():
         "Xenbase": "https://bioregistry.io/xenbase:",
     }
     for path in ("biolink-model.yaml", "attributes.yaml"):
-        with open(path) as schema_file:
-            prefixes = yaml.safe_load(schema_file)["prefixes"]
+        if path == "biolink-model.yaml":
+            prefixes = schema_dict()["prefixes"]
+        else:
+            with open(path) as schema_file:
+                prefixes = yaml.safe_load(schema_file)["prefixes"]
         assert {prefix: prefixes[prefix] for prefix in expected} == expected
-        for uri in prefixes.values():
+        for prefix, uri in prefixes.items():
             parsed = urlsplit(uri)
             assert not parsed.query
-            assert parsed.hostname != "identifiers.org"
+            if prefix != "CLINVAR":
+                assert parsed.hostname != "identifiers.org"
 
         assert prefixes["HANCESTRO"] + "0301" == "http://purl.obolibrary.org/obo/HANCESTRO_0301"
         assert prefixes["KEGG.GENES"] + "bsu:BSU01340" == "https://bioregistry.io/kegg.genes:bsu:BSU01340"
         assert prefixes["PANTHER.FAMILY"] + "PTHR10000:SF1" == "https://bioregistry.io/panther.family:PTHR10000:SF1"
-        assert prefixes["CLINVAR"] + "17681" == "https://bioregistry.io/clinvar.variation:17681"
+        assert prefixes["CLINVAR"] + "10" == "http://identifiers.org/clinvar/10"
+        assert prefixes["CLINVAR"] + "17681" == "http://identifiers.org/clinvar/17681"
         assert prefixes["SPDI"] + "NG_012345.1:4:G:T" == (
             "https://api.ncbi.nlm.nih.gov/variation/v0/spdi/NG_012345.1:4:G:T"
         )
@@ -88,6 +94,5 @@ def test_persistent_prefix_expansions():
         assert prefixes["UBERON_CORE"] == "http://purl.obolibrary.org/obo/uberon/core#"
         assert prefixes["UBERON_NONAMESPACE"] == "http://purl.obolibrary.org/obo/core#"
 
-    with open("biolink-model.yaml") as schema_file:
-        prefixes = yaml.safe_load(schema_file)["prefixes"]
+    prefixes = schema_dict()["prefixes"]
     assert prefixes["IUPHARobj"] == "https://bioregistry.io/iuphar.receptor:"

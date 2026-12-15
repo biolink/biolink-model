@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 4.4.6
+# version: 4.5.0
 BASE <https://w3id.org/biolink/vocab/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -195,12 +195,14 @@ linkml:Sparqlpath xsd:string
 }
 
 <Annotation>  (
-    {
-       (  $<Annotation_tes> rdf:type . * ;
-          rdf:type [ <Annotation> ] ?
-       )
-    } OR @<QuantityValue>
+    @<QuantityValue> OR @<RetrievalSource>
 )
+
+<Annotation_struct> {
+    (  $<Annotation_tes> rdf:type . * ;
+       rdf:type [ <Annotation> ] ?
+    )
+}
 
 <Article>  (
     CLOSED {
@@ -267,6 +269,15 @@ linkml:Sparqlpath xsd:string
              <retrieval_source_ids> @<RetrievalSource> * ;
              <p_value> @<Float> ? ;
              <adjusted_p_value> @<Float> ? ;
+             <p_value_adjustment_type> [ <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fwer>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#bonferroni>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#holm>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#sidak>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fdr>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_yekutieli>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#storey_qvalue> ] ? ;
              <statistical_significance_qualifier> [
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#very_strongly_significant>
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#strongly_significant>
@@ -311,6 +322,7 @@ linkml:Sparqlpath xsd:string
              <association_basis_qualifier> [ <https://w3id.org/biolink/vocab/AssociationBasisEnum#statistical>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#functional>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#genetic> ] ? ;
+             <hazard_classification_qualifier> @<String> ? ;
              <species_context_qualifier> @<OrganismTaxon> ? ;
              rdf:type @<String> * ;
              <category> @<Uriorcurie> *
@@ -642,7 +654,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<BiologicalProcessOrActivity> ;
           rdf:object @<GeneOrGeneProductOrGeneFamily> ;
           rdf:predicate [ <actively_involves> <can_be_carried_out_by> <consumes> <enabled_by> <has_catalyst> <has_input>
-             <has_output> <has_participant> <has_substrate> ]
+             <has_output> <has_participant> ]
        ) ;
        rdf:type [ <BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation> ]
     )
@@ -1374,6 +1386,7 @@ linkml:Sparqlpath xsd:string
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+                <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -1554,37 +1567,38 @@ linkml:Sparqlpath xsd:string
              <directly_physically_interacts_with> <disease_has_basis_in> <disrupted_by> <disrupts> <editor> <enabled_by> <enables>
              <exacerbates_condition> <expressed_in> <expresses> <food_component_of> <functionally_associated_with>
              <gene_associated_with_condition> <gene_fusion_with> <gene_product_of> <genetic_association> <genetic_neighborhood_of>
-             <genetically_associated_with> <genetically_interacts_with> <has_active_component> <has_active_ingredient>
+             <genetically_associated_with> <genetically_interacts_with> <habitat_of> <has_active_component> <has_active_ingredient>
              <has_adverse_event> <has_author> <has_biomarker> <has_catalyst> <has_completed> <has_contraindication>
              <has_contributor> <has_decreased_amount> <has_editor> <has_excipient> <has_food_component> <has_frameshift_variant>
-             <has_gene_product> <has_increased_amount> <has_input> <has_manifestation> <has_metabolite> <has_missense_variant>
-             <has_mode_of_inheritance> <has_molecular_consequence> <has_nearby_variant> <has_negative_upstream_actor>
-             <has_negative_upstream_or_within_actor> <has_non_coding_variant> <has_nonsense_variant> <has_not_completed>
-             <has_nutrient> <has_output> <has_part> <has_participant> <has_phenotype> <has_plasma_membrane_part>
-             <has_positive_upstream_actor> <has_positive_upstream_or_within_actor> <has_preventative_intervention> <has_provider>
-             <has_publisher> <has_sequence_location> <has_sequence_variant> <has_side_effect> <has_splice_site_variant>
-             <has_substrate> <has_synonymous_variant> <has_target> <has_upstream_actor> <has_upstream_or_within_actor>
-             <has_variant_part> <homologous_to> <in_cell_population_with> <in_clinical_trials_for> <in_complex_with>
-             <in_linkage_disequilibrium_with> <in_pathway_with> <in_preclinical_trials_for> <in_taxon> <increased_amount_of>
-             <increased_likelihood_associated_with> <increases_amount_or_activity_of> <increases_sensitivity_to>
-             <indirectly_physically_interacts_with> <interacts_with> <is_active_ingredient_of> <is_diagnosed_by> <is_excipient_of>
-             <is_frameshift_variant_of> <is_input_of> <is_metabolite_of> <is_missense_variant_of> <is_molecular_consequence_of>
-             <is_nearby_variant_of> <is_non_coding_variant_of> <is_nonsense_variant_of> <is_output_of> <is_sequence_variant_of>
-             <is_side_effect_of> <is_splice_site_variant_of> <is_substrate_of> <is_synonymous_variant_of> <lacks_part>
-             <likelihood_affected_by> <likelihood_associated_with> <located_in> <location_of> <manifestation_of> <mentioned_by>
-             <mentions> <missing_from> <mode_of_inheritance_of> <model_of> <models> <models_demonstrating_benefits_for>
-             <negatively_correlated_with> <not_completed_by> <nutrient_of> <occurs_in> <occurs_in_disease>
-             <occurs_together_in_literature_with> <opposite_of> <orthologous_to> <overlaps> <paralogous_to> <part_of>
-             <participates_in> <pharmacologically_interacts_with> <phenotype_of> <physically_interacts_with>
-             <plasma_membrane_part_of> <positively_correlated_with> <preceded_by> <precedes> <predisposes_to_condition>
-             <preventative_for_condition> <produced_by> <produces> <promotes_condition> <provider> <publisher> <regulated_by>
-             <regulates> <related_condition> <related_to_at_instance_level> <resistance_associated_with> <response_associated_with>
-             <sensitivity_affected_by> <sensitivity_associated_with> <sensitivity_decreased_by> <sensitivity_increased_by>
-             <sequence_location_of> <similar_to> <studied_to_treat> <subject_of_treatment_application_or_study_for_treatment_by>
-             <target_for> <taxon_of> <temporally_related_to> <tested_by_clinical_trials_of> <tested_by_preclinical_trials_of>
-             <transcribed_from> <transcribed_to> <translates_to> <translation_of> <treated_by> <treated_in_studies_by>
-             <treatment_applications_from> <treats> <treats_or_applied_or_studied_to_treat> <variant_part_of>
-             <was_tested_for_effect_of> <was_tested_for_effect_on> <xenologous_to> ]
+             <has_gene_product> <has_habitat> <has_increased_amount> <has_input> <has_manifestation> <has_metabolite>
+             <has_missense_variant> <has_mode_of_inheritance> <has_molecular_consequence> <has_nearby_variant>
+             <has_negative_upstream_actor> <has_negative_upstream_or_within_actor> <has_non_coding_variant> <has_nonsense_variant>
+             <has_not_completed> <has_nutrient> <has_output> <has_part> <has_participant> <has_phenotype>
+             <has_plasma_membrane_part> <has_positive_upstream_actor> <has_positive_upstream_or_within_actor>
+             <has_preventative_intervention> <has_provider> <has_publisher> <has_sequence_location> <has_sequence_variant>
+             <has_side_effect> <has_splice_site_variant> <has_substrate> <has_synonymous_variant> <has_target> <has_upstream_actor>
+             <has_upstream_or_within_actor> <has_variant_part> <homologous_to> <in_cell_population_with> <in_clinical_trials_for>
+             <in_complex_with> <in_linkage_disequilibrium_with> <in_pathway_with> <in_preclinical_trials_for> <in_taxon>
+             <increased_amount_of> <increased_likelihood_associated_with> <increases_amount_or_activity_of>
+             <increases_sensitivity_to> <indirectly_physically_interacts_with> <interacts_with> <is_active_ingredient_of>
+             <is_diagnosed_by> <is_excipient_of> <is_frameshift_variant_of> <is_input_of> <is_metabolite_of>
+             <is_missense_variant_of> <is_molecular_consequence_of> <is_nearby_variant_of> <is_non_coding_variant_of>
+             <is_nonsense_variant_of> <is_output_of> <is_sequence_variant_of> <is_side_effect_of> <is_splice_site_variant_of>
+             <is_substrate_of> <is_synonymous_variant_of> <lacks_part> <likelihood_affected_by> <likelihood_associated_with>
+             <located_in> <location_of> <manifestation_of> <mentioned_by> <mentions> <missing_from> <mode_of_inheritance_of>
+             <model_of> <models> <models_demonstrating_benefits_for> <negatively_correlated_with> <not_completed_by> <nutrient_of>
+             <occurs_in> <occurs_in_disease> <occurs_together_in_literature_with> <opposite_of> <orthologous_to> <overlaps>
+             <paralogous_to> <part_of> <participates_in> <pharmacologically_interacts_with> <phenotype_of>
+             <physically_interacts_with> <plasma_membrane_part_of> <positively_correlated_with> <preceded_by> <precedes>
+             <predisposes_to_condition> <preventative_for_condition> <produced_by> <produces> <promotes_condition> <provider>
+             <publisher> <regulated_by> <regulates> <related_condition> <related_to_at_instance_level> <resistance_associated_with>
+             <response_associated_with> <sensitivity_affected_by> <sensitivity_associated_with> <sensitivity_decreased_by>
+             <sensitivity_increased_by> <sequence_location_of> <similar_to> <studied_to_treat>
+             <subject_of_treatment_application_or_study_for_treatment_by> <target_for> <taxon_of> <temporally_related_to>
+             <tested_by_clinical_trials_of> <tested_by_preclinical_trials_of> <transcribed_from> <transcribed_to> <translates_to>
+             <translation_of> <treated_by> <treated_in_studies_by> <treatment_applications_from> <treats>
+             <treats_or_applied_or_studied_to_treat> <variant_part_of> <was_tested_for_effect_of> <was_tested_for_effect_on>
+             <xenologous_to> ]
        ) ;
        rdf:type [ <ChemicalEntityToBiologicalProcessAssociation> ]
     )
@@ -1593,7 +1607,7 @@ linkml:Sparqlpath xsd:string
 <ChemicalEntityToChemicalDerivationAssociation> CLOSED {
     (  $<ChemicalEntityToChemicalDerivationAssociation_tes> (  &<ChemicalEntityToChemicalEntityAssociation_tes> ;
           rdf:type [ <ChemicalEntityToChemicalEntityAssociation> ] ? ;
-          <catalyst_qualifier> @<MacromolecularMachineMixin> * ;
+          <catalyst_qualifier> @<BiologicalEntity> * ;
           rdf:subject @<ChemicalEntity> ;
           rdf:object @<ChemicalEntity> ;
           rdf:predicate [ <derives_into> <has_metabolite> ]
@@ -1938,6 +1952,7 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+             <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -4932,6 +4947,7 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+             <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -5093,7 +5109,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<GeneOrGeneProductOrGeneFamily> ;
           rdf:object @<BiologicalProcessOrActivity> ;
           rdf:predicate [ <actively_involved_in> <capable_of> <catalyzes> <consumed_by> <enables> <is_input_of> <is_output_of>
-             <is_substrate_of> <participates_in> ]
+             <participates_in> ]
        ) ;
        rdf:type [ <GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation> ]
     )
@@ -5241,6 +5257,7 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+             <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -5659,6 +5676,7 @@ linkml:Sparqlpath xsd:string
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+                <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
                 <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -6498,7 +6516,7 @@ linkml:Sparqlpath xsd:string
 
 <InformationContentEntity>  (
     @<CommonDataElement> OR @<ConfidenceLevel> OR @<Dataset> OR @<DatasetDistribution> OR @<DatasetSummary> OR @<DatasetVersion> OR
-    @<Evidence> OR @<Publication> OR @<RetrievalSource> OR @<StudyVariable>
+    @<Evidence> OR @<Publication> OR @<StudyVariable>
 )
 
 <InformationContentEntity_struct> {
@@ -6775,6 +6793,7 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+             <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -7408,12 +7427,12 @@ linkml:Sparqlpath xsd:string
     )
 }
 
-<OrganismTaxonToEnvironmentAssociation> {
+<OrganismTaxonToEnvironmentAssociation> CLOSED {
     (  $<OrganismTaxonToEnvironmentAssociation_tes> (  &<Association_tes> ;
           rdf:type [ <Association> ] ? ;
           rdf:subject @<OrganismTaxon> ;
           rdf:object @<NamedThing> ;
-          rdf:predicate @<Uriorcurie>
+          rdf:predicate [ <has_habitat> ]
        ) ;
        rdf:type [ <OrganismTaxonToEnvironmentAssociation> ]
     )
@@ -8527,6 +8546,7 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#chelation>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#release>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestration>
+             <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#sequestering>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#oxidoreduction>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_protein>
              <https://w3id.org/biolink/vocab/CausalMechanismQualifierEnum#exogenous_gene>
@@ -8804,16 +8824,17 @@ linkml:Sparqlpath xsd:string
 }
 
 <RetrievalSource> CLOSED {
-    (  $<RetrievalSource_tes> (  &<InformationContentEntity_tes> ;
-          rdf:type [ <InformationContentEntity> ] ? ;
+    (  $<RetrievalSource_tes> (  &<Annotation_tes> ;
+          rdf:type [ <Annotation> ] ? ;
           <resource_id> @<Uriorcurie> ;
           <resource_role> [ <https://w3id.org/biolink/vocab/ResourceRoleEnum#primary_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#aggregator_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#supporting_data_source> ] ;
           <upstream_resource_ids> @<Uriorcurie> * ;
-          <source_record_urls> @<Uriorcurie> *
+          <source_record_urls> @<Uriorcurie> * ;
+          <xref> @<Uriorcurie> *
        ) ;
-       rdf:type [ <RetrievalSource> ]
+       rdf:type [ <RetrievalSource> ] ?
     )
 }
 
