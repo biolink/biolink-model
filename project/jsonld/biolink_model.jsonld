@@ -2299,7 +2299,10 @@
         {
           "text": "crosslinking",
           "description": "A covalent binding mechanism in which an effector induces cross-linking of target proteins or nucleic acids - covalently joining them into a rigid structure.",
-          "is_a": "covalent_binding"
+          "is_a": "covalent_binding",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:cross_linking_agent"
+          ]
         },
         {
           "text": "transglutamination",
@@ -2362,7 +2365,10 @@
         {
           "text": "chelation",
           "description": "A modulation mechanism in which an effector binds to a metal ion target, reducing its availability/reactivity for further interactions.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:chelating_agent"
+          ]
         },
         {
           "text": "release",
@@ -2378,6 +2384,14 @@
           "is_a": "modulation"
         },
         {
+          "text": "sequestering",
+          "description": "A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.",
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:sequestering_agent"
+          ]
+        },
+        {
           "text": "oxidoreduction",
           "description": "A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.",
           "is_a": "modulation"
@@ -2385,12 +2399,18 @@
         {
           "text": "exogenous_protein",
           "description": "A modulation mechanism in which a protein from an exogenous source acts as a substitute or supplement for a specific protein which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_protein"
+          ]
         },
         {
           "text": "exogenous_gene",
           "description": "A modulation mechanism in which a nucleic acid from an exogenous source acts as a substitute or supplement for a specific gene which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_gene"
+          ]
         },
         {
           "text": "transcriptional_regulation",
@@ -2511,7 +2531,10 @@
         {
           "text": "oxidation",
           "description": "A molecular modification mechanism in which an effector modifies a target substrate via an oxidation reaction.",
-          "is_a": "molecular_modification"
+          "is_a": "molecular_modification",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:oxidative_enzyme"
+          ]
         },
         {
           "text": "acetylation",
@@ -47240,8 +47263,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-15T01:15:47",
-  "source_file_size": 547695,
+  "source_file_date": "2026-12-15T01:58:42",
+  "source_file_size": 548363,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
