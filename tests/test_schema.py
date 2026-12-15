@@ -53,6 +53,15 @@ def test_umls_semantic_type_mappings():
     assert "STY:T021" in gross_anatomical_structure["narrow_mappings"]  # Fully Formed Anatomical Structure
 
 
+def test_cell_or_molecular_dysfunction_mapping():
+    schema = schema_dict()
+
+    disease = schema["classes"]["disease"]
+    phenotypic_feature = schema["classes"]["phenotypic feature"]
+    assert "STY:T049" not in disease.get("narrow_mappings", [])
+    assert "STY:T049" in phenotypic_feature["narrow_mappings"]
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
     schema = schema_dict()
