@@ -13078,6 +13078,7 @@
     "evidence count",
     "frequency qualifier",
     "has attribute",
+    "has confidence level",
     "has confidence score",
     "has count",
     "has evidence",
@@ -13137,7 +13138,8 @@
     "supporting text",
     "timepoint",
     "type",
-    "update date"
+    "update date",
+    "variant pathogenicity classification"
    ]
   },
   "variant to disease association": {
@@ -13165,6 +13167,7 @@
     "evidence count",
     "frequency qualifier",
     "has attribute",
+    "has confidence level",
     "has confidence score",
     "has count",
     "has evidence",
@@ -13224,7 +13227,8 @@
     "supporting text",
     "timepoint",
     "type",
-    "update date"
+    "update date",
+    "variant pathogenicity classification"
    ]
   },
   "variant to gene association": {
@@ -13397,6 +13401,7 @@
     "evidence count",
     "frequency qualifier",
     "has attribute",
+    "has confidence level",
     "has confidence score",
     "has count",
     "has evidence",
@@ -13456,7 +13461,8 @@
     "supporting text",
     "timepoint",
     "type",
-    "update date"
+    "update date",
+    "variant pathogenicity classification"
    ]
   },
   "variant to population association": {
@@ -13751,6 +13757,7 @@
   "has biological sequence": "range=biological sequence union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=connects a genomic feature to its sequence",
   "has biological sex": "range=biological sex union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The biological sex of the entity regarding a case description from a phenopacket",
   "has chemical role": "range=chemical role union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=A role is particular behaviour which a chemical entity may exhibit.",
+  "has confidence level": "range=string union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to a qualitative term denoting the level of confidence",
   "has confidence score": "range=float union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=connects an association to a quantitative (numeric) value that can be interpreted as an indicator of the degree of confidence that a piece of information is true, and accurately reflects the aspect of reality it is about.",
   "has count": "range=integer union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=number of things with a particular property",
   "has dataset": "range=dataset union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=Links a dataset version to the underlying dataset that it is a version of.",
@@ -13924,6 +13931,7 @@
   "type": "range=string union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.",
   "update date": "range=date union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=date on which an entity was updated. This can be applied to nodes or edges",
   "upstream resource ids": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=A list of upstream InformationResources from which the resource being described directly retrieved a record of the knowledge expressed in the Edge, or data used to generate this knowledge.",
+  "variant pathogenicity classification": "range=VariantPathogenicityClassificationEnum union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The classification assigned to a variant in relation to a disease or phenotypic feature, including the assessed direction and certainty of its pathogenicity.",
   "volume": "range=string union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=volume of a book or music release in a collection/series or a published collection of journal issues in a serial publication",
   "xref": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings. This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.",
   "z score": "range=float union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=A measure of the divergence of an individual experimental result from the most probable result, the mean. Z is expressed in terms of the number of standard deviations from the mean value."

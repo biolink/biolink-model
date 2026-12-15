@@ -133,3 +133,46 @@ def test_p_value_adjustment_type_hierarchy():
         assert values[name].is_a == "fwer"
     for name in ("benjamini_hochberg", "benjamini_yekutieli", "storey_qvalue"):
         assert values[name].is_a == "fdr"
+
+
+@pytest.mark.parametrize("target,condition", [
+    ("variant to disease association", "MONDO:0016419"),
+    ("variant to phenotypic feature association", "HP:0001250"),
+])
+@pytest.mark.parametrize("classification,negated", [
+    ("pathogenic", False),
+    ("likely_pathogenic", False),
+    ("likely_benign", True),
+    ("benign", True),
+])
+def test_variant_pathogenicity_classification(target, condition, classification, negated):
+    association = {
+        "id": "test:variant-pathogenicity",
+        "subject": "CAID:CA115937",
+        "predicate": "biolink:is_pathogenic_for",
+        "object": condition,
+        "variant_pathogenicity_classification": classification,
+        "negated": negated,
+        "knowledge_level": "knowledge_assertion",
+        "agent_type": "manual_agent",
+    }
+    report = validate(association, target)
+    assert not report.results, "\n".join(r.message for r in report.results)
+
+
+@pytest.mark.parametrize("classification,error", [
+    ("uncertain_significance", False),
+    ("unknown_classification", True),
+])
+def test_uncertain_variant_classification(classification, error):
+    association = {
+        "id": "test:variant-classification",
+        "subject": "CAID:CA115937",
+        "predicate": "biolink:related_condition",
+        "object": "MONDO:0016419",
+        "variant_pathogenicity_classification": classification,
+        "knowledge_level": "knowledge_assertion",
+        "agent_type": "manual_agent",
+    }
+    report = validate(association, "variant to disease association")
+    assert bool(report.results) == error

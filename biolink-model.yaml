@@ -2176,6 +2176,20 @@ slots:
     in_subset:
       - translator_minimal
 
+  variant pathogenicity classification:
+    is_a: association slot
+    description: >-
+      The classification assigned to a variant in relation to a disease or phenotypic feature,
+      including the assessed direction and certainty of its pathogenicity.
+    range: VariantPathogenicityClassificationEnum
+    notes:
+      - >-
+        For pathogenic or likely pathogenic classifications, use 'is pathogenic for' when asserting
+        causality. For benign or likely benign classifications, the same predicate may be used with
+        negated set to true. Uncertain significance neither asserts nor negates causality and must not
+        be represented by an unqualified or negated causal predicate. Use a non-causal relationship
+        only when independently supported; the classification alone does not establish an association.
+
   hazard classification qualifier:
     is_a: qualifier
     description: >-
@@ -5669,6 +5683,20 @@ slots:
       canonical_predicate: true
     exact_mappings:
       - GENO:0000790
+
+  is pathogenic for:
+    description: >-
+      Holds between a sequence variant and a disease or phenotypic feature when the variant
+      has a causal role in the condition. Certainty and clinical classification are represented
+      separately from the predicate.
+    is_a: causes
+    mixins:
+      - related condition
+    symmetric: false
+    domain: sequence variant
+    range: disease or phenotypic feature
+    annotations:
+      canonical_predicate: true
 
    ## Predicates relating variants to genes
 
@@ -13130,6 +13158,9 @@ classes:
       which the allele state of the variant is linked to the manifestation
       of the phenotype.
     is_a: association
+    slots:
+      - variant pathogenicity classification
+      - has confidence level
     defining_slots:
       - subject
       - object
@@ -13151,9 +13182,18 @@ classes:
     description: >-
       An association between a sequence variant and a disease, in which the
       allele state of the variant is linked to the disease state.
+    examples:
+      - object:
+          subject: CAID:CA115937
+          predicate: biolink:is_pathogenic_for
+          object: MONDO:0016419
+          variant_pathogenicity_classification: pathogenic
+          knowledge_level: knowledge_assertion
+          agent_type: manual_agent
     is_a: association
-    comments:
-      - TODO decide no how to model pathogenicity
+    slots:
+      - variant pathogenicity classification
+      - has confidence level
     defining_slots:
       - subject
       - object
@@ -14061,6 +14101,21 @@ classes:
 
 
 enums:
+
+  VariantPathogenicityClassificationEnum:
+    description: >-
+      Clinical classifications of a variant's pathogenicity for a particular disease or phenotypic feature.
+    permissible_values:
+      pathogenic:
+        description: The variant is classified as pathogenic for the condition.
+      likely_pathogenic:
+        description: The variant is classified as likely pathogenic for the condition.
+      uncertain_significance:
+        description: The variant's pathogenicity for the condition is uncertain.
+      likely_benign:
+        description: The variant is classified as likely benign for the condition.
+      benign:
+        description: The variant is classified as benign for the condition.
 
   BinaryRelationEnum:
     description: >-
