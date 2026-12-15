@@ -1131,6 +1131,10 @@ class CausalMechanismQualifierEnum(str, Enum):
     """
     A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.
     """
+    sequestering = "sequestering"
+    """
+    A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.
+    """
     oxidoreduction = "oxidoreduction"
     """
     A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.
