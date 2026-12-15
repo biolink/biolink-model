@@ -1541,6 +1541,8 @@ slots:
       a biological response (general, study, cohort, etc.) with a specific set of characteristics to constrain
       an association.
     is_a: context qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: ResponseEnum
 
   response target context qualifier:
@@ -1548,6 +1550,8 @@ slots:
       a biological response target (a patient, a cohort, a model system, a cell line, a sample of biological material,
       etc.)
     is_a: context qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: ResponseTargetEnum
 
   population context qualifier:
@@ -1555,6 +1559,8 @@ slots:
       a biological population (general, study, cohort, etc.) with a specific
       set of characteristics to constrain an association.
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: population of individual organisms  # TODO: harmonize with 'response target context qualifier'
 
   temporal context qualifier:
@@ -1562,10 +1568,14 @@ slots:
       a constraint of time placed upon the truth value of an association.
       for time intervales, use temporal interval qualifier.
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: time type
 
   temporal interval qualifier:
     is_a: temporal context qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       a constraint of a time interval placed upon the truth value of an
       association.
@@ -1890,12 +1900,16 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
+    annotations:
+      qualifier_applies_to: subject
     range: GeneOrGeneProductOrChemicalEntityAspectEnum
     in_subset:
       - translator_minimal
 
   subject specialization qualifier:
     is_a: specialization qualifier
+    annotations:
+      qualifier_applies_to: subject
     description: >-
       A qualifier that composes with a core subject/object concept to define a more specific version of the
       subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept
@@ -1918,6 +1932,8 @@ slots:
       - value: transplant
       - value: chemical analog
     is_a: form or variant qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
@@ -1930,6 +1946,8 @@ slots:
       - value: polyA tail
       - value: upstream control region
     is_a: part qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
@@ -1942,16 +1960,22 @@ slots:
     examples:
       - value: metabolite
     is_a: derivative qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
   subject activity qualifier:
     is_a: process qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
   subject process qualifier:
     is_a: process qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
@@ -1959,6 +1983,8 @@ slots:
     description: >-
       A qualifier describing the context in which the subject of an association holds.
     is_a: context qualifier
+    annotations:
+      qualifier_applies_to: subject
     in_subset:
       - translator_minimal
 
@@ -1970,6 +1996,8 @@ slots:
       - value: increased
       - value: downregulated
     is_a: direction qualifier
+    annotations:
+      qualifier_applies_to: subject
     range: DirectionQualifierEnum
     in_subset:
       - translator_minimal
@@ -1986,12 +2014,16 @@ slots:
       - value: expression
       - value: exposure
     is_a: aspect qualifier
+    annotations:
+      qualifier_applies_to: object
     range: GeneOrGeneProductOrChemicalEntityAspectEnum
     in_subset:
       - translator_minimal
 
   object specialization qualifier:
     is_a: specialization qualifier
+    annotations:
+      qualifier_applies_to: object
     description: >-
       A qualifier that composes with a core subject/object concept to define a more specific version of the
       subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept
@@ -2014,6 +2046,8 @@ slots:
       - value: transplant
       - value: chemical analog
     is_a: form or variant qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
@@ -2026,6 +2060,8 @@ slots:
       - value: polyA tail
       - value: upstream control region
     is_a: part qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
@@ -2038,16 +2074,22 @@ slots:
     examples:
       - value: metabolite
     is_a: derivative qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
   object activity qualifier:
     is_a: process qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
   object process qualifier:
     is_a: process qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
@@ -2055,6 +2097,8 @@ slots:
     description: >-
       A qualifier describing the context in which the object of an association holds.
     is_a: context qualifier
+    annotations:
+      qualifier_applies_to: object
     in_subset:
       - translator_minimal
 
@@ -2066,12 +2110,16 @@ slots:
       - value: increased
       - value: downregulated
     is_a: direction qualifier
+    annotations:
+      qualifier_applies_to: object
     range: DirectionQualifierEnum
     in_subset:
       - translator_minimal
 
   qualified predicate:
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: predicate
     description: >-
       Predicate to be used in an association when subject and object qualifiers are present and the full
       reading of the statement requires a qualification to the predicate in use in order to refine or
@@ -2095,6 +2143,8 @@ slots:
 
   statement qualifier:
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A property that qualifies the entirety of the statement made in an association.  It applies to both
       a fully qualified subject and a fully qualified object as well as the predicate and qualified predicate
@@ -2104,6 +2154,8 @@ slots:
 
   causal mechanism qualifier:
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A statement qualifier representing a type of molecular control mechanism through which an
       effect of a chemical on a gene or gene product is mediated
@@ -2116,6 +2168,8 @@ slots:
 
   anatomical context qualifier:
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A statement qualifier representing an anatomical location where an relationship expressed in an
       association took place (can be a tissue, cell type, or sub-cellular location).
@@ -2139,6 +2193,8 @@ slots:
 
   species context qualifier:
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A statement qualifier representing a taxonomic category of species in which a relationship
       expressed in an association took place.
@@ -2155,6 +2211,8 @@ slots:
 
   disease context qualifier:
     is_a: context qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
         A context qualifier representing a disease or condition in which a relationship expressed in an association took place.
     range: disease
@@ -2168,6 +2226,8 @@ slots:
 
   association basis qualifier:
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates)
       to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier
@@ -2192,6 +2252,8 @@ slots:
 
   statistical significance qualifier:
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       A statement qualifier that categorizes a source's significance judgment
       about an association's evidence into coarse bands, as a categorical
@@ -2233,6 +2295,8 @@ slots:
 
   frequency qualifier:
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: statement
     description: >-
       a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject
     range: frequency value
@@ -2254,6 +2318,8 @@ slots:
       a qualifier used in a phenotypic association to state whether
       the association is specific to a particular sex.
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: biological sex
     in_subset:
       - translator_minimal
@@ -2270,6 +2336,8 @@ slots:
         use object_aspect_qualifier and object_direction_qualifier to capture "delayed onset" or "exacerbated onset"
         slot.
     is_a: qualifier
+    annotations:
+      qualifier_applies_to: object
     range: onset
     in_subset:
       - translator_minimal
@@ -2302,6 +2370,8 @@ slots:
 
   catalyst qualifier:
     is_a: association slot
+    annotations:
+      qualifier_applies_to: statement
     multivalued: true
     range: biological entity
     description: >-
@@ -2321,6 +2391,8 @@ slots:
     description: >-
       stage during which gene or protein expression of takes place.
     is_a: statement qualifier
+    annotations:
+      qualifier_applies_to: statement
     range: life stage
      # path: "object/during"
     examples:
@@ -6109,6 +6181,10 @@ slots:
     is_a: association slot
     description: >-
       grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+      Qualifier slots may have a qualifier_applies_to annotation identifying the part of the association
+      they qualify: subject, object, predicate, or statement (the association as a whole).
+      Read the annotation on the slot definition; its absence means the placement is unspecified,
+      not that the qualifier applies to the whole statement.
     in_subset:
       - translator_minimal
 
