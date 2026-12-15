@@ -374,7 +374,8 @@ biolink:BiologicalProcess a owl:Class ;
 	skos:broadMatch WIKIDATA:P682 ;
 	skos:definition "One or more causally connected executions of molecular functions" ;
 	skos:exactMatch <http://purl.obolibrary.org/obo/GO_0008150> , SIO:000006 , WIKIDATA:Q2996394 ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	skos:narrowMatch STY:T045 .
 biolink:BiologicalProcessOrActivity a owl:Class ;
 	rdfs:label "biological process or activity" ;
 	rdfs:subClassOf biolink:BiologicalEntity , _:c14n1041 , _:c14n1243 , _:c14n1408 , _:c14n1457 , _:c14n1586 , _:c14n1850 , _:c14n195 , _:c14n2336 , _:c14n2661 , _:c14n2692 , _:c14n2789 ;
@@ -906,9 +907,9 @@ biolink:ChemicalEntity a owl:Class ;
 	rdfs:subClassOf biolink:NamedThing , _:c14n1014 , _:c14n1090 , _:c14n1156 , _:c14n1262 , _:c14n139 , _:c14n1390 , _:c14n1525 , _:c14n1548 , _:c14n157 , _:c14n1615 , _:c14n1756 , _:c14n1771 , _:c14n1993 , _:c14n2042 , _:c14n2166 , _:c14n2246 , _:c14n2271 , _:c14n2277 , _:c14n2330 , _:c14n2484 , _:c14n2496 , _:c14n2591 , _:c14n2656 , _:c14n2709 , _:c14n374 , _:c14n381 , _:c14n450 , _:c14n51 , _:c14n549 , _:c14n65 , _:c14n724 , _:c14n76 , _:c14n818 , _:c14n837 , _:c14n922 , _:c14n924 , _:c14n949 ;
 	skos:broadMatch STY:T167 ;
 	skos:definition "A chemical entity is a physical entity that pertains to chemistry or biochemistry." ;
-	skos:exactMatch STY:T103 , <http://purl.obolibrary.org/obo/CHEBI_24431> , SIO:010004 , WIKIDATA:Q79529 ;
+	skos:exactMatch STY:T103 , STY:T120 , <http://purl.obolibrary.org/obo/CHEBI_24431> , SIO:010004 , WIKIDATA:Q79529 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch STY:T123 , STY:T131 , WIKIDATA:Q43460564 .
+	skos:narrowMatch STY:T122 , STY:T123 , STY:T131 , WIKIDATA:Q43460564 .
 biolink:ChemicalEntityAssessesNamedThingAssociation a owl:Class ;
 	rdfs:label "chemical entity assesses named thing association" ;
 	rdfs:subClassOf biolink:Association , _:c14n1044 , _:c14n149 , _:c14n1493 , _:c14n1701 , _:c14n1984 , _:c14n2123 , _:c14n298 , _:c14n445 , _:c14n644 ;
@@ -1764,7 +1765,7 @@ biolink:Food a owl:Class ;
 	rdfs:label "food" ;
 	rdfs:subClassOf biolink:ChemicalMixture ;
 	skos:definition "A substance of plant, animal, or artificial origin consumed by a living organism to provide essential nutrients, energy, and support growth and the processes of life, or to satisfy other health needs or provide a social or organoleptic experience." ;
-	skos:exactMatch <http://purl.obolibrary.org/obo/CHEBI_33290> , <http://purl.obolibrary.org/obo/FOODON_00002403> ;
+	skos:exactMatch STY:T168 , <http://purl.obolibrary.org/obo/CHEBI_33290> , <http://purl.obolibrary.org/obo/FOODON_00002403> ;
 	skos:inScheme biolink: .
 biolink:FoodAdditive a owl:Class ;
 	rdfs:label "food additive" ;
@@ -2277,7 +2278,7 @@ biolink:GrossAnatomicalStructure a owl:Class ;
 	skos:definition "An anatomical structure that has more than one cell as a part." ;
 	skos:exactMatch <http://purl.obolibrary.org/obo/UBERON_0010000> , WIKIDATA:Q4936952 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch STY:T018 , STY:T023 , STY:T024 .
+	skos:narrowMatch STY:T018 , STY:T021 , STY:T023 , STY:T024 .
 biolink:Haplotype a owl:Class ;
 	rdfs:label "haplotype" ;
 	rdfs:subClassOf biolink:BiologicalEntity , _:c14n1167 , _:c14n2254 , _:c14n227 ;
@@ -2598,7 +2599,7 @@ biolink:OrganismTaxon a owl:Class ;
 biolink:OrganismTaxonToEnvironmentAssociation a owl:Class ;
 	rdfs:label "organism taxon to environment association" ;
 	rdfs:subClassOf biolink:Association , _:c14n1374 , _:c14n152 , _:c14n1792 , _:c14n234 , _:c14n2389 , _:c14n2617 , _:c14n485 , _:c14n487 , _:c14n691 ;
-	skos:definition "An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs." ;
+	skos:definition "An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs." ;
 	skos:inScheme biolink: .
 biolink:OrganismTaxonToOrganismTaxonAssociation a owl:Class ;
 	rdfs:label "organism taxon to organism taxon association" ;
@@ -4827,6 +4828,14 @@ biolink:genome_build a owl:DatatypeProperty ;
 	rdfs:subPropertyOf biolink:sequence_localization_attribute ;
 	skos:definition "The version of the genome on which a feature is located. For example, GRCh38 for Homo sapiens." ;
 	skos:inScheme biolink: .
+biolink:habitat_of a owl:ObjectProperty ;
+	rdfs:domain biolink:NamedThing ;
+	rdfs:label "habitat of" ;
+	rdfs:range biolink:OrganismTaxon ;
+	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
+	owl:inverseOf biolink:has_habitat ;
+	skos:definition "Relates a habitat, biome, or other environmental context to an organism taxon whose members occur in it." ;
+	skos:inScheme biolink: .
 biolink:has_active_component a owl:ObjectProperty ;
 	rdfs:domain biolink:CellularComponent ;
 	rdfs:label "has active component" ;
@@ -5073,6 +5082,16 @@ biolink:has_gene_product a owl:ObjectProperty ;
 	skos:exactMatch <http://purl.obolibrary.org/obo/NCIT_gene_encodes_gene_product> , RO:0002205 , WIKIDATA_PROPERTY:P688 ;
 	skos:inScheme biolink: ;
 	skos:narrowMatch <http://purl.obolibrary.org/obo/NCIT_R178> .
+biolink:has_habitat a owl:ObjectProperty ;
+	rdfs:domain biolink:OrganismTaxon ;
+	rdfs:label "has habitat" ;
+	rdfs:range biolink:NamedThing ;
+	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
+	skos:definition "Relates an organism taxon to a habitat, biome, or other environmental context in which members of the taxon occur: populations of the taxon possess adaptations (evolved naturally or via artificial selection) that permit them to exist and grow there." ;
+	skos:exactMatch RO:0002303 ;
+	skos:inScheme biolink: ;
+	skos:narrowMatch RO:0008509 ;
+	biolink:canonical_predicate true .
 biolink:has_increased_amount a owl:DatatypeProperty ;
 	rdfs:label "has increased amount" ;
 	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
@@ -5935,7 +5954,7 @@ biolink:located_in a owl:ObjectProperty ;
 	skos:definition "holds between a material entity and a material entity or site within which it is located (but of which it is not considered a part)" ;
 	skos:exactMatch FMA:has_location , RO:0001025 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch <http://identifiers.org/hmdb/at_cellular_location> , <http://identifiers.org/hmdb/at_tissue> , <http://identifiers.org/hmdb/in_biospecimen> , LOINC:has_imaging_focus , <http://purl.obolibrary.org/obo/BSPO_0000107> , <http://purl.obolibrary.org/obo/BSPO_0000108> , <http://purl.obolibrary.org/obo/BSPO_0000120> , <http://purl.obolibrary.org/obo/BSPO_0000121> , <http://purl.obolibrary.org/obo/BSPO_0000122> , <http://purl.obolibrary.org/obo/BSPO_0000123> , <http://purl.obolibrary.org/obo/BSPO_0000124> , <http://purl.obolibrary.org/obo/BSPO_0000125> , <http://purl.obolibrary.org/obo/BSPO_0000126> , <http://purl.obolibrary.org/obo/BSPO_0001100> , <http://purl.obolibrary.org/obo/BSPO_0001101> , <http://purl.obolibrary.org/obo/BSPO_0001107> , <http://purl.obolibrary.org/obo/BSPO_0015101> , <http://purl.obolibrary.org/obo/BSPO_0015102> , <http://purl.obolibrary.org/obo/BSPO_0015202> , FMA:has_location , GOREL:0001004 , <http://purl.obolibrary.org/obo/NCIT_R100> , <http://purl.obolibrary.org/obo/NCIT_R145> , <http://purl.obolibrary.org/obo/NCIT_R155> , <http://purl.obolibrary.org/obo/NCIT_R156> , <http://purl.obolibrary.org/obo/NCIT_R165> , <http://purl.obolibrary.org/obo/NCIT_R166> , <http://purl.obolibrary.org/obo/NCIT_R167> , <http://purl.obolibrary.org/obo/NCIT_R168> , <http://purl.obolibrary.org/obo/NCIT_R169> , <http://purl.obolibrary.org/obo/NCIT_R170> , <http://purl.obolibrary.org/obo/NCIT_R171> , <http://purl.obolibrary.org/obo/NCIT_R40> , RO:0002303 , <http://purl.obolibrary.org/obo/SNOMED_has_finding_site> , <http://purl.obolibrary.org/obo/SNOMED_has_indirect_procedure_site> , <http://purl.obolibrary.org/obo/SNOMED_has_inherent_location> , UBERON_CORE:in_central_side_of , UBERON_CORE:in_innermost_side_of , UBERON_CORE:in_outermost_side_of , EFO:0000784 ;
+	skos:narrowMatch <http://identifiers.org/hmdb/at_cellular_location> , <http://identifiers.org/hmdb/at_tissue> , <http://identifiers.org/hmdb/in_biospecimen> , LOINC:has_imaging_focus , <http://purl.obolibrary.org/obo/BSPO_0000107> , <http://purl.obolibrary.org/obo/BSPO_0000108> , <http://purl.obolibrary.org/obo/BSPO_0000120> , <http://purl.obolibrary.org/obo/BSPO_0000121> , <http://purl.obolibrary.org/obo/BSPO_0000122> , <http://purl.obolibrary.org/obo/BSPO_0000123> , <http://purl.obolibrary.org/obo/BSPO_0000124> , <http://purl.obolibrary.org/obo/BSPO_0000125> , <http://purl.obolibrary.org/obo/BSPO_0000126> , <http://purl.obolibrary.org/obo/BSPO_0001100> , <http://purl.obolibrary.org/obo/BSPO_0001101> , <http://purl.obolibrary.org/obo/BSPO_0001107> , <http://purl.obolibrary.org/obo/BSPO_0015101> , <http://purl.obolibrary.org/obo/BSPO_0015102> , <http://purl.obolibrary.org/obo/BSPO_0015202> , FMA:has_location , GOREL:0001004 , <http://purl.obolibrary.org/obo/NCIT_R100> , <http://purl.obolibrary.org/obo/NCIT_R145> , <http://purl.obolibrary.org/obo/NCIT_R155> , <http://purl.obolibrary.org/obo/NCIT_R156> , <http://purl.obolibrary.org/obo/NCIT_R165> , <http://purl.obolibrary.org/obo/NCIT_R166> , <http://purl.obolibrary.org/obo/NCIT_R167> , <http://purl.obolibrary.org/obo/NCIT_R168> , <http://purl.obolibrary.org/obo/NCIT_R169> , <http://purl.obolibrary.org/obo/NCIT_R170> , <http://purl.obolibrary.org/obo/NCIT_R171> , <http://purl.obolibrary.org/obo/NCIT_R40> , <http://purl.obolibrary.org/obo/SNOMED_has_finding_site> , <http://purl.obolibrary.org/obo/SNOMED_has_indirect_procedure_site> , <http://purl.obolibrary.org/obo/SNOMED_has_inherent_location> , UBERON_CORE:in_central_side_of , UBERON_CORE:in_innermost_side_of , UBERON_CORE:in_outermost_side_of , EFO:0000784 ;
 	biolink:canonical_predicate true .
 biolink:location_of a owl:ObjectProperty ;
 	rdfs:domain biolink:NamedThing ;

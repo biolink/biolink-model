@@ -4747,7 +4747,6 @@ slots:
       - NCIT:R170
       - NCIT:R166
       - NCIT:R168
-      - RO:0002303
       - SNOMED:has_finding_site
       - SNOMED:has_indirect_procedure_site
       - SNOMED:has_inherent_location
@@ -4774,6 +4773,35 @@ slots:
     narrow_mappings:
       - SNOMED:inherent_location_of
       - NCIT:Anatomic_Structure_Has_Location_Role
+
+  has habitat:
+    is_a: related to at instance level
+    description: >-
+      Relates an organism taxon to a habitat, biome, or other environmental
+      context in which members of the taxon occur: populations of the taxon
+      possess adaptations (evolved naturally or via artificial selection)
+      that permit them to exist and grow there.
+    domain: organism taxon
+    range: named thing
+    in_subset:
+      - translator_minimal
+    annotations:
+      canonical_predicate: true
+    exact_mappings:
+      - RO:0002303
+    narrow_mappings:
+      - RO:0008509
+
+  habitat of:
+    is_a: related to at instance level
+    description: >-
+      Relates a habitat, biome, or other environmental context to an
+      organism taxon whose members occur in it.
+    domain: named thing
+    range: organism taxon
+    in_subset:
+      - translator_minimal
+    inverse: has habitat
 
   disease has location:
     description: >-
@@ -8668,10 +8696,12 @@ classes:
       - SIO:010004  # Chemical entity
       - WIKIDATA:Q79529  # Chemical substance
       - STY:T103  # Chemical
+      - STY:T120  # Chemical Viewed Functionally
     broad_mappings:
       - STY:T167  # Substance, children include food, body substance, chemical.
     narrow_mappings:
       - WIKIDATA:Q43460564
+      - STY:T122  # (bmm, full name: Biomedical or Dental Material)
       - STY:T123  # (bacs, full name: Biologically Active Substance)
       - STY:T131  # (hops, full name: Hazardous or Poisonous Substance)
     in_subset:
@@ -9044,6 +9074,8 @@ classes:
       - WIKIDATA:Q2996394
     broad_mappings:
       - WIKIDATA:P682
+    narrow_mappings:
+      - STY:T045  # Genetic Function
     id_prefixes:
       - GO
       - REACT
@@ -9303,6 +9335,7 @@ classes:
     exact_mappings:
       - CHEBI:33290
       - FOODON:00002403
+      - STY:T168  # Food
     id_prefixes:
       - foodb.food
       - foodb.compound
@@ -9847,6 +9880,8 @@ classes:
       - UBERON:0010000
       - WIKIDATA:Q4936952
     narrow_mappings:
+       # UMLS Semantic Type "Fully Formed Anatomical Structure"
+      - STY:T021
        # UMLS Semantic Type "Body Part, Organ, or Organ Component"
       - STY:T023
        # UMLS Semantic Type "Tissue"
@@ -13978,11 +14013,14 @@ classes:
 
   organism taxon to environment association:
     description: >-
-      An abstract association between an organism taxon and an environmental
+      An association between an organism taxon and an environmental
       context (e.g., a habitat, biome, or ecological setting) in which the
       taxon occurs.
     is_a: association
-    abstract: true
+    defining_slots:
+      - subject
+      - predicate
+      - object
     slot_usage:
       subject:
         range: organism taxon
@@ -13994,6 +14032,7 @@ classes:
         description: >-
           the environment in which the organism occurs
       predicate:
+        subproperty_of: has habitat
         description: >-
           predicate describing the relationship between the taxon and the environment
 

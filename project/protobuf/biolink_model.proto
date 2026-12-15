@@ -16674,7 +16674,7 @@ message OrganismTaxon {
   // The taxonomic rank (e.g. species, genus, family, order, kingdom) assigned to an organism taxon.
   TaxonomicRank has_taxonomic_rank = 20;
 }
-// An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.
+// An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.
 message OrganismTaxonToEnvironmentAssociation {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
   string id = 1;

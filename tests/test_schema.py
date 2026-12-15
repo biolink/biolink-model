@@ -35,6 +35,24 @@ def test_processed_material_mapping_not_obsolete():
     assert "OBI:0000047" not in exact_mappings
 
 
+def test_umls_semantic_type_mappings():
+    # UMLS semantic types mapped to Biolink classes (see #1598, #1599, #1600, #1601, #1602)
+    schema = schema_dict()
+
+    chemical_entity = schema["classes"]["chemical entity"]
+    assert "STY:T120" in chemical_entity["exact_mappings"]  # Chemical Viewed Functionally
+    assert "STY:T122" in chemical_entity["narrow_mappings"]  # Biomedical or Dental Material
+
+    biological_process = schema["classes"]["biological process"]
+    assert "STY:T045" in biological_process["narrow_mappings"]  # Genetic Function
+
+    food = schema["classes"]["food"]
+    assert "STY:T168" in food["exact_mappings"]  # Food
+
+    gross_anatomical_structure = schema["classes"]["gross anatomical structure"]
+    assert "STY:T021" in gross_anatomical_structure["narrow_mappings"]  # Fully Formed Anatomical Structure
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
     schema = schema_dict()
@@ -230,6 +248,38 @@ def test_retrieval_source_is_an_embedded_annotation():
     association["sources"] = [source]
     association["retrieval_source_ids"] = [{"resource_id": "infores:example"}]
     assert validate(association, "association").results
+
+
+def test_organism_taxon_has_habitat():
+    schema = schema_view()
+
+    habitat = schema.get_slot("has habitat")
+    assert "related to at instance level" in schema.slot_ancestors("has habitat")
+    assert habitat.domain == "organism taxon"
+    assert habitat.range == "named thing"
+    assert habitat.annotations["canonical_predicate"].value
+    # grounded in RO; RO:0008509 'has roost' is a subproperty of RO:0002303
+    assert "RO:0002303" in habitat.exact_mappings
+    assert "RO:0008509" in habitat.narrow_mappings
+    # RO:0002303 moved here from located_in's narrow_mappings
+    assert "RO:0002303" not in schema.get_slot("located in").narrow_mappings
+
+    inverse = schema.get_slot("habitat of")
+    assert "related to at instance level" in schema.slot_ancestors("habitat of")
+    assert inverse.inverse == "has habitat"
+    assert inverse.domain == habitat.range
+    assert inverse.range == habitat.domain
+    assert "canonical_predicate" not in inverse.annotations
+
+    association = schema.get_class("organism taxon to environment association")
+    assert not association.abstract
+    assert set(association.defining_slots) == {"subject", "predicate", "object"}
+    assert schema.induced_slot("subject", association.name).range == habitat.domain
+    assert schema.induced_slot("object", association.name).range == habitat.range
+    assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
+    for environment in ("environmental feature", "geographic location"):
+        assert habitat.range in schema.class_ancestors(environment)
+
 
 def test_hazard_classification_qualifier():
     schema = schema_view()
