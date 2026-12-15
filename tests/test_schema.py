@@ -1,6 +1,22 @@
 from _schema_cache import schema_dict, schema_view, validate
 
 
+def test_combined_research_phases():
+    schema = schema_view()
+
+    for class_name, slot_name in (
+        ("entity to disease association", "max research phase"),
+        ("clinical trial", "clinical trial phase"),
+    ):
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        assert slots[slot_name].range == "ResearchPhaseEnum"
+
+    values = schema.get_enum("ResearchPhaseEnum").permissible_values
+    for phase in ("clinical_trial_phase_1_to_2", "clinical_trial_phase_2_to_3"):
+        assert values[phase].is_a == "clinical_trial_phase"
+        assert values[phase].description
+
+
 def test_ontology_class_description_uses_biolink_prefix():
     schema = schema_dict()
 
