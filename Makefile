@@ -130,7 +130,8 @@ gen-project: $(PYMODEL)
 	$(RUN) gen-owl --mergeimports --no-metaclasses --no-type-objects --add-root-classes --mixins-as-expressions src/biolink_model/schema/biolink_model.yaml > $(DEST)/owl/biolink_model.owl.ttl
 	cp biolink-model.yaml src/biolink_model/schema/biolink_model.yaml
 	cp attributes.yaml src/biolink_model/schema/attributes.yaml
-	cp project/prefixmap/*.json src/biolink_model/prefixmaps/
+	rm -f $(DEST)/prefixmap/biolink_model_prefix_map.json $(SRC)/biolink_model/prefixmaps/biolink_model_prefix_map.json
+	cp $(DEST)/prefixmap/biolink-model-prefix-map.json $(DEST)/prefixmap/preferred_prefixes_per_class.json $(SRC)/biolink_model/prefixmaps/
 	$(MAKE) id-prefixes
 
 tests:

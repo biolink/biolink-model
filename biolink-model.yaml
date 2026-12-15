@@ -2,11 +2,11 @@
 id: https://w3id.org/biolink/vocab/
 name: Biolink-Model
 description: Entity and association taxonomy and datamodel for life-sciences data
-license: https://creativecommons.org/publicdomain/zero/1.0/
+license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
-version: 4.4.6
+version: 4.5.0
 
 ## ------------
 ##
@@ -19,30 +19,31 @@ version: 4.4.6
 # which should ideally be repaired in one of the precedence lists.
 #
 # 1. The following 'prefixes:' delimited list has first precedence in resolution.
+# Prefer authoritative persistent namespaces; otherwise use Bioregistry for registered resources.
 #
 prefixes:
   AGRKB: 'https://www.alliancegenome.org/'
   apollo: 'https://github.com/GMOD/Apollo'
-  AspGD: 'http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid='
+  AspGD: 'https://bioregistry.io/aspgd.locus:'
   biolink: 'https://w3id.org/biolink/vocab/'
   bioschemas: 'https://bioschemas.org/'
   linkml: 'https://w3id.org/linkml/'
-  CAID: 'http://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/by_caid?caid='
+  CAID: 'https://bioregistry.io/clingen.allele:'
    # Placeholder: just points to GMOD Chado wiki
   CHADO: 'http://gmod.org/wiki/Chado/'
    # Placeholders: not sure how 'chembio'and CHEMBL.MECHANISM really resolve
-  ChemBank: 'http://chembank.broadinstitute.org/chemistry/viewMolecule.htm?cbid='
+  ChemBank: 'https://bioregistry.io/chembank:'
   CHEMBL.MECHANISM: 'https://www.ebi.ac.uk/chembl/mechanism/inspect/'
   CID: 'http://pubchem.ncbi.nlm.nih.gov/compound/'
-  CLINVAR: 'http://identifiers.org/clinvar'
+  CLINVAR: 'http://identifiers.org/clinvar/'
   COAR_RESOURCE: 'http://purl.org/coar/resource_type/'
   COG: 'https://www.ncbi.nlm.nih.gov/research/cog-project/'
   COB: 'http://purl.obolibrary.org/obo/COB_'
   ComplexPortal: 'https://www.ebi.ac.uk/complexportal/complex/'
   CPT: 'https://www.ama-assn.org/practice-management/cpt/'
-  CTD.CHEMICAL: 'http://ctdbase.org/detail.go?type=chem&acc='
-  CTD.DISEASE: 'http://ctdbase.org/detail.go?type=disease&db=MESH&acc='
-  CTD.GENE: 'http://ctdbase.org/detail.go?type=gene&acc='
+  CTD.CHEMICAL: 'https://bioregistry.io/ctd.chemical:'
+  CTD.DISEASE: 'https://bioregistry.io/ctd.disease:'
+  CTD.GENE: 'https://bioregistry.io/ctd.gene:'
   CTD: 'http://ctdbase.org/'
   DGIdb: 'https://www.dgidb.org/interaction_types'
   dcat: 'http://www.w3.org/ns/dcat#'
@@ -70,15 +71,16 @@ prefixes:
    # GOP: Gene Ontology Property (not really a GO term but an associated metadatum)
   GOP: 'http://purl.obolibrary.org/obo/go#'
   gpi: 'https://github.com/geneontology/go-annotation/blob/master/specs/gpad-gpi-2-0.md#'
-  GSID: 'https://scholar.google.com/citations?user='
+  GSID: 'https://bioregistry.io/google.scholar:'
   GTEx: 'https://www.gtexportal.org/home/gene/'
-  GTOPDB: 'https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId='
-  IUPHARobj: 'https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId='
+  GTOPDB: 'https://bioregistry.io/iuphar.ligand:'
+  IUPHARobj: 'https://bioregistry.io/iuphar.receptor:'
   gtpo: 'https://rdf.guidetopharmacology.org/ns/gtpo#'
-  HANCESTRO: 'http://www.ebi.ac.uk/ancestro/ancestro_'
+  HANCESTRO: 'http://purl.obolibrary.org/obo/HANCESTRO_'
   HCPCS: 'http://purl.bioontology.org/ontology/HCPCS/'
   HsapDv: 'http://purl.obolibrary.org/obo/HsapDv_'
   ICD10: 'https://icd.who.int/browse10/2016/en#/'
+  ICD10CM: 'https://bioregistry.io/icd10cm:'
   ICD9: 'http://translator.ncats.nih.gov/ICD9_'
   icd11: 'http://id.who.int/icd/entity/'
   icd11.foundation: 'http://id.who.int/icd/entity/'
@@ -89,34 +91,36 @@ prefixes:
   issn: 'https://portal.issn.org/resource/ISSN/'
   ncats.drug: 'https://drugs.ncats.io/drug/'
   KEGG.BRITE: 'https://bioregistry.io/kegg.brite:'
-  KEGG: 'http://www.kegg.jp/entry/'
-  KEGG.GENES: 'https://bioregistry.io/kegg.genes:bsu:'
+  KEGG: 'https://bioregistry.io/kegg:'
+  KEGG.GENES: 'https://bioregistry.io/kegg.genes:'
   KEGG.PATHWAY: 'https://bioregistry.io/kegg.pathway:'
-  KEGG.RCLASS: 'https://www.genome.jp/dbget-bin/www_bget?rc:'
+  KEGG.RCLASS: 'https://bioregistry.io/kegg.rclass:'
   LOINC: 'http://loinc.org/rdf/'
   MAXO: 'http://purl.obolibrary.org/obo/MAXO_'
   medgen: 'https://www.ncbi.nlm.nih.gov/medgen/'
-  metacyc.reaction: 'http://identifiers.org/metacyc.reaction:'
+  metacyc.reaction: 'https://bioregistry.io/metacyc.reaction:'
   METANETX.REACTION: 'https://www.metanetx.org/equa_info/'
   METPO: 'https://w3id.org/metpo/'
   MESH: 'http://id.nlm.nih.gov/mesh/'
   MI: 'http://purl.obolibrary.org/obo/MI_'
-  mirbase: 'http://identifiers.org/mirbase'
+  mirbase: 'https://bioregistry.io/mirbase:'
   mmmp.biomaps: 'https://bioregistry.io/mmmp.biomaps:'
   MmusDv: 'http://purl.obolibrary.org/obo/MMUSDV_'
   MSigDB: 'https://www.gsea-msigdb.org/gsea/msigdb/'
   NBO-PROPERTY: 'http://purl.obolibrary.org/obo/nbo#'
-  ncats.bioplanet: 'https://tripod.nih.gov/bioplanet/detail.jsp?pid='
-  NCBIGene: 'http://identifiers.org/ncbigene/'
+  ncats.bioplanet: 'https://bioregistry.io/ncats.bioplanet:'
+  NCBIGene: 'https://bioregistry.io/ncbigene:'
   NCIT-OBO: 'http://purl.obolibrary.org/obo/ncit#'
   NDDF: 'http://purl.bioontology.org/ontology/NDDF/'
-  NLMID: 'https://www.ncbi.nlm.nih.gov/nlmcatalog/?term='
+  NLMID: 'https://bioregistry.io/nlm:'
   OBAN: 'http://purl.org/oban/'
   OMIM.PS: 'https://www.omim.org/phenotypicSeries/'
   ORCID: 'https://orcid.org/'
   ORDO: 'http://www.orpha.net/ORDO/'
   os: 'https://github.com/cmungall/owlstar/blob/master/owlstar.ttl'
-  PANTHER.FAMILY: 'http://www.pantherdb.org/panther/family.do?clsAccession='
+  PANTHER.FAMILY: 'https://bioregistry.io/panther.family:'
+  # PathBank's view URL is for pathway IDs; source-local entity IDs may not resolve.
+  PathBank: 'https://pathbank.org/view/'
   PathWhiz: 'http://smpdb.ca/pathways/#'   #  See also https://smpdb.ca/pathwhiz/
   pav: 'http://purl.org/pav/'
   PHARMGKB.DRUG: 'https://www.pharmgkb.org/chemical/'
@@ -132,13 +136,14 @@ prefixes:
   ResearchID: 'https://publons.com/researcher/'
   RO: 'http://purl.obolibrary.org/obo/RO_'
   RXNORM: 'http://purl.bioontology.org/ontology/RXNORM/'
-  RXCUI: 'https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm='
+  RXCUI: 'https://bioregistry.io/rxnorm:'
   schema: 'http://schema.org/'
-  ScopusID: 'https://www.scopus.com/authid/detail.uri?authorId='
+  ScopusID: 'https://bioregistry.io/scopus:'
   SEED.REACTION: 'https://modelseed.org/biochem/reactions/'
   SEMMEDDB: 'https://skr3.nlm.nih.gov/SemMedDB'
   SIO: 'http://semanticscience.org/resource/SIO_'
   SNOMEDCT: 'http://snomed.info/id/'
+  # NCBI SPDI is distinct from Bioregistry's SPDI alias for UniProt disease.
   SPDI: 'https://api.ncbi.nlm.nih.gov/variation/v0/spdi/'
   UBERGRAPH: 'http://translator.renci.org/ubergraph-axioms.ofn#'
   UBERON_CORE: 'http://purl.obolibrary.org/obo/uberon/core#'
@@ -161,7 +166,7 @@ prefixes:
   WIKIDATA_PROPERTY: 'https://www.wikidata.org/prop/'
   wgs: 'http://www.w3.org/2003/01/geo/wgs84_pos'
   XPO: 'http://purl.obolibrary.org/obo/XPO_'   #  Xenopus Phenotype Ontology
-  Xenbase: 'http://www.xenbase.org/gene/showgene.do?method=display&geneId='
+  Xenbase: 'https://bioregistry.io/xenbase:'
   PMC: 'http://europepmc.org/articles/PMC'
 
 default_prefix: biolink
@@ -832,6 +837,7 @@ slots:
         knowledge.
     multivalued: true
     range: retrieval source
+    inlined_as_list: true
     in_subset:
       - translator_minimal
 
@@ -1153,9 +1159,9 @@ slots:
   authors:
     is_a: node property
     description: >-
-      connects an publication to the list of authors who contributed to the publication.
-      This property should be a comma-delimited list of author names. It is recommended that an author's name
-      be formatted as "surname, firstname initial.".   Note that this property is a node annotation expressing
+      Connects a publication to the agents who contributed as authors. Each value is an agent identifier,
+      not an author name or a comma-delimited string of names. Record each author's name in the corresponding
+      agent's name property. Note that this property is a node annotation expressing
       the citation list of authorship which might typically otherwise be more completely documented in
       biolink:PublicationToProviderAssociation defined edges which point to full details about an author
       and possibly, some qualifiers which clarify the specific status of a given author in the publication.
@@ -2170,25 +2176,40 @@ slots:
     in_subset:
       - translator_minimal
 
+  hazard classification qualifier:
+    is_a: qualifier
+    description: >-
+      A qualifier that specifies the hazard classification assigned to a chemical substance based on
+      a standardized regulatory framework such as GHS, EPA, or another established classification system.
+    range: string
+    examples:
+      - value: GHS_acute_toxicity_category_4
+      - value: EPA_toxicity_category_III
+      - value: GHS_carcinogenicity_category_1B
+    notes:
+      - Used for standardized hazard classifications from regulatory frameworks.
+      - Common frameworks include GHS, EPA, IARC, and EU CLP.
+
   statistical significance qualifier:
     is_a: statement qualifier
     description: >-
-      A statement qualifier that categorizes an association's evidence by
-      statistical significance into coarse bands, as a categorical companion to
-      the numeric 'p value' and 'adjusted p value' slots. It applies only to
-      assessments derived from a quantitative significance statistic (raw p-value,
-      multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode
-      ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical
-      trial phases) that are not statistical-significance statements.
+      A statement qualifier that categorizes a source's significance judgment
+      about an association's evidence into coarse bands, as a categorical
+      companion to the numeric 'p value' and 'adjusted p value' slots. A
+      discipline- or industry-specific definition, including a domain expert's
+      judgment, governs band placement when provided by the source. Otherwise,
+      use the conventional alpha = 0.05 thresholds described in the enum. This
+      qualifier MUST NOT encode ordinal study-stage, evidence-tier, or
+      confidence-level labels (e.g. clinical trial phases) that are not
+      significance judgments.
     notes:
       - >-
-        Enforced via a class rule on `association`: this qualifier may only be set
-        when 'p value' or 'adjusted p value' is also populated (the numeric slots
-        remain authoritative).
+        For a statistically derived assessment, also populate 'p value' or
+        'adjusted p value' with the underlying statistic. Numeric values remain
+        authoritative whenever present.
       - >-
-        Bands use conventional defaults (alpha = 0.05); when a source's cutoffs
-        differ, place the value in the closest band and always also populate the
-        numeric slot(s).
+        Record the basis of a domain-specific judgment in the association's
+        description or provenance when available.
     examples:
       - value: very_strongly_significant
       - value: strongly_significant
@@ -2282,12 +2303,19 @@ slots:
   catalyst qualifier:
     is_a: association slot
     multivalued: true
-    range: macromolecular machine mixin
+    range: biological entity
     description: >-
       a qualifier that connects an association between two causally connected
       entities (for example, two chemical entities, or a chemical entity in
       that changes location) and the gene product, gene, or complex that
       enables or catalyzes the change.
+    comments:
+      - The range is biological entity to allow identifier (CURIE) values, but values
+        should be the catalyst of the change (a gene, gene product, or macromolecular
+        complex), not a disease, phenotype, or other biological entity.
+    examples:
+      - value: UniProtKB:P23141
+        description: liver carboxylesterase 1 (CES1)
 
   stage qualifier:
     description: >-
@@ -5110,7 +5138,7 @@ slots:
     description: >-
       holds between a process and a continuant, where the continuant is somehow involved in the process
     domain: biological process or activity
-    range: occurrent
+    range: named thing
     annotations:
       canonical_predicate: true
     in_subset:
@@ -5159,19 +5187,23 @@ slots:
 
   has substrate:
     description: >-
-      Holds between a biochemical reaction or catalytic process and a chemical entity that is
-      acted upon (consumed or transformed) by that reaction.
-    is_a: has participant
-    domain: chemical entity or gene or gene product
+      Holds between an entity such as an enzyme or transporter and a substrate that it acts on,
+      for example by transforming or transporting it. A gene may stand for its gene product.
+      For a process and its input, use has input instead.
+    is_a: related to at instance level
+    domain: named thing
     range: chemical entity or gene or gene product
     annotations:
       canonical_predicate: true
 
   is substrate of:
-    is_a: participates in
+    description: >-
+      Holds between a substrate and an entity such as an enzyme or transporter that acts on it.
+      A gene may stand for its gene product. For an input and its process, use is input of instead.
+    is_a: related to at instance level
     inverse: has substrate
     domain: chemical entity or gene or gene product
-    range: chemical entity or gene or gene product
+    range: named thing
 
   participates in:
     is_a: related to at instance level
@@ -5179,7 +5211,7 @@ slots:
       holds between a continuant and a process, where the continuant is somehow involved
       in the process
     range: biological process or activity
-    domain: occurrent
+    domain: named thing
     inverse: has participant
     in_subset:
       - translator_minimal
@@ -5257,7 +5289,7 @@ slots:
     is_a: participates in
     description: >-
       holds between a physical entity and a process, where the physical entity executes the process
-    domain: physical entity
+    domain: physical essence
     range: biological process or activity
     annotations:
       canonical_predicate: true
@@ -5271,7 +5303,7 @@ slots:
     description: >-
       holds between a process and a physical entity, where the physical entity executes the process
     domain: biological process or activity
-    range: physical entity
+    range: physical essence
     in_subset:
       - translator_minimal
     inverse: enables
@@ -6684,6 +6716,20 @@ slots:
       rather than expressing a statement of inequality (P<. 05), unless P<.
     range: float
 
+  p value adjustment type:
+    is_a: association slot
+    range: PValueAdjustmentTypeEnum
+    description: >-
+      The multiple-testing correction used to compute the companion
+      'adjusted p value'.
+    notes:
+      - >-
+        This slot should only be populated when 'adjusted p value' is also
+        populated. Enforced via a class rule on `association`.
+    examples:
+      - value: benjamini_hochberg
+      - value: bonferroni
+
   bonferonni adjusted p value:
     is_a: adjusted p value
     description: >-
@@ -7415,6 +7461,66 @@ classes:
       - MESH
       - UMLS
       - KEGG.BRITE  ## br/ko number
+      - AISM
+      - APO
+      - BFO
+      - BSPO
+      - CARO
+      - CHEBI
+      - CHMO
+      - CL
+      - CLAO
+      - COB
+      - COLAO
+      - DPO
+      - ECO
+      - ECTO
+      - EFO
+      - EMAPA
+      - ENVO
+      - FBbt
+      - FBcv
+      - FBdv
+      - FOODON
+      - FYPO
+      - GO
+      - HAO
+      - HP
+      - HsapDv
+      - IAO
+      - LEPAO
+      - MA
+      - MAXO
+      - MBA
+      - MI
+      - MmusDv
+      - MMO
+      - MONDO
+      - MP
+      - MRO
+      - NBO
+      - NCBITaxon
+      - NCIT
+      - OARCS
+      - OBA
+      - OBI
+      - PATO
+      - PCL
+      - PCO
+      - PECO
+      - PO
+      - PPO
+      - PR
+      - RO
+      - SO
+      - TO
+      - UBERON
+      - UO
+      - VBO
+      - WBbt
+      - WBls
+      - WBPhenotype
+      - ZFA
 
   annotation:
     description: >-
@@ -8201,7 +8307,7 @@ classes:
       - NCIT-OBO:C41203
 
   retrieval source:
-    is_a: information content entity
+    is_a: annotation
     description: >-
       Provides information about how a particular InformationResource
       served as a source from which knowledge expressed in an Edge, or
@@ -8235,8 +8341,6 @@ classes:
           in the Edge.
     examples:
       - object:
-          id: urn:uuid:id
-          category: biolink:RetrievalSource
           resource_id: infores:text-mining-provider-targeted
           resource_role: primary_knowledge_source
           upstream_resource_ids:
@@ -8627,6 +8731,8 @@ classes:
       - KEGG
       - COMPTOX
       - UMLS
+      - UniProtKB
+      - PathBank
 
   small molecule:
     is_a: molecular entity
@@ -8677,6 +8783,7 @@ classes:
       - KEGG
       - COMPTOX
       - UMLS
+      - PathBank
     in_subset:
       - model_organism_database
       - translator_minimal
@@ -8772,6 +8879,7 @@ classes:
       - foodb.compound
       - COMPTOX
       - UMLS
+      - PathBank
 
   regulatory region:
     aliases: ['regulatory element']
@@ -8942,6 +9050,7 @@ classes:
       - BIGG.REACTION
       - SEED.REACTION
       - METANETX.REACTION
+      - PathBank
 
   biological process:
     is_a: biological process or activity
@@ -8990,6 +9099,7 @@ classes:
       - PANTHER.PATHWAY
       - KEGG.PATHWAY
       - ncats.bioplanet
+      - PathBank
 
   physiological process:
     description: >-
@@ -9531,6 +9641,7 @@ classes:
       - icd11
       - icd11.foundation
       - ICD10
+      - ICD10CM
       - ICD9
       - KEGG.DISEASE  ## H number
       - HP
@@ -9656,6 +9767,7 @@ classes:
       - WBbt
       - FMA
       - PO
+      - BTO
     in_subset:
       - model_organism_database
 
@@ -9930,6 +10042,7 @@ classes:
       - CHEMBL.TARGET
       - ComplexPortal
       - IUPHARobj
+      - PathBank
     in_subset:
       - model_organism_database
 
@@ -10007,6 +10120,7 @@ classes:
       partial sequences of various kinds are included, even if they do not
       represent a physical molecule.
     mixins:
+      - physical essence
       - chemical entity or gene or gene product
       - chemical entity or protein or polypeptide
     id_prefixes:
@@ -10040,6 +10154,7 @@ classes:
       - NCIT
       - MESH
       - ncats.drug
+      - PathBank
     broad_mappings:
       - bioschemas:Protein
     exact_mappings:
@@ -10879,6 +10994,7 @@ classes:
       - retrieval source ids
       - p value
       - adjusted p value
+      - p value adjustment type
       - statistical significance qualifier
       - effect size
       - effect type
@@ -10893,6 +11009,7 @@ classes:
       - evidence count
       - semmed agreement count
       - association basis qualifier
+      - hazard classification qualifier
       - species context qualifier
     slot_usage:
       type:
@@ -10906,17 +11023,14 @@ classes:
         inlined: true
     rules:
       - description: >-
-          A statistical significance qualifier may only be set when at least one
-          numeric p-value slot (p value or adjusted p value) is also populated.
+          A p value adjustment type may only be set when the companion
+          adjusted p value is also populated.
         preconditions:
           slot_conditions:
-            statistical significance qualifier: {}
+            p value adjustment type: {}
         postconditions:
-          any_of:
-            - slot_conditions:
-                p value: {}
-            - slot_conditions:
-                adjusted p value: {}
+          slot_conditions:
+            adjusted p value: {}
       - description: >-
           An effect type may only be set when the companion effect size slot
           is also populated, because the effect type disambiguates the numeric
@@ -11472,6 +11586,17 @@ classes:
           this connects the derivation edge to the chemical entity that
           catalyzes the reaction that causes the subject chemical to
           transform into the object chemical.
+    examples:
+      - object:
+          subject: CHEBI:85973  # edoxaban
+          predicate: biolink:has_metabolite
+          object: UNII:9O1PTP64VA  # edoxaban metabolite M4
+          category: biolink:ChemicalEntityToChemicalDerivationAssociation
+          knowledge_level: knowledge_assertion
+          agent_type: manual_agent
+          publications: ["PMID:22936313"]
+          species_context_qualifier: NCBITaxon:9606
+          catalyst_qualifier: ["UniProtKB:P23141"]  # carboxylesterase 1 (CES1), the enzyme mediating this metabolism
 
   chemical entity to disease or phenotypic feature association:
     description: >-
@@ -11956,7 +12081,7 @@ classes:
           species_context_qualifier: NCBITaxon:9606
       - object:
           subject: UNII:5V9KLZ54CY  # Vinblastine
-          predicate: biolink:has_substrate
+          predicate: biolink:is_substrate_of
           object: NCBIGene:5244  # ABCB4
           category: biolink:ChemicalAffectsGeneAssociation
           knowledge_level: knowledge_assertion
@@ -12082,9 +12207,9 @@ classes:
           qualified_predicate: biolink:causes
           species_context_qualifier: NCBITaxon:9606
       - object:
-          subject: CHEBI:3172  # bretylium
+          subject: NCBIGene:6530  # SLC6A2
           predicate: biolink:has_substrate
-          object: NCBIGene:6530  # SLC6A2
+          object: CHEBI:3172  # bretylium
           category: biolink:GeneAffectsChemicalAssociation
           knowledge_level: knowledge_assertion
           agent_type: manual_agent
@@ -14422,6 +14547,55 @@ enums:
       carboxylation:
         is_a: molecular_modification
 
+  PValueAdjustmentTypeEnum:
+    description: >-
+      Methods used to adjust p-values for multiple testing, grouped by the
+      error rate controlled. The numeric result is stored in 'adjusted p value'.
+    permissible_values:
+      fwer:
+        description: >-
+          An adjustment controlling the family-wise error rate, the probability
+          of at least one false rejection in a family of tests.
+      bonferroni:
+        is_a: fwer
+        description: >-
+          The Bonferroni correction, which multiplies each p-value by the number
+          of tests, capped at one.
+      holm:
+        is_a: fwer
+        description: >-
+          The Holm step-down procedure for controlling the family-wise error rate.
+      hochberg:
+        is_a: fwer
+        description: >-
+          The Hochberg step-up procedure for controlling the family-wise error rate
+          under independence or suitable positive dependence.
+      sidak:
+        is_a: fwer
+        description: >-
+          The Sidak correction for controlling the family-wise error rate under
+          independence.
+      fdr:
+        description: >-
+          A false discovery rate adjustment, used when the specific method is
+          unspecified. The false discovery rate is the expected proportion of
+          false rejections among rejected hypotheses.
+      benjamini_hochberg:
+        is_a: fdr
+        description: >-
+          The Benjamini-Hochberg step-up procedure for controlling the false
+          discovery rate under independence or suitable positive dependence.
+      benjamini_yekutieli:
+        is_a: fdr
+        description: >-
+          The Benjamini-Yekutieli procedure for controlling the false discovery
+          rate under arbitrary dependence.
+      storey_qvalue:
+        is_a: fdr
+        description: >-
+          Storey's q-value procedure, which estimates the proportion of true
+          null hypotheses to estimate false discovery rates.
+
   EffectTypeEnum:
     description: >-
       An enumeration of statistical metrics and estimators used to quantify
@@ -14609,38 +14783,37 @@ enums:
 
   StatisticalSignificanceQualifierEnum:
     description: >-
-      An enumeration used as a qualifier to categorize the statistical significance
-      of an association's supporting evidence into coarse bands (e.g., very strongly
-      significant, strongly significant, significant, suggestive, not significant),
-      conventionally anchored to alpha = 0.05. The underlying numeric value lives in
-      the 'p value' and 'adjusted p value' slots, which remain authoritative.
+      An enumeration used as a qualifier to categorize a source's significance
+      judgment about an association's supporting evidence into coarse bands.
+      Source-specific discipline or industry definitions govern band placement
+      when available, including domain expert judgments. Otherwise, the bands
+      use the conventional alpha = 0.05 thresholds below. The 'p value' and
+      'adjusted p value' slots remain authoritative whenever populated.
     permissible_values:
       very_strongly_significant:
         description: >-
-          A significance band denoting that the association meets the most stringent
-          conventional threshold (significance statistic at or below 0.001), such that,
-          under the null hypothesis of no association, an effect at least this large would
-          be expected in no more than about one in a thousand comparable studies.
+          A significance band denoting the source's most stringent significance
+          judgment. By default, the significance statistic is at or below 0.001.
       strongly_significant:
         description: >-
-          A significance band denoting that the association meets a stringent conventional
-          threshold (significance statistic at or below 0.01).
+          A significance band denoting a stringent significance judgment. By
+          default, the significance statistic is at or below 0.01.
       significant:
         description: >-
-          A significance band denoting that the association meets the standard conventional
-          threshold (significance statistic at or below alpha = 0.05), such that, under the
-          null hypothesis, an effect at least this large would be expected in no more than
-          about one in twenty comparable studies.
+          A significance band denoting that the association meets the source's
+          standard for significance. By default, the significance statistic is
+          at or below alpha = 0.05.
       suggestive:
         description: >-
-          A significance band denoting a borderline result (significance statistic above
-          0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as
-          genetics) that is suggestive of, but does not conclusively support, an association.
+          A significance band denoting a borderline result that is suggestive of,
+          but does not conclusively support, an association. By default, the
+          significance statistic is above 0.05 but at or below roughly 0.10;
+          some fields, such as genetics, extend this to 0.20.
       not_significant:
         description: >-
-          A significance band denoting that the association does not meet the conventional
-          threshold (significance statistic above 0.05), such that there is insufficient
-          evidence to rule out the null hypothesis of no association.
+          A significance band denoting that the association does not meet the
+          source's standard for significance. By default, the significance
+          statistic is above 0.05.
 
   CausalMechanismQualifierEnum:
     description: >-
@@ -14914,6 +15087,8 @@ enums:
         description: >-
           A covalent binding mechanism in which an effector induces cross-linking of target proteins or nucleic acids - covalently joining them
           into a rigid structure.
+        close_mappings:
+          - CHEMBL.MECHANISM:cross_linking_agent
       transglutamination:
         is_a: covalent_binding
         description: >-
@@ -14966,6 +15141,8 @@ enums:
         is_a: modulation
         description: >-
           A modulation mechanism in which an effector binds to a metal ion target, reducing its availability/reactivity for further interactions.
+        close_mappings:
+          - CHEMBL.MECHANISM:chelating_agent
       release:
         is_a: modulation
         description: >-
@@ -14977,6 +15154,13 @@ enums:
         description: >-
           A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for
           further interactions.
+      sequestering:
+        is_a: modulation
+        description: >-
+          A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for
+          further interactions.
+        close_mappings:
+          - CHEMBL.MECHANISM:sequestering_agent
       oxidoreduction:
         is_a: modulation
         description: >-
@@ -14986,11 +15170,15 @@ enums:
         description: >-
           A modulation mechanism in which a protein from an exogenous source acts as a substitute or supplement for a specific protein which is
           absent or has reduced function in an affected target/subject.
+        close_mappings:
+          - CHEMBL.MECHANISM:exogenous_protein
       exogenous_gene:
         is_a: modulation
         description: >-
           A modulation mechanism in which a nucleic acid from an exogenous source acts as a substitute or supplement for a specific gene which
           is absent or has reduced function in an affected target/subject.
+        close_mappings:
+          - CHEMBL.MECHANISM:exogenous_gene
       transcriptional_regulation:
         is_a: modulation
         description: >-
@@ -15076,6 +15264,8 @@ enums:
         is_a: molecular_modification
         description: >-
           A molecular modification mechanism in which an effector modifies a target substrate via an oxidation reaction.
+        close_mappings:
+          - CHEMBL.MECHANISM:oxidative_enzyme
       acetylation:
         is_a: molecular_modification
       deacetylation:

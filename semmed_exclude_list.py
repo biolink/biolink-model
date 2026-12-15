@@ -4,7 +4,7 @@
 #
 # id: https://w3id.org/biolink/biolink-model
 # description: Model that represents a semmed exclude list object
-# license: https://creativecommons.org/publicdomain/zero/1.0/
+# license: https://www.apache.org/licenses/LICENSE-2.0
 
 import dataclasses
 import re

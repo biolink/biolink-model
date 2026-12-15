@@ -2,12 +2,12 @@
   "name": "Biolink-Model",
   "description": "Entity and association taxonomy and datamodel for life-sciences data",
   "id": "https://w3id.org/biolink/vocab/",
-  "version": "4.4.6",
+  "version": "4.5.0",
   "imports": [
     "linkml:types",
     "attributes"
   ],
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "prefixes": [
     {
       "prefix_prefix": "AGRKB",
@@ -19,7 +19,7 @@
     },
     {
       "prefix_prefix": "AspGD",
-      "prefix_reference": "http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid="
+      "prefix_reference": "https://bioregistry.io/aspgd.locus:"
     },
     {
       "prefix_prefix": "biolink",
@@ -35,7 +35,7 @@
     },
     {
       "prefix_prefix": "CAID",
-      "prefix_reference": "http://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/by_caid?caid="
+      "prefix_reference": "https://bioregistry.io/clingen.allele:"
     },
     {
       "prefix_prefix": "CHADO",
@@ -43,7 +43,7 @@
     },
     {
       "prefix_prefix": "ChemBank",
-      "prefix_reference": "http://chembank.broadinstitute.org/chemistry/viewMolecule.htm?cbid="
+      "prefix_reference": "https://bioregistry.io/chembank:"
     },
     {
       "prefix_prefix": "CHEMBL.MECHANISM",
@@ -55,7 +55,7 @@
     },
     {
       "prefix_prefix": "CLINVAR",
-      "prefix_reference": "http://identifiers.org/clinvar"
+      "prefix_reference": "http://identifiers.org/clinvar/"
     },
     {
       "prefix_prefix": "COAR_RESOURCE",
@@ -79,15 +79,15 @@
     },
     {
       "prefix_prefix": "CTD.CHEMICAL",
-      "prefix_reference": "http://ctdbase.org/detail.go?type=chem&acc="
+      "prefix_reference": "https://bioregistry.io/ctd.chemical:"
     },
     {
       "prefix_prefix": "CTD.DISEASE",
-      "prefix_reference": "http://ctdbase.org/detail.go?type=disease&db=MESH&acc="
+      "prefix_reference": "https://bioregistry.io/ctd.disease:"
     },
     {
       "prefix_prefix": "CTD.GENE",
-      "prefix_reference": "http://ctdbase.org/detail.go?type=gene&acc="
+      "prefix_reference": "https://bioregistry.io/ctd.gene:"
     },
     {
       "prefix_prefix": "CTD",
@@ -195,7 +195,7 @@
     },
     {
       "prefix_prefix": "GSID",
-      "prefix_reference": "https://scholar.google.com/citations?user="
+      "prefix_reference": "https://bioregistry.io/google.scholar:"
     },
     {
       "prefix_prefix": "GTEx",
@@ -203,11 +203,11 @@
     },
     {
       "prefix_prefix": "GTOPDB",
-      "prefix_reference": "https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId="
+      "prefix_reference": "https://bioregistry.io/iuphar.ligand:"
     },
     {
       "prefix_prefix": "IUPHARobj",
-      "prefix_reference": "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId="
+      "prefix_reference": "https://bioregistry.io/iuphar.receptor:"
     },
     {
       "prefix_prefix": "gtpo",
@@ -215,7 +215,7 @@
     },
     {
       "prefix_prefix": "HANCESTRO",
-      "prefix_reference": "http://www.ebi.ac.uk/ancestro/ancestro_"
+      "prefix_reference": "http://purl.obolibrary.org/obo/HANCESTRO_"
     },
     {
       "prefix_prefix": "HCPCS",
@@ -228,6 +228,10 @@
     {
       "prefix_prefix": "ICD10",
       "prefix_reference": "https://icd.who.int/browse10/2016/en#/"
+    },
+    {
+      "prefix_prefix": "ICD10CM",
+      "prefix_reference": "https://bioregistry.io/icd10cm:"
     },
     {
       "prefix_prefix": "ICD9",
@@ -271,11 +275,11 @@
     },
     {
       "prefix_prefix": "KEGG",
-      "prefix_reference": "http://www.kegg.jp/entry/"
+      "prefix_reference": "https://bioregistry.io/kegg:"
     },
     {
       "prefix_prefix": "KEGG.GENES",
-      "prefix_reference": "https://bioregistry.io/kegg.genes:bsu:"
+      "prefix_reference": "https://bioregistry.io/kegg.genes:"
     },
     {
       "prefix_prefix": "KEGG.PATHWAY",
@@ -283,7 +287,7 @@
     },
     {
       "prefix_prefix": "KEGG.RCLASS",
-      "prefix_reference": "https://www.genome.jp/dbget-bin/www_bget?rc:"
+      "prefix_reference": "https://bioregistry.io/kegg.rclass:"
     },
     {
       "prefix_prefix": "LOINC",
@@ -299,7 +303,7 @@
     },
     {
       "prefix_prefix": "metacyc.reaction",
-      "prefix_reference": "http://identifiers.org/metacyc.reaction:"
+      "prefix_reference": "https://bioregistry.io/metacyc.reaction:"
     },
     {
       "prefix_prefix": "METANETX.REACTION",
@@ -319,7 +323,7 @@
     },
     {
       "prefix_prefix": "mirbase",
-      "prefix_reference": "http://identifiers.org/mirbase"
+      "prefix_reference": "https://bioregistry.io/mirbase:"
     },
     {
       "prefix_prefix": "mmmp.biomaps",
@@ -339,11 +343,11 @@
     },
     {
       "prefix_prefix": "ncats.bioplanet",
-      "prefix_reference": "https://tripod.nih.gov/bioplanet/detail.jsp?pid="
+      "prefix_reference": "https://bioregistry.io/ncats.bioplanet:"
     },
     {
       "prefix_prefix": "NCBIGene",
-      "prefix_reference": "http://identifiers.org/ncbigene/"
+      "prefix_reference": "https://bioregistry.io/ncbigene:"
     },
     {
       "prefix_prefix": "NCIT-OBO",
@@ -355,7 +359,7 @@
     },
     {
       "prefix_prefix": "NLMID",
-      "prefix_reference": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term="
+      "prefix_reference": "https://bioregistry.io/nlm:"
     },
     {
       "prefix_prefix": "OBAN",
@@ -379,7 +383,11 @@
     },
     {
       "prefix_prefix": "PANTHER.FAMILY",
-      "prefix_reference": "http://www.pantherdb.org/panther/family.do?clsAccession="
+      "prefix_reference": "https://bioregistry.io/panther.family:"
+    },
+    {
+      "prefix_prefix": "PathBank",
+      "prefix_reference": "https://pathbank.org/view/"
     },
     {
       "prefix_prefix": "PathWhiz",
@@ -443,7 +451,7 @@
     },
     {
       "prefix_prefix": "RXCUI",
-      "prefix_reference": "https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm="
+      "prefix_reference": "https://bioregistry.io/rxnorm:"
     },
     {
       "prefix_prefix": "schema",
@@ -451,7 +459,7 @@
     },
     {
       "prefix_prefix": "ScopusID",
-      "prefix_reference": "https://www.scopus.com/authid/detail.uri?authorId="
+      "prefix_reference": "https://bioregistry.io/scopus:"
     },
     {
       "prefix_prefix": "SEED.REACTION",
@@ -551,7 +559,7 @@
     },
     {
       "prefix_prefix": "Xenbase",
-      "prefix_reference": "http://www.xenbase.org/gene/showgene.do?method=display&geneId="
+      "prefix_reference": "https://bioregistry.io/xenbase:"
     },
     {
       "prefix_prefix": "PMC",
@@ -1753,6 +1761,57 @@
       ]
     },
     {
+      "name": "PValueAdjustmentTypeEnum",
+      "definition_uri": "https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum",
+      "description": "Methods used to adjust p-values for multiple testing, grouped by the error rate controlled. The numeric result is stored in 'adjusted p value'.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "permissible_values": [
+        {
+          "text": "fwer",
+          "description": "An adjustment controlling the family-wise error rate, the probability of at least one false rejection in a family of tests."
+        },
+        {
+          "text": "bonferroni",
+          "description": "The Bonferroni correction, which multiplies each p-value by the number of tests, capped at one.",
+          "is_a": "fwer"
+        },
+        {
+          "text": "holm",
+          "description": "The Holm step-down procedure for controlling the family-wise error rate.",
+          "is_a": "fwer"
+        },
+        {
+          "text": "hochberg",
+          "description": "The Hochberg step-up procedure for controlling the family-wise error rate under independence or suitable positive dependence.",
+          "is_a": "fwer"
+        },
+        {
+          "text": "sidak",
+          "description": "The Sidak correction for controlling the family-wise error rate under independence.",
+          "is_a": "fwer"
+        },
+        {
+          "text": "fdr",
+          "description": "A false discovery rate adjustment, used when the specific method is unspecified. The false discovery rate is the expected proportion of false rejections among rejected hypotheses."
+        },
+        {
+          "text": "benjamini_hochberg",
+          "description": "The Benjamini-Hochberg step-up procedure for controlling the false discovery rate under independence or suitable positive dependence.",
+          "is_a": "fdr"
+        },
+        {
+          "text": "benjamini_yekutieli",
+          "description": "The Benjamini-Yekutieli procedure for controlling the false discovery rate under arbitrary dependence.",
+          "is_a": "fdr"
+        },
+        {
+          "text": "storey_qvalue",
+          "description": "Storey's q-value procedure, which estimates the proportion of true null hypotheses to estimate false discovery rates.",
+          "is_a": "fdr"
+        }
+      ]
+    },
+    {
       "name": "EffectTypeEnum",
       "definition_uri": "https://w3id.org/biolink/vocab/EffectTypeEnum",
       "description": "An enumeration of statistical metrics and estimators used to quantify the magnitude and direction of an effect or association between the subject and object of an edge. The numeric result is stored in the companion 'effect size' slot.",
@@ -1937,28 +1996,28 @@
     {
       "name": "StatisticalSignificanceQualifierEnum",
       "definition_uri": "https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum",
-      "description": "An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.",
+      "description": "An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "permissible_values": [
         {
           "text": "very_strongly_significant",
-          "description": "A significance band denoting that the association meets the most stringent conventional threshold (significance statistic at or below 0.001), such that, under the null hypothesis of no association, an effect at least this large would be expected in no more than about one in a thousand comparable studies."
+          "description": "A significance band denoting the source's most stringent significance judgment. By default, the significance statistic is at or below 0.001."
         },
         {
           "text": "strongly_significant",
-          "description": "A significance band denoting that the association meets a stringent conventional threshold (significance statistic at or below 0.01)."
+          "description": "A significance band denoting a stringent significance judgment. By default, the significance statistic is at or below 0.01."
         },
         {
           "text": "significant",
-          "description": "A significance band denoting that the association meets the standard conventional threshold (significance statistic at or below alpha = 0.05), such that, under the null hypothesis, an effect at least this large would be expected in no more than about one in twenty comparable studies."
+          "description": "A significance band denoting that the association meets the source's standard for significance. By default, the significance statistic is at or below alpha = 0.05."
         },
         {
           "text": "suggestive",
-          "description": "A significance band denoting a borderline result (significance statistic above 0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as genetics) that is suggestive of, but does not conclusively support, an association."
+          "description": "A significance band denoting a borderline result that is suggestive of, but does not conclusively support, an association. By default, the significance statistic is above 0.05 but at or below roughly 0.10; some fields, such as genetics, extend this to 0.20."
         },
         {
           "text": "not_significant",
-          "description": "A significance band denoting that the association does not meet the conventional threshold (significance statistic above 0.05), such that there is insufficient evidence to rule out the null hypothesis of no association."
+          "description": "A significance band denoting that the association does not meet the source's standard for significance. By default, the significance statistic is above 0.05."
         }
       ]
     },
@@ -2240,7 +2299,10 @@
         {
           "text": "crosslinking",
           "description": "A covalent binding mechanism in which an effector induces cross-linking of target proteins or nucleic acids - covalently joining them into a rigid structure.",
-          "is_a": "covalent_binding"
+          "is_a": "covalent_binding",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:cross_linking_agent"
+          ]
         },
         {
           "text": "transglutamination",
@@ -2303,7 +2365,10 @@
         {
           "text": "chelation",
           "description": "A modulation mechanism in which an effector binds to a metal ion target, reducing its availability/reactivity for further interactions.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:chelating_agent"
+          ]
         },
         {
           "text": "release",
@@ -2319,6 +2384,14 @@
           "is_a": "modulation"
         },
         {
+          "text": "sequestering",
+          "description": "A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.",
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:sequestering_agent"
+          ]
+        },
+        {
           "text": "oxidoreduction",
           "description": "A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.",
           "is_a": "modulation"
@@ -2326,12 +2399,18 @@
         {
           "text": "exogenous_protein",
           "description": "A modulation mechanism in which a protein from an exogenous source acts as a substitute or supplement for a specific protein which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_protein"
+          ]
         },
         {
           "text": "exogenous_gene",
           "description": "A modulation mechanism in which a nucleic acid from an exogenous source acts as a substitute or supplement for a specific gene which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_gene"
+          ]
         },
         {
           "text": "transcriptional_regulation",
@@ -2452,7 +2531,10 @@
         {
           "text": "oxidation",
           "description": "A molecular modification mechanism in which an effector modifies a target substrate via an oxidation reaction.",
-          "is_a": "molecular_modification"
+          "is_a": "molecular_modification",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:oxidative_enzyme"
+          ]
         },
         {
           "text": "acetylation",
@@ -3000,7 +3082,7 @@
         "https://www.ama-assn.org/practice-management/cpt/has_possibly_included_panel_element",
         "http://identifiers.org/drugbank/category",
         "http://www.ebi.ac.uk/efo/EFO_is_executed_in",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0301",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0301",
         "http://loinc.org/rdf/has_action_guidance",
         "http://loinc.org/rdf/has_adjustment",
         "http://loinc.org/rdf/has_aggregation_view",
@@ -3029,7 +3111,7 @@
         "http://purl.obolibrary.org/obo/NCIT_role_has_domain",
         "http://purl.obolibrary.org/obo/NCIT_role_has_range",
         "http://purl.obolibrary.org/obo/INO_0000154",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0308",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0308",
         "http://www.orpha.net/ORDO/Orphanet_C016",
         "http://www.orpha.net/ORDO/Orphanet_C017",
         "http://purl.obolibrary.org/obo/RO_0000053",
@@ -3505,7 +3587,7 @@
         "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#Alias",
         "https://www.alliancegenome.org/synonyms",
         "https://github.com/geneontology/go-annotation/blob/master/specs/gpad-gpi-2-0.md#DB_Object_Synonyms",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0330",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0330",
         "http://purl.obolibrary.org/obo/IAO_0000136",
         "http://purl.bioontology.org/ontology/RXNORM/has_tradename"
       ],
@@ -3781,6 +3863,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -4395,7 +4479,7 @@
     {
       "name": "authors",
       "definition_uri": "https://w3id.org/biolink/vocab/authors",
-      "description": "connects an publication to the list of authors who contributed to the publication. This property should be a comma-delimited list of author names. It is recommended that an author's name be formatted as \"surname, firstname initial.\".   Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.",
+      "description": "Connects a publication to the agents who contributed as authors. Each value is an agent identifier, not an author name or a comma-delimited string of names. Record each author's name in the corresponding agent's name property. Note that this property is a node annotation expressing the citation list of authorship which might typically otherwise be more completely documented in biolink:PublicationToProviderAssociation defined edges which point to full details about an author and possibly, some qualifiers which clarify the specific status of a given author in the publication.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "node_property",
       "domain": "Publication",
@@ -6506,12 +6590,45 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "hazard_classification_qualifier",
+      "definition_uri": "https://w3id.org/biolink/vocab/hazard_classification_qualifier",
+      "description": "A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system.",
+      "notes": [
+        "Used for standardized hazard classifications from regulatory frameworks.",
+        "Common frameworks include GHS, EPA, IARC, and EU CLP."
+      ],
+      "examples": [
+        {
+          "value": "GHS_acute_toxicity_category_4",
+          "@type": "Example"
+        },
+        {
+          "value": "EPA_toxicity_category_III",
+          "@type": "Example"
+        },
+        {
+          "value": "GHS_carcinogenicity_category_1B",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "qualifier",
+      "domain": "Association",
+      "slot_uri": "https://w3id.org/biolink/vocab/hazard_classification_qualifier",
+      "owner": "Association",
+      "domain_of": [
+        "Association"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "statistical_significance_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/statistical_significance_qualifier",
-      "description": "A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.",
+      "description": "A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.",
       "notes": [
-        "Enforced via a class rule on `association`: this qualifier may only be set when 'p value' or 'adjusted p value' is also populated (the numeric slots remain authoritative).",
-        "Bands use conventional defaults (alpha = 0.05); when a source's cutoffs differ, place the value in the closest band and always also populate the numeric slot(s)."
+        "For a statistically derived assessment, also populate 'p value' or 'adjusted p value' with the underlying statistic. Numeric values remain authoritative whenever present.",
+        "Record the basis of a domain-specific judgment in the association's description or provenance when available."
       ],
       "examples": [
         {
@@ -6705,6 +6822,16 @@
       "name": "catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "a qualifier that connects an association between two causally connected entities (for example, two chemical entities, or a chemical entity in that changes location) and the gene product, gene, or complex that enables or catalyzes the change.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "association_slot",
       "domain": "Association",
@@ -6713,10 +6840,8 @@
       "domain_of": [
         "ChemicalEntityToChemicalDerivationAssociation"
       ],
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11534,10 +11659,8 @@
       "inherited": true,
       "owner": "has_participant",
       "inverse": "participates_in",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11556,7 +11679,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/catalyzes",
       "inherited": true,
       "owner": "catalyzes",
@@ -11575,10 +11698,8 @@
       "inherited": true,
       "owner": "has_catalyst",
       "inverse": "catalyzes",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11591,10 +11712,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction.",
+      "description": "Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "has_participant",
-      "domain": "ChemicalEntityOrGeneOrGeneProduct",
+      "is_a": "related_to_at_instance_level",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/has_substrate",
       "inherited": true,
       "owner": "has_substrate",
@@ -11608,17 +11729,16 @@
     {
       "name": "is_substrate_of",
       "definition_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
+      "description": "Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "participates_in",
+      "is_a": "related_to_at_instance_level",
       "domain": "ChemicalEntityOrGeneOrGeneProduct",
       "slot_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
       "inherited": true,
       "owner": "is_substrate_of",
       "inverse": "has_substrate",
-      "range": "ChemicalEntityOrGeneOrGeneProduct",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11648,7 +11768,7 @@
         "http://purl.obolibrary.org/obo/SNOMED_has_direct_device"
       ],
       "is_a": "related_to_at_instance_level",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/participates_in",
       "inherited": true,
       "owner": "participates_in",
@@ -11779,7 +11899,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "PhysicalEntity",
+      "domain": "PhysicalEssence",
       "slot_uri": "https://w3id.org/biolink/vocab/enables",
       "inherited": true,
       "owner": "enables",
@@ -11815,8 +11935,10 @@
         "BiologicalProcessOrActivity"
       ],
       "inverse": "enables",
-      "range": "PhysicalEntity",
+      "range": "PhysicalEssence",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -14648,6 +14770,34 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "p_value_adjustment_type",
+      "definition_uri": "https://w3id.org/biolink/vocab/p_value_adjustment_type",
+      "description": "The multiple-testing correction used to compute the companion 'adjusted p value'.",
+      "notes": [
+        "This slot should only be populated when 'adjusted p value' is also populated. Enforced via a class rule on `association`."
+      ],
+      "examples": [
+        {
+          "value": "benjamini_hochberg",
+          "@type": "Example"
+        },
+        {
+          "value": "bonferroni",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "association_slot",
+      "domain": "Association",
+      "slot_uri": "https://w3id.org/biolink/vocab/p_value_adjustment_type",
+      "owner": "Association",
+      "domain_of": [
+        "Association"
+      ],
+      "range": "PValueAdjustmentTypeEnum",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "bonferonni_adjusted_p_value",
       "definition_uri": "https://w3id.org/biolink/vocab/bonferonni_adjusted_p_value",
       "description": "The Bonferroni correction is an adjustment made to P values when several dependent or independent statistical tests are being performed simultaneously on a single data set. To perform a Bonferroni correction, divide the critical P value (\u03b1) by the number of comparisons being made.  P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.",
@@ -15194,6 +15344,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -16825,7 +16977,7 @@
         "https://www.ama-assn.org/practice-management/cpt/has_possibly_included_panel_element",
         "http://identifiers.org/drugbank/category",
         "http://www.ebi.ac.uk/efo/EFO_is_executed_in",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0301",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0301",
         "http://loinc.org/rdf/has_action_guidance",
         "http://loinc.org/rdf/has_adjustment",
         "http://loinc.org/rdf/has_aggregation_view",
@@ -16854,7 +17006,7 @@
         "http://purl.obolibrary.org/obo/NCIT_role_has_domain",
         "http://purl.obolibrary.org/obo/NCIT_role_has_range",
         "http://purl.obolibrary.org/obo/INO_0000154",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0308",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0308",
         "http://www.orpha.net/ORDO/Orphanet_C016",
         "http://www.orpha.net/ORDO/Orphanet_C017",
         "http://purl.obolibrary.org/obo/RO_0000053",
@@ -17073,7 +17225,7 @@
         "https://www.ama-assn.org/practice-management/cpt/has_possibly_included_panel_element",
         "http://identifiers.org/drugbank/category",
         "http://www.ebi.ac.uk/efo/EFO_is_executed_in",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0301",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0301",
         "http://loinc.org/rdf/has_action_guidance",
         "http://loinc.org/rdf/has_adjustment",
         "http://loinc.org/rdf/has_aggregation_view",
@@ -17102,7 +17254,7 @@
         "http://purl.obolibrary.org/obo/NCIT_role_has_domain",
         "http://purl.obolibrary.org/obo/NCIT_role_has_range",
         "http://purl.obolibrary.org/obo/INO_0000154",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0308",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0308",
         "http://www.orpha.net/ORDO/Orphanet_C016",
         "http://www.orpha.net/ORDO/Orphanet_C017",
         "http://purl.obolibrary.org/obo/RO_0000053",
@@ -17204,7 +17356,7 @@
         "https://www.ama-assn.org/practice-management/cpt/has_possibly_included_panel_element",
         "http://identifiers.org/drugbank/category",
         "http://www.ebi.ac.uk/efo/EFO_is_executed_in",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0301",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0301",
         "http://loinc.org/rdf/has_action_guidance",
         "http://loinc.org/rdf/has_adjustment",
         "http://loinc.org/rdf/has_aggregation_view",
@@ -17233,7 +17385,7 @@
         "http://purl.obolibrary.org/obo/NCIT_role_has_domain",
         "http://purl.obolibrary.org/obo/NCIT_role_has_range",
         "http://purl.obolibrary.org/obo/INO_0000154",
-        "http://www.ebi.ac.uk/ancestro/ancestro_0308",
+        "http://purl.obolibrary.org/obo/HANCESTRO_0308",
         "http://www.orpha.net/ORDO/Orphanet_C016",
         "http://www.orpha.net/ORDO/Orphanet_C017",
         "http://purl.obolibrary.org/obo/RO_0000053",
@@ -19443,6 +19595,16 @@
       "name": "chemical_entity_to_chemical_derivation_association_catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "this connects the derivation edge to the chemical entity that catalyzes the reaction that causes the subject chemical to transform into the object chemical.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "catalyst_qualifier",
       "domain": "ChemicalEntityToChemicalDerivationAssociation",
@@ -19454,10 +19616,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "catalyst qualifier",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -28963,7 +29123,67 @@
       "id_prefixes": [
         "MESH",
         "UMLS",
-        "KEGG.BRITE"
+        "KEGG.BRITE",
+        "AISM",
+        "APO",
+        "BFO",
+        "BSPO",
+        "CARO",
+        "CHEBI",
+        "CHMO",
+        "CL",
+        "CLAO",
+        "COB",
+        "COLAO",
+        "DPO",
+        "ECO",
+        "ECTO",
+        "EFO",
+        "EMAPA",
+        "ENVO",
+        "FBbt",
+        "FBcv",
+        "FBdv",
+        "FOODON",
+        "FYPO",
+        "GO",
+        "HAO",
+        "HP",
+        "HsapDv",
+        "IAO",
+        "LEPAO",
+        "MA",
+        "MAXO",
+        "MBA",
+        "MI",
+        "MmusDv",
+        "MMO",
+        "MONDO",
+        "MP",
+        "MRO",
+        "NBO",
+        "NCBITaxon",
+        "NCIT",
+        "OARCS",
+        "OBA",
+        "OBI",
+        "PATO",
+        "PCL",
+        "PCO",
+        "PECO",
+        "PO",
+        "PPO",
+        "PR",
+        "RO",
+        "SO",
+        "TO",
+        "UBERON",
+        "UO",
+        "VBO",
+        "WBbt",
+        "WBls",
+        "WBPhenotype",
+        "ZFA"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/OntologyClass",
       "description": "a concept or class in an ontology, vocabulary or thesaurus. Note that nodes in a biolink compatible KG can be considered both instances of biolink classes, and OWL classes in their own right. In general you should not need to use this class directly. Instead, use the appropriate biolink class. For example, for the GO concept of endocytosis (GO:0006897), use biolink:BiologicalProcess as the type.",
@@ -30948,8 +31168,6 @@
       "examples": [
         {
           "object": {
-            "id": "urn:uuid:id",
-            "category": "biolink:RetrievalSource",
             "resource_id": "infores:text-mining-provider-targeted",
             "resource_role": "primary_knowledge_source",
             "upstream_resource_ids": [
@@ -30960,30 +31178,8 @@
         }
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "InformationContentEntity",
+      "is_a": "Annotation",
       "slots": [
-        "id",
-        "iri",
-        "type",
-        "name",
-        "description",
-        "has_attribute",
-        "deprecated",
-        "provided_by",
-        "full_name",
-        "synonym",
-        "exact_synonym",
-        "broad_synonym",
-        "narrow_synonym",
-        "related_synonym",
-        "equivalent_identifiers",
-        "information_content",
-        "taxon",
-        "named_thing_category",
-        "license",
-        "rights",
-        "format",
-        "creation_date",
         "retrieval_source_resource_id",
         "retrieval_source_resource_role",
         "retrieval_source_upstream_resource_ids",
@@ -31773,7 +31969,9 @@
         "KEGG.ENVIRON",
         "KEGG",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "UniProtKB",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntity",
       "description": "A chemical entity is a physical entity that pertains to chemistry or biochemistry.",
@@ -31866,7 +32064,8 @@
         "KEGG.ENVIRON",
         "KEGG",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/SmallMolecule",
       "description": "A small molecule entity is a molecular entity characterized by availability in small-molecule databases of SMILES, InChI, IUPAC, or other unambiguous representation of its precise chemical structure; for convenience of representation, any valid chemical representation is included, even if it is not strictly molecular (e.g., sodium ion).",
@@ -32044,7 +32243,8 @@
         "BIGG.METABOLITE",
         "foodb.compound",
         "COMPTOX",
-        "UMLS"
+        "UMLS",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/NucleicAcidEntity",
       "description": "A nucleic acid entity is a molecular entity characterized by availability in gene databases of nucleotide-based sequence representations of its precise sequence; for convenience of representation, partial sequences of various kinds are included.",
@@ -32469,7 +32669,8 @@
         "UMLS",
         "BIGG.REACTION",
         "SEED.REACTION",
-        "METANETX.REACTION"
+        "METANETX.REACTION",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MolecularActivity",
       "description": "An execution of a molecular function carried out by a gene product or macromolecular complex.",
@@ -32592,7 +32793,8 @@
         "FB",
         "PANTHER.PATHWAY",
         "KEGG.PATHWAY",
-        "ncats.bioplanet"
+        "ncats.bioplanet",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Pathway",
       "description": "A hierarchical ordering of connected molecular reactions (steps) that represent a specific biological process, such as signaling or metabolism.",
@@ -33931,6 +34133,7 @@
         "icd11",
         "icd11.foundation",
         "ICD10",
+        "ICD10CM",
         "ICD9",
         "KEGG.DISEASE",
         "HP",
@@ -34147,7 +34350,8 @@
         "FBbt",
         "WBbt",
         "FMA",
-        "PO"
+        "PO",
+        "BTO"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/AnatomicalEntity",
       "description": "A part of a cellular organism at or above the granularity of a protein complex. This is a grouping class with three concrete subclasses that should be preferred when applicable: \"biolink:Cell\" for whole cells, \"biolink:CellularComponent\" for subcellular and intracellular structures (organelles, membranes, bacterial flagella, etc.), and \"biolink:GrossAnatomcialStructure\" for multicellular parts (tissues, organs, body parts). Excludes viral and other acellular biological entities.",
@@ -34708,7 +34912,8 @@
         "REACT",
         "CHEMBL.TARGET",
         "ComplexPortal",
-        "IUPHARobj"
+        "IUPHARobj",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/MacromolecularComplex",
       "description": "A stable assembly of two or more macromolecules, i.e. proteins, nucleic acids, carbohydrates or lipids, in which at least one component is a protein and the constituent parts function together.",
@@ -34991,6 +35196,7 @@
       ],
       "is_a": "BiologicalEntity",
       "mixins": [
+        "PhysicalEssence",
         "ChemicalEntityOrGeneOrGeneProduct",
         "ChemicalEntityOrProteinOrPolypeptide"
       ],
@@ -35031,7 +35237,8 @@
         "UMLS",
         "NCIT",
         "MESH",
-        "ncats.drug"
+        "ncats.drug",
+        "PathBank"
       ],
       "definition_uri": "https://w3id.org/biolink/vocab/Protein",
       "description": "A gene product that is composed of a chain of amino acid sequences and is produced by ribosome-mediated translation of mRNA",
@@ -37505,6 +37712,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37519,6 +37727,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category"
@@ -37530,36 +37739,22 @@
           "preconditions": {
             "slot_conditions": [
               {
-                "name": "statistical_significance_qualifier",
+                "name": "p_value_adjustment_type",
                 "@type": "SlotDefinition"
               }
             ],
             "@type": "AnonymousClassExpression"
           },
           "postconditions": {
-            "any_of": [
+            "slot_conditions": [
               {
-                "slot_conditions": [
-                  {
-                    "name": "p_value",
-                    "@type": "SlotDefinition"
-                  }
-                ],
-                "@type": "AnonymousClassExpression"
-              },
-              {
-                "slot_conditions": [
-                  {
-                    "name": "adjusted_p_value",
-                    "@type": "SlotDefinition"
-                  }
-                ],
-                "@type": "AnonymousClassExpression"
+                "name": "adjusted_p_value",
+                "@type": "SlotDefinition"
               }
             ],
             "@type": "AnonymousClassExpression"
           },
-          "description": "A statistical significance qualifier may only be set when at least one numeric p-value slot (p value or adjusted p value) is also populated.",
+          "description": "A p value adjustment type may only be set when the companion adjusted p value is also populated.",
           "@type": "ClassRule"
         },
         {
@@ -37631,6 +37826,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37645,6 +37841,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37709,6 +37906,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37723,6 +37921,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37777,6 +37976,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37791,6 +37991,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37852,6 +38053,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37866,6 +38068,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37925,6 +38128,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -37939,6 +38143,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37998,6 +38203,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38012,6 +38218,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38074,6 +38281,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38088,6 +38296,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38160,6 +38369,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38174,6 +38384,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38246,6 +38457,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38260,6 +38472,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38320,6 +38533,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38334,6 +38548,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38394,6 +38609,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38408,6 +38624,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38468,6 +38685,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38482,6 +38700,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38542,6 +38761,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38556,6 +38776,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38635,6 +38856,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38649,6 +38871,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38728,6 +38951,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38742,6 +38966,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38813,6 +39038,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38827,6 +39053,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38906,6 +39133,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -38920,6 +39148,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39016,6 +39245,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39030,6 +39260,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject",
@@ -39089,6 +39320,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39103,6 +39335,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "predicate",
@@ -39166,6 +39399,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39180,6 +39414,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "predicate",
@@ -39198,6 +39433,26 @@
       "name": "ChemicalEntityToChemicalDerivationAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntityToChemicalDerivationAssociation",
       "description": "A causal relationship between two chemical entities, where the subject represents the upstream entity and the object represents the downstream. For any such association there is an implicit reaction: IF R has-input C1 AND R has-output C2 AND R enabled-by P AND R type Reaction THEN C1 derives-into C2 catalyst qualifier P",
+      "examples": [
+        {
+          "object": {
+            "subject": "CHEBI:85973",
+            "predicate": "biolink:has_metabolite",
+            "object": "UNII:9O1PTP64VA",
+            "category": "biolink:ChemicalEntityToChemicalDerivationAssociation",
+            "knowledge_level": "knowledge_assertion",
+            "agent_type": "manual_agent",
+            "publications": [
+              "PMID:22936313"
+            ],
+            "species_context_qualifier": "NCBITaxon:9606",
+            "catalyst_qualifier": [
+              "UniProtKB:P23141"
+            ]
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "ChemicalEntityToChemicalEntityAssociation",
       "slots": [
@@ -39238,6 +39493,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39252,6 +39508,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -39345,6 +39602,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39359,6 +39617,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39468,6 +39727,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39482,6 +39742,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39561,6 +39822,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39575,6 +39837,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39650,6 +39913,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39664,6 +39928,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39734,6 +39999,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39748,6 +40014,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39806,6 +40073,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39820,6 +40088,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39879,6 +40148,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39893,6 +40163,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39951,6 +40222,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -39965,6 +40237,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -40023,6 +40296,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40037,6 +40311,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40151,6 +40426,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40165,6 +40441,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_gene_interaction_association_subject_form_or_variant_qualifier",
@@ -40261,6 +40538,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40275,6 +40553,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_form_or_variant_qualifier",
@@ -40351,6 +40630,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40365,6 +40645,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "gene_regulates_gene_association_object_aspect_qualifier",
@@ -40424,6 +40705,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40438,6 +40720,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40493,6 +40776,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40507,6 +40791,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_affects_biological_entity_association_subject_form_or_variant_qualifier",
@@ -40575,7 +40860,7 @@
         {
           "object": {
             "subject": "UNII:5V9KLZ54CY",
-            "predicate": "biolink:has_substrate",
+            "predicate": "biolink:is_substrate_of",
             "object": "NCBIGene:5244",
             "category": "biolink:ChemicalAffectsGeneAssociation",
             "knowledge_level": "knowledge_assertion",
@@ -40659,6 +40944,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40672,6 +40958,7 @@
         "elevate_to_prediction",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_affects_biological_entity_association_subject_form_or_variant_qualifier",
@@ -40774,6 +41061,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40787,6 +41075,7 @@
         "elevate_to_prediction",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_gene_sensitivity_association_subject_form_or_variant_qualifier",
@@ -40838,9 +41127,9 @@
         },
         {
           "object": {
-            "subject": "CHEBI:3172",
+            "subject": "NCBIGene:6530",
             "predicate": "biolink:has_substrate",
-            "object": "NCBIGene:6530",
+            "object": "CHEBI:3172",
             "category": "biolink:GeneAffectsChemicalAssociation",
             "knowledge_level": "knowledge_assertion",
             "agent_type": "manual_agent",
@@ -40894,6 +41183,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40908,6 +41198,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "gene_affects_chemical_association_subject_form_or_variant_qualifier",
@@ -40982,6 +41273,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -40996,6 +41288,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41054,6 +41347,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41068,6 +41362,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41132,6 +41427,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41146,6 +41442,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41215,6 +41512,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41229,6 +41527,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41289,6 +41588,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41303,6 +41603,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41454,6 +41755,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41468,6 +41770,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41544,6 +41847,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41558,6 +41862,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41650,6 +41955,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41664,6 +41970,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41718,6 +42025,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41732,6 +42040,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41815,6 +42124,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41829,6 +42139,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41908,6 +42219,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -41922,6 +42234,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42003,6 +42316,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42017,6 +42331,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42095,6 +42410,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42109,6 +42425,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42188,6 +42505,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42202,6 +42520,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42278,6 +42597,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42292,6 +42612,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42348,6 +42669,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42362,6 +42684,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42418,6 +42741,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42432,6 +42756,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42491,6 +42816,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42505,6 +42831,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42594,6 +42921,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42608,6 +42936,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42723,6 +43052,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42737,6 +43067,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42817,6 +43148,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42831,6 +43163,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42921,6 +43254,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -42935,6 +43269,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43018,6 +43353,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43032,6 +43368,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43119,6 +43456,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43133,6 +43471,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43207,6 +43546,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43221,6 +43561,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43284,6 +43625,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43298,6 +43640,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43366,6 +43709,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43380,6 +43724,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43443,6 +43788,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43457,6 +43803,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43521,6 +43868,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43535,6 +43883,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43614,6 +43963,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43628,6 +43978,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43709,6 +44060,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43723,6 +44075,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43801,6 +44154,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43815,6 +44169,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43898,6 +44253,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -43912,6 +44268,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43991,6 +44348,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44005,6 +44363,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44085,6 +44444,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44099,6 +44459,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44178,6 +44539,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44192,6 +44554,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44268,6 +44631,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44282,6 +44646,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44342,6 +44707,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44356,6 +44722,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44415,6 +44782,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44429,6 +44797,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44515,6 +44884,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44529,6 +44899,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44597,6 +44968,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44611,6 +44983,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44670,6 +45043,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44684,6 +45058,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44739,6 +45114,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44753,6 +45129,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -44808,6 +45185,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44822,6 +45200,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -44877,6 +45256,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44891,6 +45271,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -44946,6 +45327,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -44960,6 +45342,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45015,6 +45398,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45029,6 +45413,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45197,6 +45582,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45211,6 +45597,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45336,6 +45723,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45350,6 +45738,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45475,6 +45864,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45489,6 +45879,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45568,6 +45959,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45582,6 +45974,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category"
@@ -45640,6 +46033,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45654,6 +46048,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45718,6 +46113,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45732,6 +46128,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45791,6 +46188,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45805,6 +46203,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45863,6 +46262,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45877,6 +46277,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45937,6 +46338,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -45951,6 +46353,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46009,6 +46412,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46023,6 +46427,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46081,6 +46486,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46095,6 +46501,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46153,6 +46560,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46167,6 +46575,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46225,6 +46634,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46239,6 +46649,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46297,6 +46708,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46311,6 +46723,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46370,6 +46783,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46384,6 +46798,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46443,6 +46858,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46457,6 +46873,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46516,6 +46933,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46530,6 +46948,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46590,6 +47009,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46604,6 +47024,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46662,6 +47083,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46676,6 +47098,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46734,6 +47157,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46748,6 +47172,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46808,6 +47233,7 @@
         "retrieval_source_ids",
         "p_value",
         "adjusted_p_value",
+        "p_value_adjustment_type",
         "statistical_significance_qualifier",
         "effect_size",
         "effect_type",
@@ -46822,6 +47248,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46836,8 +47263,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-07T22:38:52",
-  "source_file_size": 543010,
+  "source_file_date": "2026-12-15T01:58:42",
+  "source_file_size": 548363,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

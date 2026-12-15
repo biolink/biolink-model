@@ -2,14 +2,12 @@
    "@context": {
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "AGRKB": "https://www.alliancegenome.org/",
+      "AISM": "http://example.org/UNKNOWN/AISM/",
       "APO": {
          "@id": "http://purl.obolibrary.org/obo/APO_",
          "@prefix": true
       },
-      "AspGD": {
-         "@id": "http://www.aspergillusgenome.org/cgi-bin/locus.pl?dbid=",
-         "@prefix": true
-      },
+      "AspGD": "https://bioregistry.io/aspgd.locus:",
       "BFO": {
          "@id": "http://purl.obolibrary.org/obo/BFO_",
          "@prefix": true
@@ -26,10 +24,7 @@
          "@id": "http://purl.obolibrary.org/obo/BTO_",
          "@prefix": true
       },
-      "CAID": {
-         "@id": "http://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/by_caid?caid=",
-         "@prefix": true
-      },
+      "CAID": "https://bioregistry.io/clingen.allele:",
       "CARO": {
          "@id": "http://purl.obolibrary.org/obo/CARO_",
          "@prefix": true
@@ -46,6 +41,10 @@
       "CHEMBL.COMPOUND": "http://identifiers.org/chembl.compound/",
       "CHEMBL.MECHANISM": "https://www.ebi.ac.uk/chembl/mechanism/inspect/",
       "CHEMBL.TARGET": "http://identifiers.org/chembl.target/",
+      "CHMO": {
+         "@id": "http://purl.obolibrary.org/obo/CHMO_",
+         "@prefix": true
+      },
       "CID": "http://pubchem.ncbi.nlm.nih.gov/compound/",
       "CIO": {
          "@id": "http://purl.obolibrary.org/obo/CIO_",
@@ -55,11 +54,9 @@
          "@id": "http://purl.obolibrary.org/obo/CL_",
          "@prefix": true
       },
+      "CLAO": "http://example.org/UNKNOWN/CLAO/",
       "CLINICALTRIALS": "http://identifiers.org/clinicaltrials/",
-      "CLINVAR": {
-         "@id": "http://identifiers.org/clinvar",
-         "@prefix": true
-      },
+      "CLINVAR": "http://identifiers.org/clinvar/",
       "CLO": {
          "@id": "http://purl.obolibrary.org/obo/CLO_",
          "@prefix": true
@@ -70,25 +67,14 @@
          "@prefix": true
       },
       "COG": "https://www.ncbi.nlm.nih.gov/research/cog-project/",
+      "COLAO": "http://example.org/UNKNOWN/COLAO/",
       "COMPTOX": "http://identifiers.org/comptox/",
       "CPT": "https://www.ama-assn.org/practice-management/cpt/",
       "CTD": "http://ctdbase.org/",
-      "CTD.CHEMICAL": {
-         "@id": "http://ctdbase.org/detail.go?type=chem&acc=",
-         "@prefix": true
-      },
-      "CTD.DISEASE": {
-         "@id": "http://ctdbase.org/detail.go?type=disease&db=MESH&acc=",
-         "@prefix": true
-      },
-      "CTD.GENE": {
-         "@id": "http://ctdbase.org/detail.go?type=gene&acc=",
-         "@prefix": true
-      },
-      "ChemBank": {
-         "@id": "http://chembank.broadinstitute.org/chemistry/viewMolecule.htm?cbid=",
-         "@prefix": true
-      },
+      "CTD.CHEMICAL": "https://bioregistry.io/ctd.chemical:",
+      "CTD.DISEASE": "https://bioregistry.io/ctd.disease:",
+      "CTD.GENE": "https://bioregistry.io/ctd.gene:",
+      "ChemBank": "https://bioregistry.io/chembank:",
       "ComplexPortal": "https://www.ebi.ac.uk/complexportal/complex/",
       "DBSNP": "http://identifiers.org/dbsnp/",
       "DDANAT": {
@@ -104,6 +90,7 @@
          "@prefix": true
       },
       "DOID-PROPERTY": "http://purl.obolibrary.org/obo/doid#",
+      "DPO": "http://example.org/UNKNOWN/DPO/",
       "DRUGBANK": "http://identifiers.org/drugbank/",
       "DrugCentral": "http://drugcentral.org/drugcard/",
       "EC": {
@@ -200,18 +187,16 @@
          "@id": "http://purl.obolibrary.org/obo/GOREL_",
          "@prefix": true
       },
-      "GSID": {
-         "@id": "https://scholar.google.com/citations?user=",
-         "@prefix": true
-      },
+      "GSID": "https://bioregistry.io/google.scholar:",
       "GTEx": "https://www.gtexportal.org/home/gene/",
-      "GTOPDB": {
-         "@id": "https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=",
-         "@prefix": true
-      },
+      "GTOPDB": "https://bioregistry.io/iuphar.ligand:",
       "HAMAP": "http://identifiers.org/hamap/",
       "HANCESTRO": {
-         "@id": "http://www.ebi.ac.uk/ancestro/ancestro_",
+         "@id": "http://purl.obolibrary.org/obo/HANCESTRO_",
+         "@prefix": true
+      },
+      "HAO": {
+         "@id": "http://purl.obolibrary.org/obo/HAO_",
          "@prefix": true
       },
       "HCPCS": "http://purl.bioontology.org/ontology/HCPCS/",
@@ -231,6 +216,7 @@
          "@prefix": true
       },
       "ICD10": "https://icd.who.int/browse10/2016/en#/",
+      "ICD10CM": "https://bioregistry.io/icd10cm:",
       "ICD9": {
          "@id": "http://translator.ncats.nih.gov/ICD9_",
          "@prefix": true
@@ -247,23 +233,21 @@
       },
       "INTACT": "http://identifiers.org/intact/",
       "IUPHAR.FAMILY": "http://identifiers.org/iuphar.family/",
-      "IUPHARobj": {
-         "@id": "https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=",
-         "@prefix": true
-      },
-      "KEGG": "http://www.kegg.jp/entry/",
+      "IUPHARobj": "https://bioregistry.io/iuphar.receptor:",
+      "KEGG": "https://bioregistry.io/kegg:",
       "KEGG.BRITE": "https://bioregistry.io/kegg.brite:",
       "KEGG.COMPOUND": "http://identifiers.org/kegg.compound/",
       "KEGG.DISEASE": "http://identifiers.org/kegg.disease/",
       "KEGG.DRUG": "http://identifiers.org/kegg.drug/",
       "KEGG.ENVIRON": "http://identifiers.org/kegg.environ/",
-      "KEGG.GENES": "https://bioregistry.io/kegg.genes:bsu:",
+      "KEGG.GENES": "https://bioregistry.io/kegg.genes:",
       "KEGG.GLYCAN": "http://identifiers.org/kegg.glycan/",
       "KEGG.MODULE": "http://identifiers.org/kegg.module/",
       "KEGG.ORTHOLOGY": "http://identifiers.org/kegg.orthology/",
       "KEGG.PATHWAY": "https://bioregistry.io/kegg.pathway:",
-      "KEGG.RCLASS": "https://www.genome.jp/dbget-bin/www_bget?rc:",
+      "KEGG.RCLASS": "https://bioregistry.io/kegg.rclass:",
       "KEGG.REACTION": "http://identifiers.org/kegg.reaction/",
+      "LEPAO": "http://example.org/UNKNOWN/LEPAO/",
       "LOINC": "http://loinc.org/rdf/",
       "MA": {
          "@id": "http://purl.obolibrary.org/obo/MA_",
@@ -273,6 +257,7 @@
          "@id": "http://purl.obolibrary.org/obo/MAXO_",
          "@prefix": true
       },
+      "MBA": "http://example.org/UNKNOWN/MBA/",
       "MEDDRA": "http://identifiers.org/meddra/",
       "MESH": "http://id.nlm.nih.gov/mesh/",
       "METANETX.REACTION": "https://www.metanetx.org/equa_info/",
@@ -283,6 +268,10 @@
          "@prefix": true
       },
       "MIR": "http://identifiers.org/mir/",
+      "MMO": {
+         "@id": "http://purl.obolibrary.org/obo/MMO_",
+         "@prefix": true
+      },
       "MOD": {
          "@id": "http://purl.obolibrary.org/obo/MOD_",
          "@prefix": true
@@ -299,6 +288,10 @@
          "@id": "http://purl.obolibrary.org/obo/MPATH_",
          "@prefix": true
       },
+      "MRO": {
+         "@id": "http://purl.obolibrary.org/obo/MRO_",
+         "@prefix": true
+      },
       "MSigDB": "https://www.gsea-msigdb.org/gsea/msigdb/",
       "MmusDv": {
          "@id": "http://purl.obolibrary.org/obo/MMUSDV_",
@@ -309,7 +302,7 @@
          "@prefix": true
       },
       "NBO-PROPERTY": "http://purl.obolibrary.org/obo/nbo#",
-      "NCBIGene": "http://identifiers.org/ncbigene/",
+      "NCBIGene": "https://bioregistry.io/ncbigene:",
       "NCBITaxon": {
          "@id": "http://purl.obolibrary.org/obo/NCBITaxon_",
          "@prefix": true
@@ -321,8 +314,13 @@
       "NCIT-OBO": "http://purl.obolibrary.org/obo/ncit#",
       "NDC": "http://identifiers.org/ndc/",
       "NDDF": "http://purl.bioontology.org/ontology/NDDF/",
-      "NLMID": {
-         "@id": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=",
+      "NLMID": "https://bioregistry.io/nlm:",
+      "OARCS": {
+         "@id": "http://purl.obolibrary.org/obo/OARCS_",
+         "@prefix": true
+      },
+      "OBA": {
+         "@id": "http://purl.obolibrary.org/obo/OBA_",
          "@prefix": true
       },
       "OBAN": "http://purl.org/oban/",
@@ -345,17 +343,19 @@
       },
       "ORCID": "https://orcid.org/",
       "ORDO": "http://www.orpha.net/ORDO/",
-      "PANTHER.FAMILY": {
-         "@id": "http://www.pantherdb.org/panther/family.do?clsAccession=",
-         "@prefix": true
-      },
+      "PANTHER.FAMILY": "https://bioregistry.io/panther.family:",
       "PANTHER.PATHWAY": "http://identifiers.org/panther.pathway/",
       "PATO": {
          "@id": "http://purl.obolibrary.org/obo/PATO_",
          "@prefix": true
       },
+      "PCL": "http://example.org/UNKNOWN/PCL/",
       "PCO": {
          "@id": "http://purl.obolibrary.org/obo/PCO_",
+         "@prefix": true
+      },
+      "PECO": {
+         "@id": "http://purl.obolibrary.org/obo/PECO_",
          "@prefix": true
       },
       "PFAM": "http://identifiers.org/pfam/",
@@ -379,6 +379,10 @@
          "@id": "http://purl.obolibrary.org/obo/PO_",
          "@prefix": true
       },
+      "PPO": {
+         "@id": "http://purl.obolibrary.org/obo/PPO_",
+         "@prefix": true
+      },
       "PR": {
          "@id": "http://purl.obolibrary.org/obo/PR_",
          "@prefix": true
@@ -392,6 +396,7 @@
          "@id": "http://purl.obolibrary.org/obo/PW_",
          "@prefix": true
       },
+      "PathBank": "https://pathbank.org/view/",
       "PathWhiz": "http://smpdb.ca/pathways/#",
       "PomBase": "https://www.pombase.org/gene/",
       "REACT": "http://www.reactome.org/PathwayBrowser/#/",
@@ -404,10 +409,7 @@
          "@id": "http://purl.obolibrary.org/obo/RO_",
          "@prefix": true
       },
-      "RXCUI": {
-         "@id": "https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm=",
-         "@prefix": true
-      },
+      "RXCUI": "https://bioregistry.io/rxnorm:",
       "RXNORM": "http://purl.bioontology.org/ontology/RXNORM/",
       "ResearchID": "https://publons.com/researcher/",
       "SEED.REACTION": "https://modelseed.org/biochem/reactions/",
@@ -443,10 +445,7 @@
       },
       "STY": "http://purl.bioontology.org/ontology/STY/",
       "SUPFAM": "http://identifiers.org/supfam/",
-      "ScopusID": {
-         "@id": "https://www.scopus.com/authid/detail.uri?authorId=",
-         "@prefix": true
-      },
+      "ScopusID": "https://bioregistry.io/scopus:",
       "TAXRANK": {
          "@id": "http://purl.obolibrary.org/obo/TAXRANK_",
          "@prefix": true
@@ -473,6 +472,10 @@
       "UNII": "http://identifiers.org/unii/",
       "UNIMOD": "http://identifiers.org/unimod/",
       "UNIPROT.ISOFORM": "http://purl.uniprot.org/isoforms/",
+      "UO": {
+         "@id": "http://purl.obolibrary.org/obo/UO_",
+         "@prefix": true
+      },
       "UO-PROPERTY": "http://purl.obolibrary.org/obo/uo#",
       "UPHENO": {
          "@id": "http://purl.obolibrary.org/obo/UPHENO_",
@@ -480,6 +483,7 @@
       },
       "UniProtKB": "http://purl.uniprot.org/uniprot/",
       "VANDF": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/",
+      "VBO": "http://example.org/UNKNOWN/VBO/",
       "VMC": "https://github.com/ga4gh/vr-spec/",
       "WB": "http://identifiers.org/wb/",
       "WBPhenotype": {
@@ -517,10 +521,7 @@
          "@id": "http://purl.obolibrary.org/obo/XPO_",
          "@prefix": true
       },
-      "Xenbase": {
-         "@id": "http://www.xenbase.org/gene/showgene.do?method=display&geneId=",
-         "@prefix": true
-      },
+      "Xenbase": "https://bioregistry.io/xenbase:",
       "ZFA": {
          "@id": "http://purl.obolibrary.org/obo/ZFA_",
          "@prefix": true
@@ -562,16 +563,10 @@
       "issn": "https://portal.issn.org/resource/ISSN/",
       "linkml": "https://w3id.org/linkml/",
       "medgen": "https://www.ncbi.nlm.nih.gov/medgen/",
-      "metacyc.reaction": "http://identifiers.org/metacyc.reaction:",
-      "mirbase": {
-         "@id": "http://identifiers.org/mirbase",
-         "@prefix": true
-      },
+      "metacyc.reaction": "https://bioregistry.io/metacyc.reaction:",
+      "mirbase": "https://bioregistry.io/mirbase:",
       "mmmp.biomaps": "https://bioregistry.io/mmmp.biomaps:",
-      "ncats.bioplanet": {
-         "@id": "https://tripod.nih.gov/bioplanet/detail.jsp?pid=",
-         "@prefix": true
-      },
+      "ncats.bioplanet": "https://bioregistry.io/ncats.bioplanet:",
       "ncats.drug": "https://drugs.ncats.io/drug/",
       "oboInOwl": "http://www.geneontology.org/formats/oboInOwl#",
       "os": {
@@ -1732,6 +1727,9 @@
          "@type": "@id",
          "@id": "has_zygosity"
       },
+      "hazard_classification_qualifier": {
+         "@id": "hazard_classification_qualifier"
+      },
       "hgvs_nomenclature": {
          "@id": "hgvs_nomenclature"
       },
@@ -2194,6 +2192,14 @@
       "p_value": {
          "@type": "xsd:float",
          "@id": "p_value"
+      },
+      "p_value_adjustment_type": {
+         "@context": {
+            "text": "skos:notation",
+            "description": "skos:prefLabel",
+            "meaning": "@id"
+         },
+         "@id": "p_value_adjustment_type"
       },
       "pAC50": {
          "@type": "@id",
