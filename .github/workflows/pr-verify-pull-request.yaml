@@ -9,6 +9,11 @@ on:
   workflow_dispatch:
     types: trigger-verify-pull-request
 
+# Cancel the in-flight run for a PR when a new commit is pushed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   # This workflow contains a single job called "build"
@@ -35,11 +40,20 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Install dependencies
-        # `make test` runs gen-project, which needs the linkml generators from the `scripts` extra.
+        # test-schema (gen-project) needs the linkml generators from the `scripts` extra.
         run: uv sync --extra scripts
 
+      # Codespell and yamllint are NOT run here: each has its own dedicated PR
+      # workflow (pr-codespell, pr-validate-biolink-yaml), so running them per
+      # matrix leg would be redundant.
+      #
+      # test-schema (gen-project) regenerates every artifact and is the slowest
+      # step; its output does not vary with the interpreter minor version, so it
+      # runs on the floor version only. The other legs still run pytest + lint.
       - name: Run tests
         run: |
-          make test
-          uv run codespell
-          uv run yamllint -c .yamllint-config biolink-model.yaml
+          if [ "${{ matrix.python }}" = "3.11" ]; then
+            make test-schema test-python lint
+          else
+            make test-python lint
+          fi

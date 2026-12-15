@@ -37,8 +37,14 @@ make testdoc         # build docs + local mkdocs server
 
 ## CI verification (mirrors these locally)
 
-PRs run (`pr-verify-pull-request`, `pr-codespell`, `pr-validate-biolink-yaml`, `pr-check-dependencies`):
-`make test` + `codespell` + `yamllint biolink-model.yaml`. The dependency check rebuilds `uv.lock` from scratch, so keep version ranges sane in `pyproject.toml`.
+PRs run four workflows, split so nothing runs twice:
+
+- `pr-verify-pull-request` ("Run tests"): `make test-schema test-python lint` on Python 3.11, `make test-python lint` on 3.14 (gen-project output doesn't vary by interpreter, so it runs once). Required checks on master: `build (3.11)` and `build (3.14)`.
+- `pr-codespell`: the only CI codespell run (locally it's still part of `make test`).
+- `pr-validate-biolink-yaml`: the only CI yamllint run (required check `validate-yaml`).
+- `pr-check-dependencies`: only when `pyproject.toml`/`uv.lock` change — rebuilds `uv.lock` from scratch and smoke-imports the datamodel, so keep version ranges sane in `pyproject.toml`. It no longer re-runs the test suite.
+
+Running the full `make test` locally is still the superset of all of these except yamllint.
 
 ## Schema-editing conventions
 
