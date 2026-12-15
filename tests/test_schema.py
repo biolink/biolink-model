@@ -249,6 +249,38 @@ def test_retrieval_source_is_an_embedded_annotation():
     association["retrieval_source_ids"] = [{"resource_id": "infores:example"}]
     assert validate(association, "association").results
 
+
+def test_organism_taxon_has_habitat():
+    schema = schema_view()
+
+    habitat = schema.get_slot("has habitat")
+    assert "related to at instance level" in schema.slot_ancestors("has habitat")
+    assert habitat.domain == "organism taxon"
+    assert habitat.range == "named thing"
+    assert habitat.annotations["canonical_predicate"].value
+    # grounded in RO; RO:0008509 'has roost' is a subproperty of RO:0002303
+    assert "RO:0002303" in habitat.exact_mappings
+    assert "RO:0008509" in habitat.narrow_mappings
+    # RO:0002303 moved here from located_in's narrow_mappings
+    assert "RO:0002303" not in schema.get_slot("located in").narrow_mappings
+
+    inverse = schema.get_slot("habitat of")
+    assert "related to at instance level" in schema.slot_ancestors("habitat of")
+    assert inverse.inverse == "has habitat"
+    assert inverse.domain == habitat.range
+    assert inverse.range == habitat.domain
+    assert "canonical_predicate" not in inverse.annotations
+
+    association = schema.get_class("organism taxon to environment association")
+    assert not association.abstract
+    assert set(association.defining_slots) == {"subject", "predicate", "object"}
+    assert schema.induced_slot("subject", association.name).range == habitat.domain
+    assert schema.induced_slot("object", association.name).range == habitat.range
+    assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
+    for environment in ("environmental feature", "geographic location"):
+        assert habitat.range in schema.class_ancestors(environment)
+
+
 def test_hazard_classification_qualifier():
     schema = schema_view()
     name = "hazard classification qualifier"
@@ -260,19 +292,3 @@ def test_hazard_classification_qualifier():
         assert slot.domain == "association"
         assert slot.range == "string"
         assert not slot.multivalued
-
-def test_organism_taxon_has_habitat():
-    schema = schema_view()
-    habitat = schema.get_slot("has habitat")
-    assert "related to" in schema.slot_ancestors("has habitat")
-    assert habitat.domain == "organism taxon"
-    assert habitat.range == "named thing"
-    assert habitat.annotations["canonical_predicate"].value
-    association = schema.get_class("organism taxon to environment association")
-    assert not association.abstract
-    assert set(association.defining_slots) == {"subject", "predicate", "object"}
-    assert schema.induced_slot("subject", association.name).range == habitat.domain
-    assert schema.induced_slot("object", association.name).range == habitat.range
-    assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
-    for environment in ("environmental feature", "geographic location"):
-        assert habitat.range in schema.class_ancestors(environment)
