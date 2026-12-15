@@ -86,4 +86,6 @@ def test_chemical_entity_association_context_qualifiers():
     derivation_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical derivation association")}
     assert "catalyst qualifier" in derivation_slots
     assert derivation_slots["catalyst qualifier"].multivalued
-    assert derivation_slots["catalyst qualifier"].range == "macromolecular machine mixin"
+    # biological entity (identifier-bearing) rather than macromolecular machine mixin,
+    # so values can be CURIEs like UniProtKB:P23141 (see #1631)
+    assert derivation_slots["catalyst qualifier"].range == "biological entity"
