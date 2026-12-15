@@ -4146,9 +4146,9 @@ slots:
     mixin: true
     is_a: affects likelihood of
     description: >-
-      Holds between a substance, procedure, or activity and a medical condition (disease or phenotypic feature),
-      and states that the  substance, procedure, or activity is able to promote it manifesting in the first place.
-    domain: chemical or drug or treatment
+      Holds between an entity and a medical condition (disease or phenotypic feature),
+      and states that the entity is able to promote it manifesting in the first place.
+    domain: named thing
     range: disease or phenotypic feature
     annotations:
       canonical_predicate: true
@@ -4161,7 +4161,7 @@ slots:
     is_a: likelihood affected by
     inverse: promotes condition
     domain: disease or phenotypic feature
-    range: chemical or drug or treatment
+    range: named thing
 
   predisposes to condition:
     aliases: ['risk factor for']
@@ -4170,8 +4170,8 @@ slots:
       - promotes condition
     description: >-
       Holds between two entities where the presence or application of one increases the chance that the
-      other will come to be.
-    domain: chemical or drug or treatment
+      other will come to be. The first entity can be a genetic variant, disease, chemical, or other risk factor.
+    domain: named thing
     range: disease or phenotypic feature
     annotations:
       canonical_predicate: true
@@ -4184,7 +4184,7 @@ slots:
     is_a: likelihood affected by
     inverse: predisposes to condition
     domain: disease or phenotypic feature
-    range: chemical or drug or treatment
+    range: named thing
 
   exacerbates condition:
     aliases: ['exacerbates', 'detrimental for condition']
