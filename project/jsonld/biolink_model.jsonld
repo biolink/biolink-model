@@ -1996,28 +1996,28 @@
     {
       "name": "StatisticalSignificanceQualifierEnum",
       "definition_uri": "https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum",
-      "description": "An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.",
+      "description": "An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "permissible_values": [
         {
           "text": "very_strongly_significant",
-          "description": "A significance band denoting that the association meets the most stringent conventional threshold (significance statistic at or below 0.001), such that, under the null hypothesis of no association, an effect at least this large would be expected in no more than about one in a thousand comparable studies."
+          "description": "A significance band denoting the source's most stringent significance judgment. By default, the significance statistic is at or below 0.001."
         },
         {
           "text": "strongly_significant",
-          "description": "A significance band denoting that the association meets a stringent conventional threshold (significance statistic at or below 0.01)."
+          "description": "A significance band denoting a stringent significance judgment. By default, the significance statistic is at or below 0.01."
         },
         {
           "text": "significant",
-          "description": "A significance band denoting that the association meets the standard conventional threshold (significance statistic at or below alpha = 0.05), such that, under the null hypothesis, an effect at least this large would be expected in no more than about one in twenty comparable studies."
+          "description": "A significance band denoting that the association meets the source's standard for significance. By default, the significance statistic is at or below alpha = 0.05."
         },
         {
           "text": "suggestive",
-          "description": "A significance band denoting a borderline result (significance statistic above 0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as genetics) that is suggestive of, but does not conclusively support, an association."
+          "description": "A significance band denoting a borderline result that is suggestive of, but does not conclusively support, an association. By default, the significance statistic is above 0.05 but at or below roughly 0.10; some fields, such as genetics, extend this to 0.20."
         },
         {
           "text": "not_significant",
-          "description": "A significance band denoting that the association does not meet the conventional threshold (significance statistic above 0.05), such that there is insufficient evidence to rule out the null hypothesis of no association."
+          "description": "A significance band denoting that the association does not meet the source's standard for significance. By default, the significance statistic is above 0.05."
         }
       ]
     },
@@ -2299,7 +2299,10 @@
         {
           "text": "crosslinking",
           "description": "A covalent binding mechanism in which an effector induces cross-linking of target proteins or nucleic acids - covalently joining them into a rigid structure.",
-          "is_a": "covalent_binding"
+          "is_a": "covalent_binding",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:cross_linking_agent"
+          ]
         },
         {
           "text": "transglutamination",
@@ -2362,7 +2365,10 @@
         {
           "text": "chelation",
           "description": "A modulation mechanism in which an effector binds to a metal ion target, reducing its availability/reactivity for further interactions.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:chelating_agent"
+          ]
         },
         {
           "text": "release",
@@ -2378,6 +2384,14 @@
           "is_a": "modulation"
         },
         {
+          "text": "sequestering",
+          "description": "A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.",
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:sequestering_agent"
+          ]
+        },
+        {
           "text": "oxidoreduction",
           "description": "A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.",
           "is_a": "modulation"
@@ -2385,12 +2399,18 @@
         {
           "text": "exogenous_protein",
           "description": "A modulation mechanism in which a protein from an exogenous source acts as a substitute or supplement for a specific protein which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_protein"
+          ]
         },
         {
           "text": "exogenous_gene",
           "description": "A modulation mechanism in which a nucleic acid from an exogenous source acts as a substitute or supplement for a specific gene which is absent or has reduced function in an affected target/subject.",
-          "is_a": "modulation"
+          "is_a": "modulation",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:exogenous_gene"
+          ]
         },
         {
           "text": "transcriptional_regulation",
@@ -2511,7 +2531,10 @@
         {
           "text": "oxidation",
           "description": "A molecular modification mechanism in which an effector modifies a target substrate via an oxidation reaction.",
-          "is_a": "molecular_modification"
+          "is_a": "molecular_modification",
+          "close_mappings": [
+            "CHEMBL.MECHANISM:oxidative_enzyme"
+          ]
         },
         {
           "text": "acetylation",
@@ -3840,6 +3863,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -6565,12 +6590,45 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "hazard_classification_qualifier",
+      "definition_uri": "https://w3id.org/biolink/vocab/hazard_classification_qualifier",
+      "description": "A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system.",
+      "notes": [
+        "Used for standardized hazard classifications from regulatory frameworks.",
+        "Common frameworks include GHS, EPA, IARC, and EU CLP."
+      ],
+      "examples": [
+        {
+          "value": "GHS_acute_toxicity_category_4",
+          "@type": "Example"
+        },
+        {
+          "value": "EPA_toxicity_category_III",
+          "@type": "Example"
+        },
+        {
+          "value": "GHS_carcinogenicity_category_1B",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "qualifier",
+      "domain": "Association",
+      "slot_uri": "https://w3id.org/biolink/vocab/hazard_classification_qualifier",
+      "owner": "Association",
+      "domain_of": [
+        "Association"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "statistical_significance_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/statistical_significance_qualifier",
-      "description": "A statement qualifier that categorizes an association's evidence by statistical significance into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. It applies only to assessments derived from a quantitative significance statistic (raw p-value, multiple-testing-adjusted p-value, or q-value/FDR), and MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not statistical-significance statements.",
+      "description": "A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.",
       "notes": [
-        "Enforced via a class rule on `association`: this qualifier may only be set when 'p value' or 'adjusted p value' is also populated (the numeric slots remain authoritative).",
-        "Bands use conventional defaults (alpha = 0.05); when a source's cutoffs differ, place the value in the closest band and always also populate the numeric slot(s)."
+        "For a statistically derived assessment, also populate 'p value' or 'adjusted p value' with the underlying statistic. Numeric values remain authoritative whenever present.",
+        "Record the basis of a domain-specific judgment in the association's description or provenance when available."
       ],
       "examples": [
         {
@@ -6764,6 +6822,16 @@
       "name": "catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "a qualifier that connects an association between two causally connected entities (for example, two chemical entities, or a chemical entity in that changes location) and the gene product, gene, or complex that enables or catalyzes the change.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "association_slot",
       "domain": "Association",
@@ -6772,10 +6840,8 @@
       "domain_of": [
         "ChemicalEntityToChemicalDerivationAssociation"
       ],
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11593,10 +11659,8 @@
       "inherited": true,
       "owner": "has_participant",
       "inverse": "participates_in",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11615,7 +11679,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/catalyzes",
       "inherited": true,
       "owner": "catalyzes",
@@ -11634,10 +11698,8 @@
       "inherited": true,
       "owner": "has_catalyst",
       "inverse": "catalyzes",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11650,10 +11712,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction.",
+      "description": "Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "has_participant",
-      "domain": "ChemicalEntityOrGeneOrGeneProduct",
+      "is_a": "related_to_at_instance_level",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/has_substrate",
       "inherited": true,
       "owner": "has_substrate",
@@ -11667,17 +11729,16 @@
     {
       "name": "is_substrate_of",
       "definition_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
+      "description": "Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "participates_in",
+      "is_a": "related_to_at_instance_level",
       "domain": "ChemicalEntityOrGeneOrGeneProduct",
       "slot_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
       "inherited": true,
       "owner": "is_substrate_of",
       "inverse": "has_substrate",
-      "range": "ChemicalEntityOrGeneOrGeneProduct",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11707,7 +11768,7 @@
         "http://purl.obolibrary.org/obo/SNOMED_has_direct_device"
       ],
       "is_a": "related_to_at_instance_level",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/participates_in",
       "inherited": true,
       "owner": "participates_in",
@@ -15283,6 +15344,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -19532,6 +19595,16 @@
       "name": "chemical_entity_to_chemical_derivation_association_catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "this connects the derivation edge to the chemical entity that catalyzes the reaction that causes the subject chemical to transform into the object chemical.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "catalyst_qualifier",
       "domain": "ChemicalEntityToChemicalDerivationAssociation",
@@ -19543,10 +19616,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "catalyst qualifier",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -31097,8 +31168,6 @@
       "examples": [
         {
           "object": {
-            "id": "urn:uuid:id",
-            "category": "biolink:RetrievalSource",
             "resource_id": "infores:text-mining-provider-targeted",
             "resource_role": "primary_knowledge_source",
             "upstream_resource_ids": [
@@ -31109,30 +31178,8 @@
         }
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "InformationContentEntity",
+      "is_a": "Annotation",
       "slots": [
-        "id",
-        "iri",
-        "type",
-        "name",
-        "description",
-        "has_attribute",
-        "deprecated",
-        "provided_by",
-        "full_name",
-        "synonym",
-        "exact_synonym",
-        "broad_synonym",
-        "narrow_synonym",
-        "related_synonym",
-        "equivalent_identifiers",
-        "information_content",
-        "taxon",
-        "named_thing_category",
-        "license",
-        "rights",
-        "format",
-        "creation_date",
         "retrieval_source_resource_id",
         "retrieval_source_resource_role",
         "retrieval_source_upstream_resource_ids",
@@ -37680,6 +37727,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category"
@@ -37707,42 +37755,6 @@
             "@type": "AnonymousClassExpression"
           },
           "description": "A p value adjustment type may only be set when the companion adjusted p value is also populated.",
-          "@type": "ClassRule"
-        },
-        {
-          "preconditions": {
-            "slot_conditions": [
-              {
-                "name": "statistical_significance_qualifier",
-                "@type": "SlotDefinition"
-              }
-            ],
-            "@type": "AnonymousClassExpression"
-          },
-          "postconditions": {
-            "any_of": [
-              {
-                "slot_conditions": [
-                  {
-                    "name": "p_value",
-                    "@type": "SlotDefinition"
-                  }
-                ],
-                "@type": "AnonymousClassExpression"
-              },
-              {
-                "slot_conditions": [
-                  {
-                    "name": "adjusted_p_value",
-                    "@type": "SlotDefinition"
-                  }
-                ],
-                "@type": "AnonymousClassExpression"
-              }
-            ],
-            "@type": "AnonymousClassExpression"
-          },
-          "description": "A statistical significance qualifier may only be set when at least one numeric p-value slot (p value or adjusted p value) is also populated.",
           "@type": "ClassRule"
         },
         {
@@ -37829,6 +37841,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37908,6 +37921,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -37977,6 +37991,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38053,6 +38068,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38127,6 +38143,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38201,6 +38218,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38278,6 +38296,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38365,6 +38384,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38452,6 +38472,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38527,6 +38548,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38602,6 +38624,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38677,6 +38700,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38752,6 +38776,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -38846,6 +38871,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -38940,6 +38966,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -39026,6 +39053,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_aspect_qualifier",
@@ -39120,6 +39148,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39231,6 +39260,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject",
@@ -39305,6 +39335,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "predicate",
@@ -39383,6 +39414,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "predicate",
@@ -39401,6 +39433,26 @@
       "name": "ChemicalEntityToChemicalDerivationAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntityToChemicalDerivationAssociation",
       "description": "A causal relationship between two chemical entities, where the subject represents the upstream entity and the object represents the downstream. For any such association there is an implicit reaction: IF R has-input C1 AND R has-output C2 AND R enabled-by P AND R type Reaction THEN C1 derives-into C2 catalyst qualifier P",
+      "examples": [
+        {
+          "object": {
+            "subject": "CHEBI:85973",
+            "predicate": "biolink:has_metabolite",
+            "object": "UNII:9O1PTP64VA",
+            "category": "biolink:ChemicalEntityToChemicalDerivationAssociation",
+            "knowledge_level": "knowledge_assertion",
+            "agent_type": "manual_agent",
+            "publications": [
+              "PMID:22936313"
+            ],
+            "species_context_qualifier": "NCBITaxon:9606",
+            "catalyst_qualifier": [
+              "UniProtKB:P23141"
+            ]
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "ChemicalEntityToChemicalEntityAssociation",
       "slots": [
@@ -39456,6 +39508,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -39564,6 +39617,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39688,6 +39742,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39782,6 +39837,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39872,6 +39928,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -39957,6 +40014,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40030,6 +40088,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40104,6 +40163,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40177,6 +40237,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -40250,6 +40311,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40379,6 +40441,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_gene_interaction_association_subject_form_or_variant_qualifier",
@@ -40490,6 +40553,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "subject_form_or_variant_qualifier",
@@ -40581,6 +40645,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "gene_regulates_gene_association_object_aspect_qualifier",
@@ -40655,6 +40720,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -40725,6 +40791,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_affects_biological_entity_association_subject_form_or_variant_qualifier",
@@ -40793,7 +40860,7 @@
         {
           "object": {
             "subject": "UNII:5V9KLZ54CY",
-            "predicate": "biolink:has_substrate",
+            "predicate": "biolink:is_substrate_of",
             "object": "NCBIGene:5244",
             "category": "biolink:ChemicalAffectsGeneAssociation",
             "knowledge_level": "knowledge_assertion",
@@ -40891,6 +40958,7 @@
         "elevate_to_prediction",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_affects_biological_entity_association_subject_form_or_variant_qualifier",
@@ -41007,6 +41075,7 @@
         "elevate_to_prediction",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "chemical_gene_sensitivity_association_subject_form_or_variant_qualifier",
@@ -41058,9 +41127,9 @@
         },
         {
           "object": {
-            "subject": "CHEBI:3172",
+            "subject": "NCBIGene:6530",
             "predicate": "biolink:has_substrate",
-            "object": "NCBIGene:6530",
+            "object": "CHEBI:3172",
             "category": "biolink:GeneAffectsChemicalAssociation",
             "knowledge_level": "knowledge_assertion",
             "agent_type": "manual_agent",
@@ -41129,6 +41198,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "gene_affects_chemical_association_subject_form_or_variant_qualifier",
@@ -41218,6 +41288,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41291,6 +41362,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41370,6 +41442,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41454,6 +41527,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41529,6 +41603,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41695,6 +41770,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41786,6 +41862,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41893,6 +41970,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -41962,6 +42040,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42060,6 +42139,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42154,6 +42234,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42250,6 +42331,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42343,6 +42425,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42437,6 +42520,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42528,6 +42612,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42599,6 +42684,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42670,6 +42756,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42744,6 +42831,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42848,6 +42936,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -42978,6 +43067,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43073,6 +43163,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43178,6 +43269,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43276,6 +43368,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43378,6 +43471,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43467,6 +43561,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43545,6 +43640,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43628,6 +43724,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43706,6 +43803,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43785,6 +43883,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43879,6 +43978,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -43975,6 +44075,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44068,6 +44169,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44166,6 +44268,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44260,6 +44363,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44355,6 +44459,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44449,6 +44554,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44540,6 +44646,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44615,6 +44722,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44689,6 +44797,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44790,6 +44899,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44873,6 +44983,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -44947,6 +45058,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45017,6 +45129,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -45087,6 +45200,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -45157,6 +45271,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "association_type",
         "association_category",
         "species_context_qualifier",
@@ -45227,6 +45342,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45297,6 +45413,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45480,6 +45597,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45620,6 +45738,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45760,6 +45879,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -45854,6 +45974,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category"
@@ -45927,6 +46048,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46006,6 +46128,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46080,6 +46203,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46153,6 +46277,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46228,6 +46353,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46301,6 +46427,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46374,6 +46501,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46447,6 +46575,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46520,6 +46649,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46593,6 +46723,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46667,6 +46798,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46741,6 +46873,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46815,6 +46948,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46890,6 +47024,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -46963,6 +47098,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -47036,6 +47172,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -47111,6 +47248,7 @@
         "evidence_count",
         "semmed_agreement_count",
         "association_basis_qualifier",
+        "hazard_classification_qualifier",
         "species_context_qualifier",
         "association_type",
         "association_category",
@@ -47125,8 +47263,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-14T03:31:32",
-  "source_file_size": 546683,
+  "source_file_date": "2026-12-15T01:58:42",
+  "source_file_size": 548363,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

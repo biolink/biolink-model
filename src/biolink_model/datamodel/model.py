@@ -628,10 +628,6 @@ class DrugLabelId(PublicationId):
     pass
 
 
-class RetrievalSourceId(InformationContentEntityId):
-    pass
-
-
 class PhysicalEntityId(NamedThingId):
     pass
 
@@ -3595,7 +3591,7 @@ class DrugLabel(Publication):
 
 
 @dataclass(repr=False)
-class RetrievalSource(InformationContentEntity):
+class RetrievalSource(Annotation):
     """
     Provides information about how a particular InformationResource served as a source from which knowledge expressed
     in an Edge, or data used to generate this knowledge, was retrieved.
@@ -3607,8 +3603,6 @@ class RetrievalSource(InformationContentEntity):
     class_name: ClassVar[str] = "retrieval source"
     class_model_uri: ClassVar[URIRef] = BIOLINK.RetrievalSource
 
-    id: Union[str, RetrievalSourceId] = None
-    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
     resource_id: Union[str, URIorCURIE] = None
     resource_role: Union[str, "ResourceRoleEnum"] = None
     upstream_resource_ids: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
@@ -3616,11 +3610,6 @@ class RetrievalSource(InformationContentEntity):
     xref: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, RetrievalSourceId):
-            self.id = RetrievalSourceId(self.id)
-
         if self._is_empty(self.resource_id):
             self.MissingRequiredField("resource_id")
         if not isinstance(self.resource_id, URIorCURIE):
@@ -3644,11 +3633,6 @@ class RetrievalSource(InformationContentEntity):
         self.xref = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.xref]
 
         super().__post_init__(**kwargs)
-        if self._is_empty(self.category):
-            self.MissingRequiredField("category")
-        if not isinstance(self.category, list):
-            self.category = [self.category] if self.category is not None else []
-        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
 
 
 class PhysicalEssenceOrOccurrent(YAMLRoot):
@@ -8141,7 +8125,7 @@ class Association(Entity):
     qualifier: Optional[str] = None
     qualifiers: Optional[Union[Union[str, OntologyClassId], list[Union[str, OntologyClassId]]]] = empty_list()
     publications: Optional[Union[Union[str, PublicationId], list[Union[str, PublicationId]]]] = empty_list()
-    sources: Optional[Union[dict[Union[str, RetrievalSourceId], Union[dict, RetrievalSource]], list[Union[dict, RetrievalSource]]]] = empty_dict()
+    sources: Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]] = empty_list()
     has_evidence_of_type: Optional[Union[Union[str, EvidenceTypeId], list[Union[str, EvidenceTypeId]]]] = empty_list()
     has_evidence: Optional[Union[Union[str, InformationContentEntityId], list[Union[str, InformationContentEntityId]]]] = empty_list()
     knowledge_source: Optional[str] = None
@@ -8163,7 +8147,7 @@ class Association(Entity):
     object_namespace: Optional[str] = None
     subject_label_closure: Optional[Union[str, list[str]]] = empty_list()
     object_label_closure: Optional[Union[str, list[str]]] = empty_list()
-    retrieval_source_ids: Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]] = empty_list()
+    retrieval_source_ids: Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]] = empty_list()
     p_value: Optional[float] = None
     adjusted_p_value: Optional[float] = None
     p_value_adjustment_type: Optional[Union[str, "PValueAdjustmentTypeEnum"]] = None
@@ -8181,6 +8165,7 @@ class Association(Entity):
     evidence_count: Optional[int] = None
     semmed_agreement_count: Optional[int] = None
     association_basis_qualifier: Optional[Union[str, "AssociationBasisEnum"]] = None
+    hazard_classification_qualifier: Optional[str] = None
     species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
     type: Optional[Union[str, list[str]]] = empty_list()
     category: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
@@ -8230,7 +8215,7 @@ class Association(Entity):
             self.publications = [self.publications] if self.publications is not None else []
         self.publications = [v if isinstance(v, PublicationId) else PublicationId(v) for v in self.publications]
 
-        self._normalize_inlined_as_list(slot_name="sources", slot_type=RetrievalSource, key_name="id", keyed=True)
+        self._normalize_inlined_as_list(slot_name="sources", slot_type=RetrievalSource, key_name="resource id", keyed=False)
 
         if not isinstance(self.has_evidence_of_type, list):
             self.has_evidence_of_type = [self.has_evidence_of_type] if self.has_evidence_of_type is not None else []
@@ -8304,9 +8289,7 @@ class Association(Entity):
             self.object_label_closure = [self.object_label_closure] if self.object_label_closure is not None else []
         self.object_label_closure = [v if isinstance(v, str) else str(v) for v in self.object_label_closure]
 
-        if not isinstance(self.retrieval_source_ids, list):
-            self.retrieval_source_ids = [self.retrieval_source_ids] if self.retrieval_source_ids is not None else []
-        self.retrieval_source_ids = [v if isinstance(v, RetrievalSourceId) else RetrievalSourceId(v) for v in self.retrieval_source_ids]
+        self._normalize_inlined_as_list(slot_name="retrieval_source_ids", slot_type=RetrievalSource, key_name="resource id", keyed=False)
 
         if self.p_value is not None and not isinstance(self.p_value, float):
             self.p_value = float(self.p_value)
@@ -8358,6 +8341,9 @@ class Association(Entity):
 
         if self.association_basis_qualifier is not None and not isinstance(self.association_basis_qualifier, AssociationBasisEnum):
             self.association_basis_qualifier = AssociationBasisEnum(self.association_basis_qualifier)
+
+        if self.hazard_classification_qualifier is not None and not isinstance(self.hazard_classification_qualifier, str):
+            self.hazard_classification_qualifier = str(self.hazard_classification_qualifier)
 
         if self.species_context_qualifier is not None and not isinstance(self.species_context_qualifier, OrganismTaxonId):
             self.species_context_qualifier = OrganismTaxonId(self.species_context_qualifier)
@@ -9491,7 +9477,7 @@ class ChemicalEntityToChemicalDerivationAssociation(ChemicalEntityToChemicalEnti
     subject: Union[str, ChemicalEntityId] = None
     object: Union[str, ChemicalEntityId] = None
     predicate: Union[str, URIorCURIE] = None
-    catalyst_qualifier: Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]] = empty_list()
+    catalyst_qualifier: Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -9516,7 +9502,7 @@ class ChemicalEntityToChemicalDerivationAssociation(ChemicalEntityToChemicalEnti
 
         if not isinstance(self.catalyst_qualifier, list):
             self.catalyst_qualifier = [self.catalyst_qualifier] if self.catalyst_qualifier is not None else []
-        self.catalyst_qualifier = [v if isinstance(v, MacromolecularMachineMixin) else MacromolecularMachineMixin(**as_dict(v)) for v in self.catalyst_qualifier]
+        self.catalyst_qualifier = [v if isinstance(v, BiologicalEntityId) else BiologicalEntityId(v) for v in self.catalyst_qualifier]
 
         super().__post_init__(**kwargs)
         if not isinstance(self.category, list):
@@ -16059,30 +16045,30 @@ class EffectTypeEnum(EnumDefinitionImpl):
 
 class StatisticalSignificanceQualifierEnum(EnumDefinitionImpl):
     """
-    An enumeration used as a qualifier to categorize the statistical significance of an association's supporting
-    evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not
-    significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and
-    'adjusted p value' slots, which remain authoritative.
+    An enumeration used as a qualifier to categorize a source's significance judgment about an association's
+    supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement
+    when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05
+    thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.
     """
     very_strongly_significant = PermissibleValue(
         text="very_strongly_significant",
-        description="""A significance band denoting that the association meets the most stringent conventional threshold (significance statistic at or below 0.001), such that, under the null hypothesis of no association, an effect at least this large would be expected in no more than about one in a thousand comparable studies.""")
+        description="""A significance band denoting the source's most stringent significance judgment. By default, the significance statistic is at or below 0.001.""")
     strongly_significant = PermissibleValue(
         text="strongly_significant",
-        description="""A significance band denoting that the association meets a stringent conventional threshold (significance statistic at or below 0.01).""")
+        description="""A significance band denoting a stringent significance judgment. By default, the significance statistic is at or below 0.01.""")
     significant = PermissibleValue(
         text="significant",
-        description="""A significance band denoting that the association meets the standard conventional threshold (significance statistic at or below alpha = 0.05), such that, under the null hypothesis, an effect at least this large would be expected in no more than about one in twenty comparable studies.""")
+        description="""A significance band denoting that the association meets the source's standard for significance. By default, the significance statistic is at or below alpha = 0.05.""")
     suggestive = PermissibleValue(
         text="suggestive",
-        description="""A significance band denoting a borderline result (significance statistic above 0.05 but at or below roughly 0.10, sometimes extended to 0.20 in fields such as genetics) that is suggestive of, but does not conclusively support, an association.""")
+        description="""A significance band denoting a borderline result that is suggestive of, but does not conclusively support, an association. By default, the significance statistic is above 0.05 but at or below roughly 0.10; some fields, such as genetics, extend this to 0.20.""")
     not_significant = PermissibleValue(
         text="not_significant",
-        description="""A significance band denoting that the association does not meet the conventional threshold (significance statistic above 0.05), such that there is insufficient evidence to rule out the null hypothesis of no association.""")
+        description="""A significance band denoting that the association does not meet the source's standard for significance. By default, the significance statistic is above 0.05.""")
 
     _defn = EnumDefinition(
         name="StatisticalSignificanceQualifierEnum",
-        description="""An enumeration used as a qualifier to categorize the statistical significance of an association's supporting evidence into coarse bands (e.g., very strongly significant, strongly significant, significant, suggestive, not significant), conventionally anchored to alpha = 0.05. The underlying numeric value lives in the 'p value' and 'adjusted p value' slots, which remain authoritative.""",
+        description="""An enumeration used as a qualifier to categorize a source's significance judgment about an association's supporting evidence into coarse bands. Source-specific discipline or industry definitions govern band placement when available, including domain expert judgments. Otherwise, the bands use the conventional alpha = 0.05 thresholds below. The 'p value' and 'adjusted p value' slots remain authoritative whenever populated.""",
     )
 
 class CausalMechanismQualifierEnum(EnumDefinitionImpl):
@@ -16256,6 +16242,9 @@ class CausalMechanismQualifierEnum(EnumDefinitionImpl):
         description="""A modulation mechanism in which an effector reverses the normal functioning of a transporter, causing release of the substrate, rather than uptake""")
     sequestration = PermissibleValue(
         text="sequestration",
+        description="""A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.""")
+    sequestering = PermissibleValue(
+        text="sequestering",
         description="""A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.""")
     oxidoreduction = PermissibleValue(
         text="oxidoreduction",
@@ -16804,7 +16793,7 @@ slots.resource_role = Slot(uri=BIOLINK.resource_role, name="resource role", curi
                    model_uri=BIOLINK.resource_role, domain=RetrievalSource, range=Optional[Union[str, "ResourceRoleEnum"]])
 
 slots.retrieval_source_ids = Slot(uri=BIOLINK.retrieval_source_ids, name="retrieval source ids", curie=BIOLINK.curie('retrieval_source_ids'),
-                   model_uri=BIOLINK.retrieval_source_ids, domain=None, range=Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]])
+                   model_uri=BIOLINK.retrieval_source_ids, domain=None, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.full_name = Slot(uri=BIOLINK.full_name, name="full name", curie=BIOLINK.curie('full_name'),
                    model_uri=BIOLINK.full_name, domain=NamedThing, range=Optional[Union[str, LabelType]])
@@ -17217,6 +17206,9 @@ slots.disease_context_qualifier = Slot(uri=BIOLINK.disease_context_qualifier, na
 slots.association_basis_qualifier = Slot(uri=BIOLINK.association_basis_qualifier, name="association basis qualifier", curie=BIOLINK.curie('association_basis_qualifier'),
                    model_uri=BIOLINK.association_basis_qualifier, domain=Association, range=Optional[Union[str, "AssociationBasisEnum"]])
 
+slots.hazard_classification_qualifier = Slot(uri=BIOLINK.hazard_classification_qualifier, name="hazard classification qualifier", curie=BIOLINK.curie('hazard_classification_qualifier'),
+                   model_uri=BIOLINK.hazard_classification_qualifier, domain=Association, range=Optional[str])
+
 slots.statistical_significance_qualifier = Slot(uri=BIOLINK.statistical_significance_qualifier, name="statistical significance qualifier", curie=BIOLINK.curie('statistical_significance_qualifier'),
                    model_uri=BIOLINK.statistical_significance_qualifier, domain=Association, range=Optional[Union[str, "StatisticalSignificanceQualifierEnum"]])
 
@@ -17245,7 +17237,7 @@ slots.quantifier_qualifier = Slot(uri=BIOLINK.quantifier_qualifier, name="quanti
                    model_uri=BIOLINK.quantifier_qualifier, domain=Association, range=Optional[Union[str, OntologyClassId]])
 
 slots.catalyst_qualifier = Slot(uri=BIOLINK.catalyst_qualifier, name="catalyst qualifier", curie=BIOLINK.curie('catalyst_qualifier'),
-                   model_uri=BIOLINK.catalyst_qualifier, domain=Association, range=Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]])
+                   model_uri=BIOLINK.catalyst_qualifier, domain=Association, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
 
 slots.stage_qualifier = Slot(uri=BIOLINK.stage_qualifier, name="stage qualifier", curie=BIOLINK.curie('stage_qualifier'),
                    model_uri=BIOLINK.stage_qualifier, domain=Association, range=Optional[Union[str, LifeStageId]])
@@ -17758,22 +17750,22 @@ slots.is_output_of = Slot(uri=BIOLINK.is_output_of, name="is output of", curie=B
                    model_uri=BIOLINK.is_output_of, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.has_participant = Slot(uri=BIOLINK.has_participant, name="has participant", curie=BIOLINK.curie('has_participant'),
-                   model_uri=BIOLINK.has_participant, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[dict, Occurrent], list[Union[dict, Occurrent]]]])
+                   model_uri=BIOLINK.has_participant, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.catalyzes = Slot(uri=BIOLINK.catalyzes, name="catalyzes", curie=BIOLINK.curie('catalyzes'),
-                   model_uri=BIOLINK.catalyzes, domain=None, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
+                   model_uri=BIOLINK.catalyzes, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.has_catalyst = Slot(uri=BIOLINK.has_catalyst, name="has catalyst", curie=BIOLINK.curie('has_catalyst'),
-                   model_uri=BIOLINK.has_catalyst, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[dict, Occurrent], list[Union[dict, Occurrent]]]])
+                   model_uri=BIOLINK.has_catalyst, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.has_substrate = Slot(uri=BIOLINK.has_substrate, name="has substrate", curie=BIOLINK.curie('has_substrate'),
-                   model_uri=BIOLINK.has_substrate, domain=None, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
+                   model_uri=BIOLINK.has_substrate, domain=NamedThing, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
 
 slots.is_substrate_of = Slot(uri=BIOLINK.is_substrate_of, name="is substrate of", curie=BIOLINK.curie('is_substrate_of'),
-                   model_uri=BIOLINK.is_substrate_of, domain=None, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
+                   model_uri=BIOLINK.is_substrate_of, domain=None, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.participates_in = Slot(uri=BIOLINK.participates_in, name="participates in", curie=BIOLINK.curie('participates_in'),
-                   model_uri=BIOLINK.participates_in, domain=None, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
+                   model_uri=BIOLINK.participates_in, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.actively_involved_in = Slot(uri=BIOLINK.actively_involved_in, name="actively involved in", curie=BIOLINK.curie('actively_involved_in'),
                    model_uri=BIOLINK.actively_involved_in, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
@@ -18254,7 +18246,7 @@ slots.publications = Slot(uri=BIOLINK.publications, name="publications", curie=B
                    model_uri=BIOLINK.publications, domain=Association, range=Optional[Union[Union[str, PublicationId], list[Union[str, PublicationId]]]])
 
 slots.sources = Slot(uri=BIOLINK.sources, name="sources", curie=BIOLINK.curie('sources'),
-                   model_uri=BIOLINK.sources, domain=Association, range=Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]])
+                   model_uri=BIOLINK.sources, domain=Association, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.associated_environmental_context = Slot(uri=BIOLINK.associated_environmental_context, name="associated environmental context", curie=BIOLINK.curie('associated_environmental_context'),
                    model_uri=BIOLINK.associated_environmental_context, domain=Association, range=Optional[str])
@@ -18548,7 +18540,7 @@ slots.association_category = Slot(uri=BIOLINK.category, name="association_catego
                    model_uri=BIOLINK.association_category, domain=Association, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
 
 slots.association_sources = Slot(uri=BIOLINK.sources, name="association_sources", curie=BIOLINK.curie('sources'),
-                   model_uri=BIOLINK.association_sources, domain=Association, range=Optional[Union[dict[Union[str, RetrievalSourceId], Union[dict, RetrievalSource]], list[Union[dict, RetrievalSource]]]])
+                   model_uri=BIOLINK.association_sources, domain=Association, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.association_has_supporting_studies = Slot(uri=BIOLINK.has_supporting_studies, name="association_has supporting studies", curie=BIOLINK.curie('has_supporting_studies'),
                    model_uri=BIOLINK.association_has_supporting_studies, domain=Association, range=Optional[Union[dict[Union[str, StudyId], Union[dict, Study]], list[Union[dict, Study]]]])
@@ -18731,7 +18723,7 @@ slots.chemical_entity_to_chemical_derivation_association_predicate = Slot(uri=RD
                    model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_predicate, domain=ChemicalEntityToChemicalDerivationAssociation, range=Union[str, URIorCURIE])
 
 slots.chemical_entity_to_chemical_derivation_association_catalyst_qualifier = Slot(uri=BIOLINK.catalyst_qualifier, name="chemical entity to chemical derivation association_catalyst qualifier", curie=BIOLINK.curie('catalyst_qualifier'),
-                   model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_catalyst_qualifier, domain=ChemicalEntityToChemicalDerivationAssociation, range=Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]])
+                   model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_catalyst_qualifier, domain=ChemicalEntityToChemicalDerivationAssociation, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
 
 slots.chemical_entity_to_disease_or_phenotypic_feature_association_object = Slot(uri=RDF.object, name="chemical entity to disease or phenotypic feature association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.chemical_entity_to_disease_or_phenotypic_feature_association_object, domain=ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation, range=Union[str, DiseaseOrPhenotypicFeatureId])

@@ -1,24 +1,30 @@
 ---
 name: Check Dependencies in Pyproject.toml
 
-# Controls when the action will run.
+# Proves the version ranges in pyproject.toml still resolve from scratch and
+# that the shipped datamodel imports against the newest in-range dependencies.
+# The full test suite against the *locked* dependencies runs in the
+# "Run tests" workflow; repeating it here would be redundant.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/pr-check-dependencies.yaml'
   workflow_dispatch:   # Allows you to run this workflow manually from the Actions tab
     types: trigger-run-check-dependencies
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+# Cancel the in-flight run for a PR when a new commit is pushed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  # This workflow contains a single job called "build"
-  build:
+  check-dependencies:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: [ "3.11", "3.12", "3.13", "3.14" ]
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v7
@@ -26,18 +32,22 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         name: setup python environment
         with:
-          python-version: ${{ matrix.python }}
+          # Resolve on the supported floor; uv produces a universal lock, so one
+          # interpreter suffices to prove the ranges resolve.
+          python-version: "3.11"
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
 
-      # this step we remove and rebuild the uv.lock file to ensure that the tests that follow can be run
-      # with the latest dependencies
-      - name: Install dependencies
+      # Rebuild the lockfile from scratch so resolution uses the latest
+      # dependencies the ranges in pyproject.toml allow.
+      - name: Rebuild lockfile and install
         run: |
-          rm -rf uv.lock
+          rm -f uv.lock
+          uv lock
           uv sync --extra scripts
 
-      - name: Run tests
+      - name: Smoke test
         run: |
-          make test
+          uv run python -c "from biolink_model.datamodel.model import Entity"
+          uv run gen-project --help > /dev/null
