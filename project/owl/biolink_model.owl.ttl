@@ -374,7 +374,8 @@ biolink:BiologicalProcess a owl:Class ;
 	skos:broadMatch WIKIDATA:P682 ;
 	skos:definition "One or more causally connected executions of molecular functions" ;
 	skos:exactMatch <http://purl.obolibrary.org/obo/GO_0008150> , SIO:000006 , WIKIDATA:Q2996394 ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	skos:narrowMatch STY:T045 .
 biolink:BiologicalProcessOrActivity a owl:Class ;
 	rdfs:label "biological process or activity" ;
 	rdfs:subClassOf biolink:BiologicalEntity , _:c14n1041 , _:c14n1243 , _:c14n1408 , _:c14n1457 , _:c14n1586 , _:c14n1850 , _:c14n195 , _:c14n2336 , _:c14n2661 , _:c14n2692 , _:c14n2789 ;
@@ -906,9 +907,9 @@ biolink:ChemicalEntity a owl:Class ;
 	rdfs:subClassOf biolink:NamedThing , _:c14n1014 , _:c14n1090 , _:c14n1156 , _:c14n1262 , _:c14n139 , _:c14n1390 , _:c14n1525 , _:c14n1548 , _:c14n157 , _:c14n1615 , _:c14n1756 , _:c14n1771 , _:c14n1993 , _:c14n2042 , _:c14n2166 , _:c14n2246 , _:c14n2271 , _:c14n2277 , _:c14n2330 , _:c14n2484 , _:c14n2496 , _:c14n2591 , _:c14n2656 , _:c14n2709 , _:c14n374 , _:c14n381 , _:c14n450 , _:c14n51 , _:c14n549 , _:c14n65 , _:c14n724 , _:c14n76 , _:c14n818 , _:c14n837 , _:c14n922 , _:c14n924 , _:c14n949 ;
 	skos:broadMatch STY:T167 ;
 	skos:definition "A chemical entity is a physical entity that pertains to chemistry or biochemistry." ;
-	skos:exactMatch STY:T103 , <http://purl.obolibrary.org/obo/CHEBI_24431> , SIO:010004 , WIKIDATA:Q79529 ;
+	skos:exactMatch STY:T103 , STY:T120 , <http://purl.obolibrary.org/obo/CHEBI_24431> , SIO:010004 , WIKIDATA:Q79529 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch STY:T123 , STY:T131 , WIKIDATA:Q43460564 .
+	skos:narrowMatch STY:T122 , STY:T123 , STY:T131 , WIKIDATA:Q43460564 .
 biolink:ChemicalEntityAssessesNamedThingAssociation a owl:Class ;
 	rdfs:label "chemical entity assesses named thing association" ;
 	rdfs:subClassOf biolink:Association , _:c14n1044 , _:c14n149 , _:c14n1493 , _:c14n1701 , _:c14n1984 , _:c14n2123 , _:c14n298 , _:c14n445 , _:c14n644 ;
@@ -1764,7 +1765,7 @@ biolink:Food a owl:Class ;
 	rdfs:label "food" ;
 	rdfs:subClassOf biolink:ChemicalMixture ;
 	skos:definition "A substance of plant, animal, or artificial origin consumed by a living organism to provide essential nutrients, energy, and support growth and the processes of life, or to satisfy other health needs or provide a social or organoleptic experience." ;
-	skos:exactMatch <http://purl.obolibrary.org/obo/CHEBI_33290> , <http://purl.obolibrary.org/obo/FOODON_00002403> ;
+	skos:exactMatch STY:T168 , <http://purl.obolibrary.org/obo/CHEBI_33290> , <http://purl.obolibrary.org/obo/FOODON_00002403> ;
 	skos:inScheme biolink: .
 biolink:FoodAdditive a owl:Class ;
 	rdfs:label "food additive" ;
@@ -2277,7 +2278,7 @@ biolink:GrossAnatomicalStructure a owl:Class ;
 	skos:definition "An anatomical structure that has more than one cell as a part." ;
 	skos:exactMatch <http://purl.obolibrary.org/obo/UBERON_0010000> , WIKIDATA:Q4936952 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch STY:T018 , STY:T023 , STY:T024 .
+	skos:narrowMatch STY:T018 , STY:T021 , STY:T023 , STY:T024 .
 biolink:Haplotype a owl:Class ;
 	rdfs:label "haplotype" ;
 	rdfs:subClassOf biolink:BiologicalEntity , _:c14n1167 , _:c14n2254 , _:c14n227 ;
