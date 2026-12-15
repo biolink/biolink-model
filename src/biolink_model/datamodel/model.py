@@ -712,6 +712,10 @@ class AccessibleDnaRegionId(RegulatoryRegionId):
     pass
 
 
+class BindingSiteId(BiologicalEntityId):
+    pass
+
+
 class TranscriptionFactorBindingSiteId(RegulatoryRegionId):
     pass
 
@@ -4532,6 +4536,35 @@ class AccessibleDnaRegion(RegulatoryRegion):
         if not isinstance(self.subsets, list):
             self.subsets = [self.subsets] if self.subsets is not None else []
         self.subsets = [v if isinstance(v, str) else str(v) for v in self.subsets]
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
+class BindingSite(BiologicalEntity):
+    """
+    A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.
+    """
+    _inherited_slots: ClassVar[list[str]] = ["in_taxon"]
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["BindingSite"]
+    class_class_curie: ClassVar[str] = "biolink:BindingSite"
+    class_name: ClassVar[str] = "binding site"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.BindingSite
+
+    id: Union[str, BindingSiteId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, BindingSiteId):
+            self.id = BindingSiteId(self.id)
 
         super().__post_init__(**kwargs)
         if self._is_empty(self.category):
@@ -15474,8 +15507,8 @@ class OrganismTaxonToOrganismTaxonInteraction(OrganismTaxonToOrganismTaxonAssoci
 @dataclass(repr=False)
 class OrganismTaxonToEnvironmentAssociation(Association):
     """
-    An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or
-    ecological setting) in which the taxon occurs.
+    An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological
+    setting) in which the taxon occurs.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -15492,6 +15525,11 @@ class OrganismTaxonToEnvironmentAssociation(Association):
     predicate: Union[str, URIorCURIE] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, OrganismTaxonToEnvironmentAssociationId):
+            self.id = OrganismTaxonToEnvironmentAssociationId(self.id)
+
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
         if not isinstance(self.subject, OrganismTaxonId):
@@ -17691,6 +17729,12 @@ slots.located_in = Slot(uri=BIOLINK.located_in, name="located in", curie=BIOLINK
 
 slots.location_of = Slot(uri=BIOLINK.location_of, name="location of", curie=BIOLINK.curie('location_of'),
                    model_uri=BIOLINK.location_of, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
+
+slots.has_habitat = Slot(uri=BIOLINK.has_habitat, name="has habitat", curie=BIOLINK.curie('has_habitat'),
+                   model_uri=BIOLINK.has_habitat, domain=OrganismTaxon, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
+
+slots.habitat_of = Slot(uri=BIOLINK.habitat_of, name="habitat of", curie=BIOLINK.curie('habitat_of'),
+                   model_uri=BIOLINK.habitat_of, domain=NamedThing, range=Optional[Union[Union[str, OrganismTaxonId], list[Union[str, OrganismTaxonId]]]])
 
 slots.disease_has_location = Slot(uri=BIOLINK.disease_has_location, name="disease has location", curie=BIOLINK.curie('disease_has_location'),
                    model_uri=BIOLINK.disease_has_location, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])

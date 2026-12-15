@@ -53,6 +53,15 @@ def test_umls_semantic_type_mappings():
     assert "STY:T021" in gross_anatomical_structure["narrow_mappings"]  # Fully Formed Anatomical Structure
 
 
+def test_cell_or_molecular_dysfunction_mapping():
+    schema = schema_dict()
+
+    disease = schema["classes"]["disease"]
+    phenotypic_feature = schema["classes"]["phenotypic feature"]
+    assert "STY:T049" not in disease.get("narrow_mappings", [])
+    assert "STY:T049" in phenotypic_feature["narrow_mappings"]
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
     schema = schema_dict()
@@ -292,3 +301,20 @@ def test_hazard_classification_qualifier():
         assert slot.domain == "association"
         assert slot.range == "string"
         assert not slot.multivalued
+
+def test_binding_site_is_not_limited_to_regulatory_regions():
+    schema = schema_view()
+
+    binding_site = schema.get_class("binding site")
+    transcription_factor_site = schema.get_class("transcription factor binding site")
+    assert binding_site.is_a == "biological entity"
+    assert "regulatory region" not in schema.class_ancestors("binding site")
+    assert transcription_factor_site.is_a == "regulatory region"
+    assert "binding site" not in transcription_factor_site.aliases
+    assert "SO:0000235" in transcription_factor_site.exact_mappings
+    assert "SO:0000409" in binding_site.exact_mappings
+    # Both descend from biological entity. SO relates them more closely
+    # (SO:0000235 is a descendant of SO:0000409); Biolink deliberately does
+    # not yet -- the discrepancy is tracked in issue #1913.
+    for name in ("binding site", "transcription factor binding site"):
+        assert "biological entity" in schema.class_ancestors(name)
