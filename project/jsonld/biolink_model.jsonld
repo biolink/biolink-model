@@ -10972,7 +10972,6 @@
         "http://purl.obolibrary.org/obo/NCIT_R170",
         "http://purl.obolibrary.org/obo/NCIT_R166",
         "http://purl.obolibrary.org/obo/NCIT_R168",
-        "http://purl.obolibrary.org/obo/RO_0002303",
         "http://purl.obolibrary.org/obo/SNOMED_has_finding_site",
         "http://purl.obolibrary.org/obo/SNOMED_has_indirect_procedure_site",
         "http://purl.obolibrary.org/obo/SNOMED_has_inherent_location"
@@ -11015,6 +11014,55 @@
       "owner": "location_of",
       "inverse": "located_in",
       "range": "NamedThing",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "has_habitat",
+      "definition_uri": "https://w3id.org/biolink/vocab/has_habitat",
+      "annotations": [
+        {
+          "tag": "canonical_predicate",
+          "value": true,
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Relates an organism taxon to a habitat, biome, or other environmental context in which members of the taxon occur: populations of the taxon possess adaptations (evolved naturally or via artificial selection) that permit them to exist and grow there.",
+      "in_subset": [
+        "translator_minimal"
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "exact_mappings": [
+        "http://purl.obolibrary.org/obo/RO_0002303"
+      ],
+      "narrow_mappings": [
+        "http://purl.obolibrary.org/obo/RO_0008509"
+      ],
+      "is_a": "related_to_at_instance_level",
+      "domain": "OrganismTaxon",
+      "slot_uri": "https://w3id.org/biolink/vocab/has_habitat",
+      "inherited": true,
+      "owner": "has_habitat",
+      "inverse": "habitat_of",
+      "range": "NamedThing",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "habitat_of",
+      "definition_uri": "https://w3id.org/biolink/vocab/habitat_of",
+      "description": "Relates a habitat, biome, or other environmental context to an organism taxon whose members occur in it.",
+      "in_subset": [
+        "translator_minimal"
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "related_to_at_instance_level",
+      "domain": "NamedThing",
+      "slot_uri": "https://w3id.org/biolink/vocab/habitat_of",
+      "inherited": true,
+      "owner": "habitat_of",
+      "inverse": "has_habitat",
+      "range": "OrganismTaxon",
       "multivalued": true,
       "@type": "SlotDefinition"
     },
@@ -29018,6 +29066,7 @@
       "domain_of": [
         "OrganismTaxonToEnvironmentAssociation"
       ],
+      "subproperty_of": "has_habitat",
       "is_usage_slot": true,
       "usage_slot_name": "predicate",
       "range": "uriorcurie",
@@ -47198,10 +47247,9 @@
     {
       "name": "OrganismTaxonToEnvironmentAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/OrganismTaxonToEnvironmentAssociation",
-      "description": "An abstract association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.",
+      "description": "An association between an organism taxon and an environmental context (e.g., a habitat, biome, or ecological setting) in which the taxon occurs.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "Association",
-      "abstract": true,
       "slots": [
         "id",
         "iri",
@@ -47265,13 +47313,18 @@
       ],
       "slot_usage": {},
       "class_uri": "https://w3id.org/biolink/vocab/OrganismTaxonToEnvironmentAssociation",
+      "defining_slots": [
+        "subject",
+        "predicate",
+        "object"
+      ],
       "@type": "ClassDefinition"
     }
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-15T02:11:07",
-  "source_file_size": 548644,
+  "source_file_date": "2026-12-15T02:18:47",
+  "source_file_size": 549579,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
