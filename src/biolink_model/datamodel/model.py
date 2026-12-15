@@ -9477,7 +9477,7 @@ class ChemicalEntityToChemicalDerivationAssociation(ChemicalEntityToChemicalEnti
     subject: Union[str, ChemicalEntityId] = None
     object: Union[str, ChemicalEntityId] = None
     predicate: Union[str, URIorCURIE] = None
-    catalyst_qualifier: Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]] = empty_list()
+    catalyst_qualifier: Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -9502,7 +9502,7 @@ class ChemicalEntityToChemicalDerivationAssociation(ChemicalEntityToChemicalEnti
 
         if not isinstance(self.catalyst_qualifier, list):
             self.catalyst_qualifier = [self.catalyst_qualifier] if self.catalyst_qualifier is not None else []
-        self.catalyst_qualifier = [v if isinstance(v, MacromolecularMachineMixin) else MacromolecularMachineMixin(**as_dict(v)) for v in self.catalyst_qualifier]
+        self.catalyst_qualifier = [v if isinstance(v, BiologicalEntityId) else BiologicalEntityId(v) for v in self.catalyst_qualifier]
 
         super().__post_init__(**kwargs)
         if not isinstance(self.category, list):
@@ -17234,7 +17234,7 @@ slots.quantifier_qualifier = Slot(uri=BIOLINK.quantifier_qualifier, name="quanti
                    model_uri=BIOLINK.quantifier_qualifier, domain=Association, range=Optional[Union[str, OntologyClassId]])
 
 slots.catalyst_qualifier = Slot(uri=BIOLINK.catalyst_qualifier, name="catalyst qualifier", curie=BIOLINK.curie('catalyst_qualifier'),
-                   model_uri=BIOLINK.catalyst_qualifier, domain=Association, range=Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]])
+                   model_uri=BIOLINK.catalyst_qualifier, domain=Association, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
 
 slots.stage_qualifier = Slot(uri=BIOLINK.stage_qualifier, name="stage qualifier", curie=BIOLINK.curie('stage_qualifier'),
                    model_uri=BIOLINK.stage_qualifier, domain=Association, range=Optional[Union[str, LifeStageId]])
@@ -18720,7 +18720,7 @@ slots.chemical_entity_to_chemical_derivation_association_predicate = Slot(uri=RD
                    model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_predicate, domain=ChemicalEntityToChemicalDerivationAssociation, range=Union[str, URIorCURIE])
 
 slots.chemical_entity_to_chemical_derivation_association_catalyst_qualifier = Slot(uri=BIOLINK.catalyst_qualifier, name="chemical entity to chemical derivation association_catalyst qualifier", curie=BIOLINK.curie('catalyst_qualifier'),
-                   model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_catalyst_qualifier, domain=ChemicalEntityToChemicalDerivationAssociation, range=Optional[Union[Union[dict, MacromolecularMachineMixin], list[Union[dict, MacromolecularMachineMixin]]]])
+                   model_uri=BIOLINK.chemical_entity_to_chemical_derivation_association_catalyst_qualifier, domain=ChemicalEntityToChemicalDerivationAssociation, range=Optional[Union[Union[str, BiologicalEntityId], list[Union[str, BiologicalEntityId]]]])
 
 slots.chemical_entity_to_disease_or_phenotypic_feature_association_object = Slot(uri=RDF.object, name="chemical entity to disease or phenotypic feature association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.chemical_entity_to_disease_or_phenotypic_feature_association_object, domain=ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation, range=Union[str, DiseaseOrPhenotypicFeatureId])

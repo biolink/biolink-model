@@ -6799,6 +6799,16 @@
       "name": "catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "a qualifier that connects an association between two causally connected entities (for example, two chemical entities, or a chemical entity in that changes location) and the gene product, gene, or complex that enables or catalyzes the change.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "association_slot",
       "domain": "Association",
@@ -6807,10 +6817,8 @@
       "domain_of": [
         "ChemicalEntityToChemicalDerivationAssociation"
       ],
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -19564,6 +19572,16 @@
       "name": "chemical_entity_to_chemical_derivation_association_catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
       "description": "this connects the derivation edge to the chemical entity that catalyzes the reaction that causes the subject chemical to transform into the object chemical.",
+      "comments": [
+        "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
+      ],
+      "examples": [
+        {
+          "value": "UniProtKB:P23141",
+          "description": "liver carboxylesterase 1 (CES1)",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "catalyst_qualifier",
       "domain": "ChemicalEntityToChemicalDerivationAssociation",
@@ -19575,10 +19593,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "catalyst qualifier",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -39394,6 +39410,26 @@
       "name": "ChemicalEntityToChemicalDerivationAssociation",
       "definition_uri": "https://w3id.org/biolink/vocab/ChemicalEntityToChemicalDerivationAssociation",
       "description": "A causal relationship between two chemical entities, where the subject represents the upstream entity and the object represents the downstream. For any such association there is an implicit reaction: IF R has-input C1 AND R has-output C2 AND R enabled-by P AND R type Reaction THEN C1 derives-into C2 catalyst qualifier P",
+      "examples": [
+        {
+          "object": {
+            "subject": "CHEBI:85973",
+            "predicate": "biolink:has_metabolite",
+            "object": "UNII:9O1PTP64VA",
+            "category": "biolink:ChemicalEntityToChemicalDerivationAssociation",
+            "knowledge_level": "knowledge_assertion",
+            "agent_type": "manual_agent",
+            "publications": [
+              "PMID:22936313"
+            ],
+            "species_context_qualifier": "NCBITaxon:9606",
+            "catalyst_qualifier": [
+              "UniProtKB:P23141"
+            ]
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "ChemicalEntityToChemicalEntityAssociation",
       "slots": [
@@ -47204,8 +47240,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-14T16:51:54",
-  "source_file_size": 546804,
+  "source_file_date": "2026-12-15T01:15:47",
+  "source_file_size": 547695,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

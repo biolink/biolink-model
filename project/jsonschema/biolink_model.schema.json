@@ -20928,6 +20928,23 @@
                 }
             ],
             "description": "A causal relationship between two chemical entities, where the subject represents the upstream entity and the object represents the downstream. For any such association there is an implicit reaction: IF R has-input C1 AND R has-output C2 AND R enabled-by P AND R type Reaction THEN C1 derives-into C2 catalyst qualifier P",
+            "examples": [
+                {
+                    "agent_type": "manual_agent",
+                    "catalyst_qualifier": [
+                        "UniProtKB:P23141"
+                    ],
+                    "category": "biolink:ChemicalEntityToChemicalDerivationAssociation",
+                    "knowledge_level": "knowledge_assertion",
+                    "object": "UNII:9O1PTP64VA",
+                    "predicate": "biolink:has_metabolite",
+                    "publications": [
+                        "PMID:22936313"
+                    ],
+                    "species_context_qualifier": "NCBITaxon:9606",
+                    "subject": "CHEBI:85973"
+                }
+            ],
             "properties": {
                 "adjusted_p_value": {
                     "description": "The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.",
@@ -20969,8 +20986,13 @@
                 },
                 "catalyst_qualifier": {
                     "description": "this connects the derivation edge to the chemical entity that catalyzes the reaction that causes the subject chemical to transform into the object chemical.",
+                    "examples": [
+                        [
+                            "UniProtKB:P23141"
+                        ]
+                    ],
                     "items": {
-                        "$ref": "#/$defs/MacromolecularMachineMixin"
+                        "type": "string"
                     },
                     "type": [
                         "array",

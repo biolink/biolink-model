@@ -2303,12 +2303,19 @@ slots:
   catalyst qualifier:
     is_a: association slot
     multivalued: true
-    range: macromolecular machine mixin
+    range: biological entity
     description: >-
       a qualifier that connects an association between two causally connected
       entities (for example, two chemical entities, or a chemical entity in
       that changes location) and the gene product, gene, or complex that
       enables or catalyzes the change.
+    comments:
+      - The range is biological entity to allow identifier (CURIE) values, but values
+        should be the catalyst of the change (a gene, gene product, or macromolecular
+        complex), not a disease, phenotype, or other biological entity.
+    examples:
+      - value: UniProtKB:P23141
+        description: liver carboxylesterase 1 (CES1)
 
   stage qualifier:
     description: >-
@@ -11550,6 +11557,17 @@ classes:
           this connects the derivation edge to the chemical entity that
           catalyzes the reaction that causes the subject chemical to
           transform into the object chemical.
+    examples:
+      - object:
+          subject: CHEBI:85973  # edoxaban
+          predicate: biolink:has_metabolite
+          object: UNII:9O1PTP64VA  # edoxaban metabolite M4
+          category: biolink:ChemicalEntityToChemicalDerivationAssociation
+          knowledge_level: knowledge_assertion
+          agent_type: manual_agent
+          publications: ["PMID:22936313"]
+          species_context_qualifier: NCBITaxon:9606
+          catalyst_qualifier: ["UniProtKB:P23141"]  # carboxylesterase 1 (CES1), the enzyme mediating this metabolism
 
   chemical entity to disease or phenotypic feature association:
     description: >-

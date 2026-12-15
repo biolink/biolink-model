@@ -1605,7 +1605,7 @@ linkml:Sparqlpath xsd:string
 <ChemicalEntityToChemicalDerivationAssociation> CLOSED {
     (  $<ChemicalEntityToChemicalDerivationAssociation_tes> (  &<ChemicalEntityToChemicalEntityAssociation_tes> ;
           rdf:type [ <ChemicalEntityToChemicalEntityAssociation> ] ? ;
-          <catalyst_qualifier> @<MacromolecularMachineMixin> * ;
+          <catalyst_qualifier> @<BiologicalEntity> * ;
           rdf:subject @<ChemicalEntity> ;
           rdf:object @<ChemicalEntity> ;
           rdf:predicate [ <derives_into> <has_metabolite> ]
