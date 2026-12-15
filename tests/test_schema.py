@@ -1,6 +1,17 @@
 from _schema_cache import schema_dict, schema_view, validate
 
 
+def test_study_abstract():
+    schema = schema_view()
+
+    for class_name in ("study", "clinical trial"):
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        abstract = slots["abstract"]
+        assert abstract.range == "string"
+        assert not abstract.required
+        assert not abstract.multivalued
+
+
 def test_ontology_class_description_uses_biolink_prefix():
     schema = schema_dict()
 
