@@ -4747,7 +4747,6 @@ slots:
       - NCIT:R170
       - NCIT:R166
       - NCIT:R168
-      - RO:0002303
       - SNOMED:has_finding_site
       - SNOMED:has_indirect_procedure_site
       - SNOMED:has_inherent_location
@@ -4774,6 +4773,35 @@ slots:
     narrow_mappings:
       - SNOMED:inherent_location_of
       - NCIT:Anatomic_Structure_Has_Location_Role
+
+  has habitat:
+    is_a: related to at instance level
+    description: >-
+      Relates an organism taxon to a habitat, biome, or other environmental
+      context in which members of the taxon occur: populations of the taxon
+      possess adaptations (evolved naturally or via artificial selection)
+      that permit them to exist and grow there.
+    domain: organism taxon
+    range: named thing
+    in_subset:
+      - translator_minimal
+    annotations:
+      canonical_predicate: true
+    exact_mappings:
+      - RO:0002303
+    narrow_mappings:
+      - RO:0008509
+
+  habitat of:
+    is_a: related to at instance level
+    description: >-
+      Relates a habitat, biome, or other environmental context to an
+      organism taxon whose members occur in it.
+    domain: named thing
+    range: organism taxon
+    in_subset:
+      - translator_minimal
+    inverse: has habitat
 
   disease has location:
     description: >-
@@ -13977,11 +14005,14 @@ classes:
 
   organism taxon to environment association:
     description: >-
-      An abstract association between an organism taxon and an environmental
+      An association between an organism taxon and an environmental
       context (e.g., a habitat, biome, or ecological setting) in which the
       taxon occurs.
     is_a: association
-    abstract: true
+    defining_slots:
+      - subject
+      - predicate
+      - object
     slot_usage:
       subject:
         range: organism taxon
@@ -13993,6 +14024,7 @@ classes:
         description: >-
           the environment in which the organism occurs
       predicate:
+        subproperty_of: has habitat
         description: >-
           predicate describing the relationship between the taxon and the environment
 
