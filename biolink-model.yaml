@@ -8912,8 +8912,16 @@ classes:
     exact_mappings:
       - SO:0002331
 
+  binding site:
+    description: >-
+      A region of a molecular entity, such as a protein or nucleic acid,
+      to which another molecular entity can bind.
+    is_a: biological entity
+    exact_mappings:
+      - SO:0000409
+
   transcription factor binding site:
-    aliases: ['tf binding site', 'binding site']
+    aliases: ['tf binding site']
     description: >-
       A region (or regions) of the genome that contains a region of DNA known or predicted
       to bind a protein that modulates gene transcription
