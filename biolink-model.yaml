@@ -7185,6 +7185,12 @@ slots:
       A uri or curie pointing to information about the methodology used to generate the data produced by a study.
     range: uriorcurie
 
+  abstract:
+    is_a: study metadata
+    description: >-
+      The body of the abstract describing a study.
+    range: string
+
   study size:
     is_a: study metadata
     description: >-
@@ -7899,6 +7905,7 @@ classes:
     is_a: activity
     description: a detailed investigation and/or analysis
     slots:
+      - abstract
       - has study results
       - study method types
       - study method description
