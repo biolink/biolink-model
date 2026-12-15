@@ -302,6 +302,29 @@ def test_hazard_classification_qualifier():
         assert slot.range == "string"
         assert not slot.multivalued
 
+def test_care_site_is_a_geographic_location():
+    # Care sites are facilities/sites of care delivery, not organizations:
+    # OPMI places 'care site' under BFO site, NCIT puts 'Site of Care
+    # Delivery' under Geographic Area, and ENVO/OMRSE model healthcare
+    # facilities as material facilities (see #1605).
+    schema = schema_view()
+
+    care_site = schema.get_class("care site")
+    assert care_site.is_a == "geographic location"
+    assert "planetary entity" in schema.class_ancestors("care site")
+    assert "administrative entity" not in schema.class_ancestors("care site")
+    assert "OPMI:0000479" in care_site.exact_mappings
+    assert "NCIT:C19696" in care_site.exact_mappings
+    assert "SNOMEDCT:43741000" in care_site.exact_mappings
+    for facility in ("NCIT:C21541", "ENVO:03501134", "OMRSE:00000102", "SNOMEDCT:257622000"):
+        assert facility in care_site.narrow_mappings
+
+    # The issue's requested care_site_id / care_site_name attributes are the
+    # inherited id and name slots.
+    slots = {slot.name: slot for slot in schema.class_induced_slots("care site")}
+    assert slots["id"].identifier and slots["id"].required
+    assert slots["name"].range == "label type"
+    
 def test_binding_site_is_not_limited_to_regulatory_regions():
     schema = schema_view()
 
@@ -318,3 +341,4 @@ def test_binding_site_is_not_limited_to_regulatory_regions():
     # not yet -- the discrepancy is tracked in issue #1913.
     for name in ("binding site", "transcription factor binding site"):
         assert "biological entity" in schema.class_ancestors(name)
+

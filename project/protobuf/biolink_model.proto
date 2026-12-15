@@ -1,7 +1,7 @@
 syntax = "proto3";
 package biolink_model;
 // metamodel_version: 1.12.0
-// version: 4.5.0
+// version: 4.6.0
 // A region (or regions) of a chromatinized genome that has been measured to be more accessible to an enzyme such as DNase-I or Tn5 Transpose
 message AccessibleDnaRegion {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -1319,6 +1319,51 @@ message BehavioralFeature {
 // An outcome resulting from an exposure event which is the manifestation of human behavior.
 message BehavioralOutcome {
 }
+// A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.
+message BindingSite {
+  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
+  string id = 1;
+  // An IRI for an entity. This is determined by the id using expansion rules.
+  string iri = 2;
+  // An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.
+  repeated string type = 3;
+  // A human-readable name for an attribute or entity.
+  string name = 4;
+  // a human-readable description of an entity
+  string description = 5;
+  // connects any entity to an attribute
+  repeated Attribute has_attribute = 6;
+  // A boolean flag indicating that an entity is no longer considered current or valid.
+  bool deprecated = 7;
+  // The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.
+  repeated string provided_by = 8;
+  // A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.
+  repeated string xref = 9;
+  // a long-form human readable name for a thing
+  string full_name = 10;
+  // Alternate human-readable names for a thing
+  repeated string synonym = 11;
+  // An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.
+  repeated string exact_synonym = 12;
+  // An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.
+  repeated string broad_synonym = 13;
+  // An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.
+  repeated string narrow_synonym = 14;
+  // An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.
+  repeated string related_synonym = 15;
+  // A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.
+  repeated string equivalent_identifiers = 16;
+  // Information content (IC) value for a term, primarily from Automats.
+  float information_content = 17;
+  // A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.
+  string taxon = 18;
+  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
+  repeated string category = 19;
+  // connects an entity to its taxonomic classification. Only certain kinds of entities can be taxonomically classified; see 'thing with taxon'
+  repeated OrganismTaxon in_taxon = 20;
+  // The human readable scientific name for the taxon of the entity.
+  string in_taxon_label = 21;
+}
 // A heterogeneous substance that contains genomic material or is the product of a biological process.
 message BiologicalEntity {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -2074,6 +2119,51 @@ message BookChapter {
   string volume = 32;
   // chapter of a book
   string chapter = 33;
+}
+// A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.
+message CareSite {
+  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
+  string id = 1;
+  // An IRI for an entity. This is determined by the id using expansion rules.
+  string iri = 2;
+  // An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.
+  repeated string type = 3;
+  // A human-readable name for an attribute or entity.
+  string name = 4;
+  // a human-readable description of an entity
+  string description = 5;
+  // connects any entity to an attribute
+  repeated Attribute has_attribute = 6;
+  // A boolean flag indicating that an entity is no longer considered current or valid.
+  bool deprecated = 7;
+  // The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.
+  repeated string provided_by = 8;
+  // A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.
+  repeated string xref = 9;
+  // a long-form human readable name for a thing
+  string full_name = 10;
+  // Alternate human-readable names for a thing
+  repeated string synonym = 11;
+  // An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.
+  repeated string exact_synonym = 12;
+  // An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.
+  repeated string broad_synonym = 13;
+  // An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.
+  repeated string narrow_synonym = 14;
+  // An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.
+  repeated string related_synonym = 15;
+  // A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.
+  repeated string equivalent_identifiers = 16;
+  // Information content (IC) value for a term, primarily from Automats.
+  float information_content = 17;
+  // A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.
+  string taxon = 18;
+  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
+  repeated string category = 19;
+  // latitude
+  float latitude = 20;
+  // longitude
+  float longitude = 21;
 }
 // An individual (human) organism that has a patient role in some clinical context.
 message Case {

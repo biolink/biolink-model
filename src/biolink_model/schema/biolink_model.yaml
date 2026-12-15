@@ -6,7 +6,7 @@ license: https://www.apache.org/licenses/LICENSE-2.0
 
 # Version should be kept in sync with primary Git repository release tag
 
-version: 4.5.0
+version: 4.6.0
 
 ## ------------
 ##
@@ -8570,6 +8570,30 @@ classes:
     slots:
       - timepoint
 
+  care site:
+    is_a: geographic location
+    description: >-
+      A site at which healthcare is delivered, such as a hospital, clinic, ward,
+      or other healthcare facility or a unit within one. Corresponds to the
+      OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the
+      care site identifier and name.
+    exact_mappings:
+       # care site (OMOP-aligned)
+      - OPMI:0000479
+       # Site of Care Delivery
+      - NCIT:C19696
+       # Site of care (environment)
+      - SNOMEDCT:43741000
+    narrow_mappings:
+       # Healthcare Facility
+      - NCIT:C21541
+       # healthcare facility
+      - ENVO:03501134
+       # healthcare facility
+      - OMRSE:00000102
+       # Healthcare facility (environment)
+      - SNOMEDCT:257622000
+
    ## Biological Sciences
 
   thing with taxon:
@@ -8912,8 +8936,16 @@ classes:
     exact_mappings:
       - SO:0002331
 
+  binding site:
+    description: >-
+      A region of a molecular entity, such as a protein or nucleic acid,
+      to which another molecular entity can bind.
+    is_a: biological entity
+    exact_mappings:
+      - SO:0000409
+
   transcription factor binding site:
-    aliases: ['tf binding site', 'binding site']
+    aliases: ['tf binding site']
     description: >-
       A region (or regions) of the genome that contains a region of DNA known or predicted
       to bind a protein that modulates gene transcription
@@ -9623,8 +9655,6 @@ classes:
       - STY:T020
        # Mental or behavioral disfunction
       - STY:T048
-      # (Cell or Molecular Dysfunction)
-      - STY:T049
       # (Neoplastic Process)
       - STY:T191
       # disease susceptibility
@@ -9673,6 +9703,7 @@ classes:
       - SNOMEDCT:8116006  # documented as phenotypic finding and phenotype, also referred to as "SCTID:8116006" at SNOMEDCT
       - MESH:D010641  # phenotype
     narrow_mappings:
+      - STY:T049  # Cell or Molecular Dysfunction
       - STY:T184  # Sign or Symptom
       - WIKIDATA:Q169872  # Sign or Symptom
        # presentation of a disease in clinical medicine

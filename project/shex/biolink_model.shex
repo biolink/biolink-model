@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 4.5.0
+# version: 4.6.0
 BASE <https://w3id.org/biolink/vocab/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -576,11 +576,20 @@ linkml:Sparqlpath xsd:string
     )
 }
 
+<BindingSite> CLOSED {
+    (  $<BindingSite_tes> (  &<BiologicalEntity_tes> ;
+          rdf:type [ <BiologicalEntity> ] ?
+       ) ;
+       rdf:type [ <BindingSite> ]
+    )
+}
+
 <BiologicalEntity>  (
-    @<BiologicalProcessOrActivity> OR @<CodingSequence> OR @<DiseaseOrPhenotypicFeature> OR @<Exon> OR @<Gene> OR @<GeneFamily> OR
-    @<GeneticInheritance> OR @<Genome> OR @<Genotype> OR @<Haplotype> OR @<MacromolecularComplex> OR @<NucleicAcidSequenceMotif> OR
-    @<NucleosomeModification> OR @<OrganismalEntity> OR @<Polypeptide> OR @<PosttranslationalModification> OR @<ProteinDomain> OR
-    @<ProteinFamily> OR @<ReagentTargetedGene> OR @<RegulatoryRegion> OR @<SequenceVariant> OR @<Transcript>
+    @<BindingSite> OR @<BiologicalProcessOrActivity> OR @<CodingSequence> OR @<DiseaseOrPhenotypicFeature> OR @<Exon> OR @<Gene> OR
+    @<GeneFamily> OR @<GeneticInheritance> OR @<Genome> OR @<Genotype> OR @<Haplotype> OR @<MacromolecularComplex> OR
+    @<NucleicAcidSequenceMotif> OR @<NucleosomeModification> OR @<OrganismalEntity> OR @<Polypeptide> OR
+    @<PosttranslationalModification> OR @<ProteinDomain> OR @<ProteinFamily> OR @<ReagentTargetedGene> OR @<RegulatoryRegion> OR
+    @<SequenceVariant> OR @<Transcript>
 )
 
 <BiologicalEntity_struct> {
@@ -695,6 +704,14 @@ linkml:Sparqlpath xsd:string
           <chapter> @<String> ?
        ) ;
        rdf:type [ <BookChapter> ]
+    )
+}
+
+<CareSite> CLOSED {
+    (  $<CareSite_tes> (  &<GeographicLocation_tes> ;
+          rdf:type [ <GeographicLocation> ] ?
+       ) ;
+       rdf:type [ <CareSite> ]
     )
 }
 
@@ -6424,7 +6441,7 @@ linkml:Sparqlpath xsd:string
           ) ;
           rdf:type [ <GeographicLocation> ]
        )
-    } OR @<GeographicLocationAtTime>
+    } OR @<CareSite> OR @<GeographicLocationAtTime>
 )
 
 <GeographicLocationAtTime> CLOSED {

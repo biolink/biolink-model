@@ -2,7 +2,7 @@
   "name": "Biolink-Model",
   "description": "Entity and association taxonomy and datamodel for life-sciences data",
   "id": "https://w3id.org/biolink/vocab/",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "imports": [
     "linkml:types",
     "attributes"
@@ -31812,6 +31812,50 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "CareSite",
+      "definition_uri": "https://w3id.org/biolink/vocab/CareSite",
+      "description": "A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "exact_mappings": [
+        "OPMI:0000479",
+        "NCIT:C19696",
+        "SNOMEDCT:43741000"
+      ],
+      "narrow_mappings": [
+        "NCIT:C21541",
+        "ENVO:03501134",
+        "OMRSE:00000102",
+        "SNOMEDCT:257622000"
+      ],
+      "is_a": "GeographicLocation",
+      "slots": [
+        "id",
+        "iri",
+        "type",
+        "name",
+        "description",
+        "has_attribute",
+        "deprecated",
+        "provided_by",
+        "xref",
+        "full_name",
+        "synonym",
+        "exact_synonym",
+        "broad_synonym",
+        "narrow_synonym",
+        "related_synonym",
+        "equivalent_identifiers",
+        "information_content",
+        "taxon",
+        "named_thing_category",
+        "latitude",
+        "longitude"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/biolink/vocab/CareSite",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "ThingWithTaxon",
       "definition_uri": "https://w3id.org/biolink/vocab/ThingWithTaxon",
       "description": "A mixin that can be used on any entity that can be taxonomically classified. This includes individual organisms; genes, their products and other molecular entities; body parts; biological processes",
@@ -32462,13 +32506,48 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "BindingSite",
+      "definition_uri": "https://w3id.org/biolink/vocab/BindingSite",
+      "description": "A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "exact_mappings": [
+        "SO:0000409"
+      ],
+      "is_a": "BiologicalEntity",
+      "slots": [
+        "id",
+        "iri",
+        "type",
+        "name",
+        "description",
+        "has_attribute",
+        "deprecated",
+        "provided_by",
+        "xref",
+        "full_name",
+        "synonym",
+        "exact_synonym",
+        "broad_synonym",
+        "narrow_synonym",
+        "related_synonym",
+        "equivalent_identifiers",
+        "information_content",
+        "taxon",
+        "named_thing_category",
+        "in_taxon",
+        "in_taxon_label"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/biolink/vocab/BindingSite",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "TranscriptionFactorBindingSite",
       "definition_uri": "https://w3id.org/biolink/vocab/TranscriptionFactorBindingSite",
       "description": "A region (or regions) of the genome that contains a region of DNA known or predicted to bind a protein that modulates gene transcription",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "aliases": [
-        "tf binding site",
-        "binding site"
+        "tf binding site"
       ],
       "exact_mappings": [
         "SO:0000235"
@@ -34221,7 +34300,6 @@
         "STY:T019",
         "STY:T020",
         "STY:T048",
-        "STY:T049",
         "STY:T191",
         "MONDO:0042489"
       ],
@@ -34305,6 +34383,7 @@
         "MESH:D010641"
       ],
       "narrow_mappings": [
+        "STY:T049",
         "STY:T184",
         "WIKIDATA:Q169872",
         "WIKIDATA:Q25203551",
@@ -47323,8 +47402,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-15T02:18:47",
-  "source_file_size": 549579,
+  "source_file_date": "2026-12-15T02:39:07",
+  "source_file_size": 550550,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

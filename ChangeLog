@@ -1,5 +1,31 @@
 CHANGES
 =======
+4.6.0
+-----
+## What's Changed
+* Expand OntologyClass identifier prefixes by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1884
+* Correct ClinVar CURIE expansions by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1885
+* Add p-value adjustment type to associations by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1886
+* Allow expert significance judgments without p-values by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1887
+* Add ICD10CM as a Disease identifier prefix by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1888
+* Add PathBank identifier prefix to ingest classes by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1889
+* Remove identifiers from embedded retrieval sources by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1890
+* Add hazard classification qualifier by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1891
+* Correct participation predicate endpoints by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1892
+* Clarify substrate predicate semantics by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1893
+* Use catalyst qualifier for enzyme context on chemical metabolism associations by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1894
+* Document namespaces for local instance identifiers by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1895
+* Map ChEMBL action types to causal mechanisms by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1896
+* Cover routes of delivery inheritance for chemical entities by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1897
+* Add regression coverage for injection delivery routes by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1898
+* Add a habitat predicate for organism taxa by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1899
+* Bump curies from 0.14.6 to 0.15.10 by @dependabot in https://github.com/biolink/biolink-model/pull/1901
+* CI: speed up PR checks (min/max Python matrix, dedupe, slim dependency check) by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1910
+* Speed up test suite 6x by sharing schema parsing and validation setup by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1911
+* Add UMLS semantic type mappings (combines #1905-#1909) by @sierra-moxon in https://github.com/biolink/biolink-model/pull/1912
+
+**Full Changelog**: https://github.com/biolink/biolink-model/compare/v4.5.0...v4.6.0
+
 4.5.0
 -----
 ## What's Changed

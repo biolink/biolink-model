@@ -59,7 +59,7 @@ from linkml_runtime.linkml_model.types import Boolean, Date, Double, Float, Inte
 from linkml_runtime.utils.metamodelcore import Bool, URIorCURIE, XSDDate, XSDTime
 
 metamodel_version = "1.12.0"
-version = "4.5.0"
+version = "4.6.0"
 
 # Namespaces
 AGRKB = CurieNamespace('AGRKB', 'https://www.alliancegenome.org/')
@@ -213,6 +213,8 @@ OGMS = CurieNamespace('OGMS', 'http://purl.obolibrary.org/obo/OGMS_')
 OMIM = CurieNamespace('OMIM', 'http://purl.obolibrary.org/obo/OMIM_')
 OMIM_PS = CurieNamespace('OMIM_PS', 'https://www.omim.org/phenotypicSeries/')
 OMIT = CurieNamespace('OMIT', 'http://purl.obolibrary.org/obo/OMIT_')
+OMRSE = CurieNamespace('OMRSE', 'http://purl.obolibrary.org/obo/OMRSE_')
+OPMI = CurieNamespace('OPMI', 'http://example.org/UNKNOWN/OPMI/')
 ORCID = CurieNamespace('ORCID', 'https://orcid.org/')
 ORDO = CurieNamespace('ORDO', 'http://www.orpha.net/ORDO/')
 PANTHER_FAMILY = CurieNamespace('PANTHER_FAMILY', 'https://bioregistry.io/panther.family:')
@@ -680,6 +682,10 @@ class GeographicLocationAtTimeId(GeographicLocationId):
     pass
 
 
+class CareSiteId(GeographicLocationId):
+    pass
+
+
 class BiologicalEntityId(NamedThingId):
     pass
 
@@ -709,6 +715,10 @@ class RegulatoryRegionId(BiologicalEntityId):
 
 
 class AccessibleDnaRegionId(RegulatoryRegionId):
+    pass
+
+
+class BindingSiteId(BiologicalEntityId):
     pass
 
 
@@ -4116,6 +4126,37 @@ class GeographicLocationAtTime(GeographicLocation):
 
 
 @dataclass(repr=False)
+class CareSite(GeographicLocation):
+    """
+    A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit
+    within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site
+    identifier and name.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["CareSite"]
+    class_class_curie: ClassVar[str] = "biolink:CareSite"
+    class_name: ClassVar[str] = "care site"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.CareSite
+
+    id: Union[str, CareSiteId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, CareSiteId):
+            self.id = CareSiteId(self.id)
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
 class ThingWithTaxon(YAMLRoot):
     """
     A mixin that can be used on any entity that can be taxonomically classified. This includes individual organisms;
@@ -4532,6 +4573,35 @@ class AccessibleDnaRegion(RegulatoryRegion):
         if not isinstance(self.subsets, list):
             self.subsets = [self.subsets] if self.subsets is not None else []
         self.subsets = [v if isinstance(v, str) else str(v) for v in self.subsets]
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
+class BindingSite(BiologicalEntity):
+    """
+    A region of a molecular entity, such as a protein or nucleic acid, to which another molecular entity can bind.
+    """
+    _inherited_slots: ClassVar[list[str]] = ["in_taxon"]
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["BindingSite"]
+    class_class_curie: ClassVar[str] = "biolink:BindingSite"
+    class_name: ClassVar[str] = "binding site"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.BindingSite
+
+    id: Union[str, BindingSiteId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, BindingSiteId):
+            self.id = BindingSiteId(self.id)
 
         super().__post_init__(**kwargs)
         if self._is_empty(self.category):
