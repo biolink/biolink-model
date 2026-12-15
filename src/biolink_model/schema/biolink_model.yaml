@@ -8668,10 +8668,12 @@ classes:
       - SIO:010004  # Chemical entity
       - WIKIDATA:Q79529  # Chemical substance
       - STY:T103  # Chemical
+      - STY:T120  # Chemical Viewed Functionally
     broad_mappings:
       - STY:T167  # Substance, children include food, body substance, chemical.
     narrow_mappings:
       - WIKIDATA:Q43460564
+      - STY:T122  # (bmm, full name: Biomedical or Dental Material)
       - STY:T123  # (bacs, full name: Biologically Active Substance)
       - STY:T131  # (hops, full name: Hazardous or Poisonous Substance)
     in_subset:
@@ -9036,6 +9038,8 @@ classes:
       - WIKIDATA:Q2996394
     broad_mappings:
       - WIKIDATA:P682
+    narrow_mappings:
+      - STY:T045  # Genetic Function
     id_prefixes:
       - GO
       - REACT
@@ -9295,6 +9299,7 @@ classes:
     exact_mappings:
       - CHEBI:33290
       - FOODON:00002403
+      - STY:T168  # Food
     id_prefixes:
       - foodb.food
       - foodb.compound
@@ -9839,6 +9844,8 @@ classes:
       - UBERON:0010000
       - WIKIDATA:Q4936952
     narrow_mappings:
+       # UMLS Semantic Type "Fully Formed Anatomical Structure"
+      - STY:T021
        # UMLS Semantic Type "Body Part, Organ, or Organ Component"
       - STY:T023
        # UMLS Semantic Type "Tissue"
@@ -15021,6 +15028,8 @@ enums:
         description: >-
           A covalent binding mechanism in which an effector induces cross-linking of target proteins or nucleic acids - covalently joining them
           into a rigid structure.
+        close_mappings:
+          - CHEMBL.MECHANISM:cross_linking_agent
       transglutamination:
         is_a: covalent_binding
         description: >-
@@ -15073,6 +15082,8 @@ enums:
         is_a: modulation
         description: >-
           A modulation mechanism in which an effector binds to a metal ion target, reducing its availability/reactivity for further interactions.
+        close_mappings:
+          - CHEMBL.MECHANISM:chelating_agent
       release:
         is_a: modulation
         description: >-
@@ -15084,6 +15095,13 @@ enums:
         description: >-
           A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for
           further interactions.
+      sequestering:
+        is_a: modulation
+        description: >-
+          A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for
+          further interactions.
+        close_mappings:
+          - CHEMBL.MECHANISM:sequestering_agent
       oxidoreduction:
         is_a: modulation
         description: >-
@@ -15093,11 +15111,15 @@ enums:
         description: >-
           A modulation mechanism in which a protein from an exogenous source acts as a substitute or supplement for a specific protein which is
           absent or has reduced function in an affected target/subject.
+        close_mappings:
+          - CHEMBL.MECHANISM:exogenous_protein
       exogenous_gene:
         is_a: modulation
         description: >-
           A modulation mechanism in which a nucleic acid from an exogenous source acts as a substitute or supplement for a specific gene which
           is absent or has reduced function in an affected target/subject.
+        close_mappings:
+          - CHEMBL.MECHANISM:exogenous_gene
       transcriptional_regulation:
         is_a: modulation
         description: >-
@@ -15183,6 +15205,8 @@ enums:
         is_a: molecular_modification
         description: >-
           A molecular modification mechanism in which an effector modifies a target substrate via an oxidation reaction.
+        close_mappings:
+          - CHEMBL.MECHANISM:oxidative_enzyme
       acetylation:
         is_a: molecular_modification
       deacetylation:

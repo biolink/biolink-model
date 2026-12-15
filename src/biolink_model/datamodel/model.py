@@ -16243,6 +16243,9 @@ class CausalMechanismQualifierEnum(EnumDefinitionImpl):
     sequestration = PermissibleValue(
         text="sequestration",
         description="""A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.""")
+    sequestering = PermissibleValue(
+        text="sequestering",
+        description="""A modulation mechanism in which an effector binds to a substance such as a drug, toxin or metabolite and reduces its availability for further interactions.""")
     oxidoreduction = PermissibleValue(
         text="oxidoreduction",
         description="""A modulation mechanism in which in which electrons are transferred between molecules catalyzed by an oxidoreductase enzyme.""")

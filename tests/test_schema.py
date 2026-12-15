@@ -1,14 +1,8 @@
-import os
-
-import yaml
-from linkml_runtime import SchemaView
-from linkml.validator import validate
+from _schema_cache import schema_dict, schema_view, validate
 
 
 def test_ontology_class_description_uses_biolink_prefix():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     description = schema["classes"]["ontology class"]["description"]
     assert "use biolink:BiologicalProcess as the type." in description
@@ -16,9 +10,7 @@ def test_ontology_class_description_uses_biolink_prefix():
 
 
 def test_ontology_class_id_prefixes():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     prefixes = schema["classes"]["ontology class"]["id_prefixes"]
     # Ubergraph inputs: https://github.com/INCATools/ubergraph/blob/master/ontologies.txt
@@ -36,29 +28,41 @@ def test_ontology_class_id_prefixes():
 
 def test_processed_material_mapping_not_obsolete():
     # OBI:0000047 was obsoleted by OBI and replaced with COB:0000026 (see #1739)
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     exact_mappings = schema["classes"]["processed material"]["exact_mappings"]
     assert "COB:0000026" in exact_mappings
     assert "OBI:0000047" not in exact_mappings
 
 
+def test_umls_semantic_type_mappings():
+    # UMLS semantic types mapped to Biolink classes (see #1598, #1599, #1600, #1601, #1602)
+    schema = schema_dict()
+
+    chemical_entity = schema["classes"]["chemical entity"]
+    assert "STY:T120" in chemical_entity["exact_mappings"]  # Chemical Viewed Functionally
+    assert "STY:T122" in chemical_entity["narrow_mappings"]  # Biomedical or Dental Material
+
+    biological_process = schema["classes"]["biological process"]
+    assert "STY:T045" in biological_process["narrow_mappings"]  # Genetic Function
+
+    food = schema["classes"]["food"]
+    assert "STY:T168" in food["exact_mappings"]  # Food
+
+    gross_anatomical_structure = schema["classes"]["gross anatomical structure"]
+    assert "STY:T021" in gross_anatomical_structure["narrow_mappings"]  # Fully Formed Anatomical Structure
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     genome_build = schema["slots"]["genome build"]
     assert genome_build["range"] == "string"
     assert "gff3:strand" not in genome_build.get("exact_mappings", [])
 
 def test_chembl_causal_mechanism_mappings():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     mechanisms = schema["enums"]["CausalMechanismQualifierEnum"]["permissible_values"]
     expected_mappings = {
@@ -74,8 +78,7 @@ def test_chembl_causal_mechanism_mappings():
         assert mapping in mechanisms[mechanism]["close_mappings"]
 
 def test_drug_delivery_injection_routes():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     routes = schema.get_slot("routes of delivery")
     assert routes.range == "DrugDeliveryEnum"
@@ -88,8 +91,7 @@ def test_drug_delivery_injection_routes():
         assert values[route].is_a == "injection"
 
 def test_proteins_in_predicate_domains():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     regulates = schema.get_slot("regulates")
     enables = schema.get_slot("enables")
@@ -109,8 +111,7 @@ def test_proteins_in_predicate_domains():
         assert regulates.range in schema.class_ancestors(activity)
 
 def test_participation_predicate_domains_and_ranges():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     participates_in = schema.get_slot("participates in")
     has_participant = schema.get_slot("has participant")
@@ -121,8 +122,7 @@ def test_participation_predicate_domains_and_ranges():
     assert has_participant.range == participates_in.domain
 
 def test_substrate_predicates_describe_entities_not_processes():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     has_substrate = schema.get_slot("has substrate")
     is_substrate_of = schema.get_slot("is substrate of")
@@ -143,9 +143,7 @@ def test_substrate_predicates_describe_entities_not_processes():
 
 
 def test_substrate_example_directions():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    with open(schema_path) as schema_file:
-        schema = yaml.safe_load(schema_file)
+    schema = schema_dict()
 
     chemical_examples = schema["classes"]["chemical affects gene association"]["examples"]
     gene_examples = schema["classes"]["gene affects chemical association"]["examples"]
@@ -163,8 +161,7 @@ def test_substrate_example_directions():
     )
 
 def test_publication_authors_reference_named_agents():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     authors = schema.induced_slot("authors", "publication")
     assert authors.range == "agent"
@@ -178,8 +175,7 @@ def test_publication_authors_reference_named_agents():
     assert agent_slots["name"].range == "label type"
 
 def test_routes_of_delivery_for_chemical_entities():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     descendants = schema.class_descendants("chemical entity")
     assert {"chemical entity", "chemical mixture", "small molecule", "drug"} <= set(descendants)
@@ -197,8 +193,7 @@ def test_chemical_entity_association_context_qualifiers():
     # ChEMBL drug metabolism edges need species and enzyme context (see #1631):
     # species via species_context_qualifier, enzyme via the existing
     # catalyst_qualifier on the derivation subclass, not the abstract context_qualifier
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
 
     parent_slots = {slot.name: slot for slot in schema.class_induced_slots("chemical entity to chemical entity association")}
     assert "species context qualifier" in parent_slots
@@ -212,8 +207,7 @@ def test_chemical_entity_association_context_qualifiers():
     assert derivation_slots["catalyst qualifier"].range == "biological entity"
 
 def test_retrieval_source_is_an_embedded_annotation():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
     slots = {slot.name: slot for slot in schema.class_induced_slots("retrieval source")}
 
     assert "annotation" in schema.class_ancestors("retrieval source")
@@ -230,12 +224,11 @@ def test_retrieval_source_is_an_embedded_annotation():
         "resource_role": "primary_knowledge_source",
         "upstream_resource_ids": ["infores:upstream"],
     }
-    assert not validate(source, schema_path, "retrieval source").results
-    assert validate({**source, "id": "test:source"}, schema_path, "retrieval source").results
+    assert not validate(source, "retrieval source").results
+    assert validate({**source, "id": "test:source"}, "retrieval source").results
     for required in ("resource_id", "resource_role"):
         assert validate(
             {key: value for key, value in source.items() if key != required},
-            schema_path,
             "retrieval source",
         ).results
 
@@ -249,16 +242,47 @@ def test_retrieval_source_is_an_embedded_annotation():
         "sources": [source],
         "retrieval_source_ids": [source],
     }
-    assert not validate(association, schema_path, "association").results
+    assert not validate(association, "association").results
     association["sources"] = [{"resource_id": "infores:example"}]
-    assert validate(association, schema_path, "association").results
+    assert validate(association, "association").results
     association["sources"] = [source]
     association["retrieval_source_ids"] = [{"resource_id": "infores:example"}]
-    assert validate(association, schema_path, "association").results
+    assert validate(association, "association").results
+
+
+def test_organism_taxon_has_habitat():
+    schema = schema_view()
+
+    habitat = schema.get_slot("has habitat")
+    assert "related to at instance level" in schema.slot_ancestors("has habitat")
+    assert habitat.domain == "organism taxon"
+    assert habitat.range == "named thing"
+    assert habitat.annotations["canonical_predicate"].value
+    # grounded in RO; RO:0008509 'has roost' is a subproperty of RO:0002303
+    assert "RO:0002303" in habitat.exact_mappings
+    assert "RO:0008509" in habitat.narrow_mappings
+    # RO:0002303 moved here from located_in's narrow_mappings
+    assert "RO:0002303" not in schema.get_slot("located in").narrow_mappings
+
+    inverse = schema.get_slot("habitat of")
+    assert "related to at instance level" in schema.slot_ancestors("habitat of")
+    assert inverse.inverse == "has habitat"
+    assert inverse.domain == habitat.range
+    assert inverse.range == habitat.domain
+    assert "canonical_predicate" not in inverse.annotations
+
+    association = schema.get_class("organism taxon to environment association")
+    assert not association.abstract
+    assert set(association.defining_slots) == {"subject", "predicate", "object"}
+    assert schema.induced_slot("subject", association.name).range == habitat.domain
+    assert schema.induced_slot("object", association.name).range == habitat.range
+    assert schema.induced_slot("predicate", association.name).subproperty_of == habitat.name
+    for environment in ("environmental feature", "geographic location"):
+        assert habitat.range in schema.class_ancestors(environment)
+
 
 def test_hazard_classification_qualifier():
-    schema_path = os.path.join(os.path.dirname(__file__), "..", "biolink-model.yaml")
-    schema = SchemaView(schema_path)
+    schema = schema_view()
     name = "hazard classification qualifier"
 
     assert "qualifier" in schema.slot_ancestors(name)
