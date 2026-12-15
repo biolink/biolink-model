@@ -195,12 +195,14 @@ linkml:Sparqlpath xsd:string
 }
 
 <Annotation>  (
-    {
-       (  $<Annotation_tes> rdf:type . * ;
-          rdf:type [ <Annotation> ] ?
-       )
-    } OR @<QuantityValue>
+    @<QuantityValue> OR @<RetrievalSource>
 )
+
+<Annotation_struct> {
+    (  $<Annotation_tes> rdf:type . * ;
+       rdf:type [ <Annotation> ] ?
+    )
+}
 
 <Article>  (
     CLOSED {
@@ -267,6 +269,15 @@ linkml:Sparqlpath xsd:string
              <retrieval_source_ids> @<RetrievalSource> * ;
              <p_value> @<Float> ? ;
              <adjusted_p_value> @<Float> ? ;
+             <p_value_adjustment_type> [ <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fwer>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#bonferroni>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#holm>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#sidak>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#fdr>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_hochberg>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#benjamini_yekutieli>
+                <https://w3id.org/biolink/vocab/PValueAdjustmentTypeEnum#storey_qvalue> ] ? ;
              <statistical_significance_qualifier> [
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#very_strongly_significant>
                 <https://w3id.org/biolink/vocab/StatisticalSignificanceQualifierEnum#strongly_significant>
@@ -311,6 +322,7 @@ linkml:Sparqlpath xsd:string
              <association_basis_qualifier> [ <https://w3id.org/biolink/vocab/AssociationBasisEnum#statistical>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#functional>
                 <https://w3id.org/biolink/vocab/AssociationBasisEnum#genetic> ] ? ;
+             <hazard_classification_qualifier> @<String> ? ;
              <species_context_qualifier> @<OrganismTaxon> ? ;
              rdf:type @<String> * ;
              <category> @<Uriorcurie> *
@@ -642,7 +654,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<BiologicalProcessOrActivity> ;
           rdf:object @<GeneOrGeneProductOrGeneFamily> ;
           rdf:predicate [ <actively_involves> <can_be_carried_out_by> <consumes> <enabled_by> <has_catalyst> <has_input>
-             <has_output> <has_participant> <has_substrate> ]
+             <has_output> <has_participant> ]
        ) ;
        rdf:type [ <BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation> ]
     )
@@ -1593,7 +1605,7 @@ linkml:Sparqlpath xsd:string
 <ChemicalEntityToChemicalDerivationAssociation> CLOSED {
     (  $<ChemicalEntityToChemicalDerivationAssociation_tes> (  &<ChemicalEntityToChemicalEntityAssociation_tes> ;
           rdf:type [ <ChemicalEntityToChemicalEntityAssociation> ] ? ;
-          <catalyst_qualifier> @<MacromolecularMachineMixin> * ;
+          <catalyst_qualifier> @<BiologicalEntity> * ;
           rdf:subject @<ChemicalEntity> ;
           rdf:object @<ChemicalEntity> ;
           rdf:predicate [ <derives_into> <has_metabolite> ]
@@ -5093,7 +5105,7 @@ linkml:Sparqlpath xsd:string
           rdf:subject @<GeneOrGeneProductOrGeneFamily> ;
           rdf:object @<BiologicalProcessOrActivity> ;
           rdf:predicate [ <actively_involved_in> <capable_of> <catalyzes> <consumed_by> <enables> <is_input_of> <is_output_of>
-             <is_substrate_of> <participates_in> ]
+             <participates_in> ]
        ) ;
        rdf:type [ <GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation> ]
     )
@@ -6498,7 +6510,7 @@ linkml:Sparqlpath xsd:string
 
 <InformationContentEntity>  (
     @<CommonDataElement> OR @<ConfidenceLevel> OR @<Dataset> OR @<DatasetDistribution> OR @<DatasetSummary> OR @<DatasetVersion> OR
-    @<Evidence> OR @<Publication> OR @<RetrievalSource> OR @<StudyVariable>
+    @<Evidence> OR @<Publication> OR @<StudyVariable>
 )
 
 <InformationContentEntity_struct> {
@@ -8804,16 +8816,17 @@ linkml:Sparqlpath xsd:string
 }
 
 <RetrievalSource> CLOSED {
-    (  $<RetrievalSource_tes> (  &<InformationContentEntity_tes> ;
-          rdf:type [ <InformationContentEntity> ] ? ;
+    (  $<RetrievalSource_tes> (  &<Annotation_tes> ;
+          rdf:type [ <Annotation> ] ? ;
           <resource_id> @<Uriorcurie> ;
           <resource_role> [ <https://w3id.org/biolink/vocab/ResourceRoleEnum#primary_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#aggregator_knowledge_source>
              <https://w3id.org/biolink/vocab/ResourceRoleEnum#supporting_data_source> ] ;
           <upstream_resource_ids> @<Uriorcurie> * ;
-          <source_record_urls> @<Uriorcurie> *
+          <source_record_urls> @<Uriorcurie> * ;
+          <xref> @<Uriorcurie> *
        ) ;
-       rdf:type [ <RetrievalSource> ]
+       rdf:type [ <RetrievalSource> ] ?
     )
 }
 
