@@ -86,6 +86,24 @@ def test_chembl_causal_mechanism_mappings():
     for mechanism, mapping in expected_mappings.items():
         assert mapping in mechanisms[mechanism]["close_mappings"]
 
+
+def test_variant_pathogenicity_model():
+    schema = schema_view()
+    predicate = schema.get_slot("is pathogenic for")
+    assert predicate.domain == "sequence variant"
+    assert predicate.range == "disease or phenotypic feature"
+    assert not predicate.symmetric
+    assert {"causes", "related condition"} <= set(schema.slot_ancestors(predicate.name))
+
+    classification = schema.get_slot("variant pathogenicity classification")
+    assert set(schema.get_enum(classification.range).permissible_values) == {
+        "pathogenic", "likely_pathogenic", "uncertain_significance", "likely_benign", "benign"
+    }
+    for association in ("variant to disease association", "variant to phenotypic feature association"):
+        slots = {slot.name for slot in schema.class_induced_slots(association)}
+        assert {"variant pathogenicity classification", "has confidence level", "negated"} <= slots
+    assert schema.get_class("variant to disease association").slot_usage["predicate"].subproperty_of == "related condition"
+
 def test_drug_delivery_injection_routes():
     schema = schema_view()
 
