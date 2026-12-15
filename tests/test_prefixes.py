@@ -44,8 +44,10 @@ def test_cob_prefix_mapping():
 def test_persistent_prefix_expansions():
     expected = {
         "AspGD": "https://bioregistry.io/aspgd.locus:",
+        "ATC": "http://purl.bioontology.org/ontology/ATC/",
         "CAID": "https://bioregistry.io/clingen.allele:",
         "ChemBank": "https://bioregistry.io/chembank:",
+        "CHV": "http://purl.bioontology.org/ontology/CHV/",
         "CLINVAR": "http://identifiers.org/clinvar/",
         "CTD.CHEMICAL": "https://bioregistry.io/ctd.chemical:",
         "CTD.DISEASE": "https://bioregistry.io/ctd.disease:",
@@ -65,8 +67,11 @@ def test_persistent_prefix_expansions():
         "NCBIGene": "https://bioregistry.io/ncbigene:",
         "NLMID": "https://bioregistry.io/nlm:",
         "PANTHER.FAMILY": "https://bioregistry.io/panther.family:",
+        "PDQ": "http://purl.bioontology.org/ontology/PDQ/",
+        "PSY": "http://purl.bioontology.org/ontology/PSY/",
         "RXCUI": "https://bioregistry.io/rxnorm:",
         "ScopusID": "https://bioregistry.io/scopus:",
+        "VANDF": "http://purl.bioontology.org/ontology/VANDF/",
         "Xenbase": "https://bioregistry.io/xenbase:",
     }
     for path in ("biolink-model.yaml", "attributes.yaml"):
