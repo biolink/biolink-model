@@ -35,6 +35,24 @@ def test_processed_material_mapping_not_obsolete():
     assert "OBI:0000047" not in exact_mappings
 
 
+def test_umls_semantic_type_mappings():
+    # UMLS semantic types mapped to Biolink classes (see #1598, #1599, #1600, #1601, #1602)
+    schema = schema_dict()
+
+    chemical_entity = schema["classes"]["chemical entity"]
+    assert "STY:T120" in chemical_entity["exact_mappings"]  # Chemical Viewed Functionally
+    assert "STY:T122" in chemical_entity["narrow_mappings"]  # Biomedical or Dental Material
+
+    biological_process = schema["classes"]["biological process"]
+    assert "STY:T045" in biological_process["narrow_mappings"]  # Genetic Function
+
+    food = schema["classes"]["food"]
+    assert "STY:T168" in food["exact_mappings"]  # Food
+
+    gross_anatomical_structure = schema["classes"]["gross anatomical structure"]
+    assert "STY:T021" in gross_anatomical_structure["narrow_mappings"]  # Fully Formed Anatomical Structure
+
+
 def test_genome_build_range_and_mappings():
     # genome build had StrandEnum range and gff3:strand mapping copied from strand (see #1837)
     schema = schema_dict()
