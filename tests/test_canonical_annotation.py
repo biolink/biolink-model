@@ -29,6 +29,16 @@ def test_protein_accepts_ncit_prefix():
     assert "NCIT" in protein.id_prefixes
 
 
+def test_microrna_prefixes():
+    model = schema_view()
+    prefixes = model.get_class("microRNA").id_prefixes
+
+    assert {"HGNC", "WormBase", "mirbase"} <= set(prefixes)
+    assert "MIR" not in prefixes
+    assert len(prefixes) == len(set(prefixes))
+    assert model.schema.prefixes["mirbase"].prefix_reference == "https://bioregistry.io/mirbase:"
+
+
 def test_disease_accepts_distinct_icd10_and_icd10cm_prefixes():
     model = schema_view()
     prefixes = model.get_class("disease").id_prefixes

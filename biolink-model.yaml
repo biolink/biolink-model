@@ -10327,13 +10327,16 @@ classes:
       via the Dicer pathway) to yield a single miRNA molecule.
       miRNAs function by triggering cleavage of target molecules
       or acting as translational repressors.
+      The mirbase prefix identifies miRBase precursor entries; HGNC and
+      WormBase also provide identifiers for miRNA genes. These namespaces
+      identify different records and are not interchangeable. MIR refers to
+      Identifiers.org registry records, not miRBase entries.
     is_a: noncoding RNA product
     exact_mappings:
       - SO:0000276
       - SIO:001397
       - WIKIDATA:Q310899
     id_prefixes:
-      - MIR
       - HGNC
       - WormBase
       - mirbase
