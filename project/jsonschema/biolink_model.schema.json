@@ -1418,7 +1418,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -2052,7 +2052,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -2677,7 +2677,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -3305,7 +3305,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -4304,7 +4304,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -5696,7 +5696,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -7503,7 +7503,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -8131,7 +8131,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -8725,8 +8725,7 @@
                         "biolink:has_catalyst",
                         "biolink:has_input",
                         "biolink:has_output",
-                        "biolink:has_participant",
-                        "biolink:has_substrate"
+                        "biolink:has_participant"
                     ],
                     "type": "string"
                 },
@@ -8767,7 +8766,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -10617,7 +10616,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -11242,7 +11241,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -11997,7 +11996,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -12675,7 +12674,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -13333,7 +13332,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -14620,7 +14619,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -15386,7 +15385,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -16579,7 +16578,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -16940,7 +16939,7 @@
                     "category": "biolink:ChemicalAffectsGeneAssociation",
                     "knowledge_level": "knowledge_assertion",
                     "object": "NCBIGene:5244",
-                    "predicate": "biolink:has_substrate",
+                    "predicate": "biolink:is_substrate_of",
                     "publications": [
                         "PMID:20190787"
                     ],
@@ -17498,7 +17497,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -18501,7 +18500,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -19158,7 +19157,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -19789,7 +19788,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -20689,7 +20688,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -21328,7 +21327,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -21979,7 +21978,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -22717,7 +22716,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -23381,7 +23380,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -24439,7 +24438,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -25252,7 +25251,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -26399,7 +26398,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -27161,7 +27160,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -27996,7 +27995,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -32851,7 +32850,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -33639,7 +33638,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -35793,7 +35792,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -36891,7 +36890,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -37523,7 +37522,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -38300,7 +38299,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -38974,7 +38973,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -39732,7 +39731,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -41273,7 +41272,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -42337,7 +42336,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -43346,7 +43345,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -44549,7 +44548,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -47062,7 +47061,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -47945,7 +47944,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -48701,7 +48700,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -50017,7 +50016,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -50691,7 +50690,7 @@
                     "agent_type": "manual_agent",
                     "category": "biolink:GeneAffectsChemicalAssociation",
                     "knowledge_level": "knowledge_assertion",
-                    "object": "NCBIGene:6530",
+                    "object": "CHEBI:3172",
                     "predicate": "biolink:has_substrate",
                     "publications": [
                         "ISBN:9780702034718 PP. 190-191",
@@ -50699,7 +50698,7 @@
                         "PMID:9142404"
                     ],
                     "species_context_qualifier": "NCBITaxon:9606",
-                    "subject": "CHEBI:3172"
+                    "subject": "NCBIGene:6530"
                 }
             ],
             "properties": {
@@ -51227,7 +51226,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -52080,7 +52079,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -53023,7 +53022,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -53813,7 +53812,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -54610,7 +54609,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -55204,7 +55203,6 @@
                         "biolink:enables",
                         "biolink:is_input_of",
                         "biolink:is_output_of",
-                        "biolink:is_substrate_of",
                         "biolink:participates_in"
                     ],
                     "type": "string"
@@ -55246,7 +55244,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -55990,7 +55988,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -56779,7 +56777,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -57498,7 +57496,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -58209,7 +58207,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -58988,7 +58986,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -59677,7 +59675,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -60384,7 +60382,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -61063,7 +61061,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -61771,7 +61769,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -62399,7 +62397,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -63155,7 +63153,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -64589,7 +64587,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -65573,7 +65571,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -66368,7 +66366,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -67039,7 +67037,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -67667,7 +67665,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -68418,7 +68416,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -69089,7 +69087,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -72017,7 +72015,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -73703,9 +73701,6 @@
                                 "$ref": "#/$defs/Publication"
                             },
                             {
-                                "$ref": "#/$defs/RetrievalSource"
-                            },
-                            {
                                 "$ref": "#/$defs/Book"
                             },
                             {
@@ -74961,7 +74956,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -75679,7 +75674,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -76311,7 +76306,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -76943,7 +76938,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -77962,7 +77957,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -78682,7 +78677,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -79772,7 +79767,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -80397,7 +80392,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -81031,7 +81026,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -82500,7 +82495,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -84865,7 +84860,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -85490,7 +85485,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -86134,7 +86129,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -86762,7 +86757,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -87387,7 +87382,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -88329,7 +88324,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -89110,7 +89105,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -89889,7 +89884,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -92577,7 +92572,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -93511,7 +93506,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -95782,7 +95777,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -97306,7 +97301,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -100050,7 +100045,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -100704,7 +100699,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -101588,8 +101583,6 @@
             "description": "Provides information about how a particular InformationResource served as a source from which knowledge expressed in an Edge, or data used to generate this knowledge, was retrieved.",
             "examples": [
                 {
-                    "category": "biolink:RetrievalSource",
-                    "id": "urn:uuid:id",
                     "resource_id": "infores:text-mining-provider-targeted",
                     "resource_role": "primary_knowledge_source",
                     "upstream_resource_ids": [
@@ -101598,155 +101591,6 @@
                 }
             ],
             "properties": {
-                "broad_synonym": {
-                    "description": "An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "category": {
-                    "description": "Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
-                    "enum": [
-                        "biolink:RetrievalSource",
-                        "https://w3id.org/biolink/vocab/RetrievalSource"
-                    ],
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": "array"
-                },
-                "creation_date": {
-                    "description": "date on which an entity was created. This can be applied to nodes or edges",
-                    "format": "date",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "deprecated": {
-                    "description": "A boolean flag indicating that an entity is no longer considered current or valid.",
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "description": {
-                    "description": "a human-readable description of an entity",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "equivalent_identifiers": {
-                    "description": "A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "exact_synonym": {
-                    "description": "An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "format": {
-                    "description": "The file format, physical medium, or representational form of the information content entity; for digital resources typically a MIME type or format identifier. Corresponds to dct:format.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "full_name": {
-                    "description": "a long-form human readable name for a thing",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "has_attribute": {
-                    "description": "connects any entity to an attribute",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "id": {
-                    "description": "A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI",
-                    "type": "string"
-                },
-                "information_content": {
-                    "description": "Information content (IC) value for a term, primarily from Automats.",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
-                },
-                "iri": {
-                    "description": "An IRI for an entity. This is determined by the id using expansion rules.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "license": {
-                    "description": "A legal instrument under which the information content entity is made available, typically identified by a URL or CURIE pointing to a license document.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "name": {
-                    "description": "A human-readable name for an attribute or entity.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "narrow_synonym": {
-                    "description": "An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "provided_by": {
-                    "description": "The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "related_synonym": {
-                    "description": "An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "resource_id": {
                     "description": "The InformationResource that served as a source for the knowledge expressed in an Edge, or data used to generate this knowledge.",
                     "type": "string"
@@ -101755,42 +101599,8 @@
                     "$ref": "#/$defs/ResourceRoleEnum",
                     "description": "The role of the InformationResource in the retrieval of the knowledge expressed in an Edge, or data used to generate this knowledge."
                 },
-                "rights": {
-                    "description": "A statement describing rights held in or over the information content entity, such as copyright, intellectual property, or access and usage rights.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "source_record_urls": {
                     "description": "One or more URLs that link to a specific web page or document provided by the InformationResource, that contains a record of the knowledge expressed in the Edge.",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "synonym": {
-                    "description": "Alternate human-readable names for a thing",
-                    "items": {
-                        "type": "string"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "taxon": {
-                    "description": "A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "type": {
-                    "description": "An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.",
                     "items": {
                         "type": "string"
                     },
@@ -101822,9 +101632,7 @@
             },
             "required": [
                 "resource_id",
-                "resource_role",
-                "id",
-                "category"
+                "resource_role"
             ],
             "title": "RetrievalSource",
             "type": "object"
@@ -102261,7 +102069,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -102895,7 +102703,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -103754,7 +103562,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -107179,7 +106987,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -108328,7 +108136,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -109581,7 +109389,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -110379,7 +110187,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -111058,7 +110866,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -111720,7 +111528,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -112482,7 +112290,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -113204,7 +113012,7 @@
                 "retrieval_source_ids": {
                     "description": "A list of retrieval sources that served as a source of knowledge expressed in an Edge, or a source of data used to generate this knowledge.",
                     "items": {
-                        "type": "string"
+                        "$ref": "#/$defs/RetrievalSource"
                     },
                     "type": [
                         "array",
@@ -115269,9 +115077,6 @@
                     },
                     {
                         "$ref": "#/$defs/Publication"
-                    },
-                    {
-                        "$ref": "#/$defs/RetrievalSource"
                     },
                     {
                         "$ref": "#/$defs/Book"

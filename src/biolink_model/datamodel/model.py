@@ -628,10 +628,6 @@ class DrugLabelId(PublicationId):
     pass
 
 
-class RetrievalSourceId(InformationContentEntityId):
-    pass
-
-
 class PhysicalEntityId(NamedThingId):
     pass
 
@@ -3595,7 +3591,7 @@ class DrugLabel(Publication):
 
 
 @dataclass(repr=False)
-class RetrievalSource(InformationContentEntity):
+class RetrievalSource(Annotation):
     """
     Provides information about how a particular InformationResource served as a source from which knowledge expressed
     in an Edge, or data used to generate this knowledge, was retrieved.
@@ -3607,8 +3603,6 @@ class RetrievalSource(InformationContentEntity):
     class_name: ClassVar[str] = "retrieval source"
     class_model_uri: ClassVar[URIRef] = BIOLINK.RetrievalSource
 
-    id: Union[str, RetrievalSourceId] = None
-    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
     resource_id: Union[str, URIorCURIE] = None
     resource_role: Union[str, "ResourceRoleEnum"] = None
     upstream_resource_ids: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
@@ -3616,11 +3610,6 @@ class RetrievalSource(InformationContentEntity):
     xref: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self._is_empty(self.id):
-            self.MissingRequiredField("id")
-        if not isinstance(self.id, RetrievalSourceId):
-            self.id = RetrievalSourceId(self.id)
-
         if self._is_empty(self.resource_id):
             self.MissingRequiredField("resource_id")
         if not isinstance(self.resource_id, URIorCURIE):
@@ -3644,11 +3633,6 @@ class RetrievalSource(InformationContentEntity):
         self.xref = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.xref]
 
         super().__post_init__(**kwargs)
-        if self._is_empty(self.category):
-            self.MissingRequiredField("category")
-        if not isinstance(self.category, list):
-            self.category = [self.category] if self.category is not None else []
-        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
 
 
 class PhysicalEssenceOrOccurrent(YAMLRoot):
@@ -8141,7 +8125,7 @@ class Association(Entity):
     qualifier: Optional[str] = None
     qualifiers: Optional[Union[Union[str, OntologyClassId], list[Union[str, OntologyClassId]]]] = empty_list()
     publications: Optional[Union[Union[str, PublicationId], list[Union[str, PublicationId]]]] = empty_list()
-    sources: Optional[Union[dict[Union[str, RetrievalSourceId], Union[dict, RetrievalSource]], list[Union[dict, RetrievalSource]]]] = empty_dict()
+    sources: Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]] = empty_list()
     has_evidence_of_type: Optional[Union[Union[str, EvidenceTypeId], list[Union[str, EvidenceTypeId]]]] = empty_list()
     has_evidence: Optional[Union[Union[str, InformationContentEntityId], list[Union[str, InformationContentEntityId]]]] = empty_list()
     knowledge_source: Optional[str] = None
@@ -8163,7 +8147,7 @@ class Association(Entity):
     object_namespace: Optional[str] = None
     subject_label_closure: Optional[Union[str, list[str]]] = empty_list()
     object_label_closure: Optional[Union[str, list[str]]] = empty_list()
-    retrieval_source_ids: Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]] = empty_list()
+    retrieval_source_ids: Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]] = empty_list()
     p_value: Optional[float] = None
     adjusted_p_value: Optional[float] = None
     p_value_adjustment_type: Optional[Union[str, "PValueAdjustmentTypeEnum"]] = None
@@ -8231,7 +8215,7 @@ class Association(Entity):
             self.publications = [self.publications] if self.publications is not None else []
         self.publications = [v if isinstance(v, PublicationId) else PublicationId(v) for v in self.publications]
 
-        self._normalize_inlined_as_list(slot_name="sources", slot_type=RetrievalSource, key_name="id", keyed=True)
+        self._normalize_inlined_as_list(slot_name="sources", slot_type=RetrievalSource, key_name="resource id", keyed=False)
 
         if not isinstance(self.has_evidence_of_type, list):
             self.has_evidence_of_type = [self.has_evidence_of_type] if self.has_evidence_of_type is not None else []
@@ -8305,9 +8289,7 @@ class Association(Entity):
             self.object_label_closure = [self.object_label_closure] if self.object_label_closure is not None else []
         self.object_label_closure = [v if isinstance(v, str) else str(v) for v in self.object_label_closure]
 
-        if not isinstance(self.retrieval_source_ids, list):
-            self.retrieval_source_ids = [self.retrieval_source_ids] if self.retrieval_source_ids is not None else []
-        self.retrieval_source_ids = [v if isinstance(v, RetrievalSourceId) else RetrievalSourceId(v) for v in self.retrieval_source_ids]
+        self._normalize_inlined_as_list(slot_name="retrieval_source_ids", slot_type=RetrievalSource, key_name="resource id", keyed=False)
 
         if self.p_value is not None and not isinstance(self.p_value, float):
             self.p_value = float(self.p_value)
@@ -16808,7 +16790,7 @@ slots.resource_role = Slot(uri=BIOLINK.resource_role, name="resource role", curi
                    model_uri=BIOLINK.resource_role, domain=RetrievalSource, range=Optional[Union[str, "ResourceRoleEnum"]])
 
 slots.retrieval_source_ids = Slot(uri=BIOLINK.retrieval_source_ids, name="retrieval source ids", curie=BIOLINK.curie('retrieval_source_ids'),
-                   model_uri=BIOLINK.retrieval_source_ids, domain=None, range=Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]])
+                   model_uri=BIOLINK.retrieval_source_ids, domain=None, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.full_name = Slot(uri=BIOLINK.full_name, name="full name", curie=BIOLINK.curie('full_name'),
                    model_uri=BIOLINK.full_name, domain=NamedThing, range=Optional[Union[str, LabelType]])
@@ -17765,22 +17747,22 @@ slots.is_output_of = Slot(uri=BIOLINK.is_output_of, name="is output of", curie=B
                    model_uri=BIOLINK.is_output_of, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.has_participant = Slot(uri=BIOLINK.has_participant, name="has participant", curie=BIOLINK.curie('has_participant'),
-                   model_uri=BIOLINK.has_participant, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[dict, Occurrent], list[Union[dict, Occurrent]]]])
+                   model_uri=BIOLINK.has_participant, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.catalyzes = Slot(uri=BIOLINK.catalyzes, name="catalyzes", curie=BIOLINK.curie('catalyzes'),
-                   model_uri=BIOLINK.catalyzes, domain=None, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
+                   model_uri=BIOLINK.catalyzes, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.has_catalyst = Slot(uri=BIOLINK.has_catalyst, name="has catalyst", curie=BIOLINK.curie('has_catalyst'),
-                   model_uri=BIOLINK.has_catalyst, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[dict, Occurrent], list[Union[dict, Occurrent]]]])
+                   model_uri=BIOLINK.has_catalyst, domain=BiologicalProcessOrActivity, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.has_substrate = Slot(uri=BIOLINK.has_substrate, name="has substrate", curie=BIOLINK.curie('has_substrate'),
-                   model_uri=BIOLINK.has_substrate, domain=None, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
+                   model_uri=BIOLINK.has_substrate, domain=NamedThing, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
 
 slots.is_substrate_of = Slot(uri=BIOLINK.is_substrate_of, name="is substrate of", curie=BIOLINK.curie('is_substrate_of'),
-                   model_uri=BIOLINK.is_substrate_of, domain=None, range=Optional[Union[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"], list[Union[dict, "ChemicalEntityOrGeneOrGeneProduct"]]]])
+                   model_uri=BIOLINK.is_substrate_of, domain=None, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
 slots.participates_in = Slot(uri=BIOLINK.participates_in, name="participates in", curie=BIOLINK.curie('participates_in'),
-                   model_uri=BIOLINK.participates_in, domain=None, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
+                   model_uri=BIOLINK.participates_in, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
 
 slots.actively_involved_in = Slot(uri=BIOLINK.actively_involved_in, name="actively involved in", curie=BIOLINK.curie('actively_involved_in'),
                    model_uri=BIOLINK.actively_involved_in, domain=NamedThing, range=Optional[Union[Union[str, BiologicalProcessOrActivityId], list[Union[str, BiologicalProcessOrActivityId]]]])
@@ -18261,7 +18243,7 @@ slots.publications = Slot(uri=BIOLINK.publications, name="publications", curie=B
                    model_uri=BIOLINK.publications, domain=Association, range=Optional[Union[Union[str, PublicationId], list[Union[str, PublicationId]]]])
 
 slots.sources = Slot(uri=BIOLINK.sources, name="sources", curie=BIOLINK.curie('sources'),
-                   model_uri=BIOLINK.sources, domain=Association, range=Optional[Union[Union[str, RetrievalSourceId], list[Union[str, RetrievalSourceId]]]])
+                   model_uri=BIOLINK.sources, domain=Association, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.associated_environmental_context = Slot(uri=BIOLINK.associated_environmental_context, name="associated environmental context", curie=BIOLINK.curie('associated_environmental_context'),
                    model_uri=BIOLINK.associated_environmental_context, domain=Association, range=Optional[str])
@@ -18555,7 +18537,7 @@ slots.association_category = Slot(uri=BIOLINK.category, name="association_catego
                    model_uri=BIOLINK.association_category, domain=Association, range=Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]])
 
 slots.association_sources = Slot(uri=BIOLINK.sources, name="association_sources", curie=BIOLINK.curie('sources'),
-                   model_uri=BIOLINK.association_sources, domain=Association, range=Optional[Union[dict[Union[str, RetrievalSourceId], Union[dict, RetrievalSource]], list[Union[dict, RetrievalSource]]]])
+                   model_uri=BIOLINK.association_sources, domain=Association, range=Optional[Union[Union[dict, RetrievalSource], list[Union[dict, RetrievalSource]]]])
 
 slots.association_has_supporting_studies = Slot(uri=BIOLINK.has_supporting_studies, name="association_has supporting studies", curie=BIOLINK.curie('has_supporting_studies'),
                    model_uri=BIOLINK.association_has_supporting_studies, domain=Association, range=Optional[Union[dict[Union[str, StudyId], Union[dict, Study]], list[Union[dict, Study]]]])

@@ -3840,6 +3840,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11626,10 +11628,8 @@
       "inherited": true,
       "owner": "has_participant",
       "inverse": "participates_in",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11648,7 +11648,7 @@
         "http://purl.obolibrary.org/obo/RO_0002327"
       ],
       "is_a": "participates_in",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/catalyzes",
       "inherited": true,
       "owner": "catalyzes",
@@ -11667,10 +11667,8 @@
       "inherited": true,
       "owner": "has_catalyst",
       "inverse": "catalyzes",
-      "range": "Occurrent",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11683,10 +11681,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a biochemical reaction or catalytic process and a chemical entity that is acted upon (consumed or transformed) by that reaction.",
+      "description": "Holds between an entity such as an enzyme or transporter and a substrate that it acts on, for example by transforming or transporting it. A gene may stand for its gene product. For a process and its input, use has input instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "has_participant",
-      "domain": "ChemicalEntityOrGeneOrGeneProduct",
+      "is_a": "related_to_at_instance_level",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/has_substrate",
       "inherited": true,
       "owner": "has_substrate",
@@ -11700,17 +11698,16 @@
     {
       "name": "is_substrate_of",
       "definition_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
+      "description": "Holds between a substrate and an entity such as an enzyme or transporter that acts on it. A gene may stand for its gene product. For an input and its process, use is input of instead.",
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "participates_in",
+      "is_a": "related_to_at_instance_level",
       "domain": "ChemicalEntityOrGeneOrGeneProduct",
       "slot_uri": "https://w3id.org/biolink/vocab/is_substrate_of",
       "inherited": true,
       "owner": "is_substrate_of",
       "inverse": "has_substrate",
-      "range": "ChemicalEntityOrGeneOrGeneProduct",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -11740,7 +11737,7 @@
         "http://purl.obolibrary.org/obo/SNOMED_has_direct_device"
       ],
       "is_a": "related_to_at_instance_level",
-      "domain": "Occurrent",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/participates_in",
       "inherited": true,
       "owner": "participates_in",
@@ -15316,6 +15313,8 @@
       ],
       "range": "RetrievalSource",
       "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -31130,8 +31129,6 @@
       "examples": [
         {
           "object": {
-            "id": "urn:uuid:id",
-            "category": "biolink:RetrievalSource",
             "resource_id": "infores:text-mining-provider-targeted",
             "resource_role": "primary_knowledge_source",
             "upstream_resource_ids": [
@@ -31142,30 +31139,8 @@
         }
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
-      "is_a": "InformationContentEntity",
+      "is_a": "Annotation",
       "slots": [
-        "id",
-        "iri",
-        "type",
-        "name",
-        "description",
-        "has_attribute",
-        "deprecated",
-        "provided_by",
-        "full_name",
-        "synonym",
-        "exact_synonym",
-        "broad_synonym",
-        "narrow_synonym",
-        "related_synonym",
-        "equivalent_identifiers",
-        "information_content",
-        "taxon",
-        "named_thing_category",
-        "license",
-        "rights",
-        "format",
-        "creation_date",
         "retrieval_source_resource_id",
         "retrieval_source_resource_role",
         "retrieval_source_upstream_resource_ids",
@@ -40826,7 +40801,7 @@
         {
           "object": {
             "subject": "UNII:5V9KLZ54CY",
-            "predicate": "biolink:has_substrate",
+            "predicate": "biolink:is_substrate_of",
             "object": "NCBIGene:5244",
             "category": "biolink:ChemicalAffectsGeneAssociation",
             "knowledge_level": "knowledge_assertion",
@@ -41093,9 +41068,9 @@
         },
         {
           "object": {
-            "subject": "CHEBI:3172",
+            "subject": "NCBIGene:6530",
             "predicate": "biolink:has_substrate",
-            "object": "NCBIGene:6530",
+            "object": "CHEBI:3172",
             "category": "biolink:GeneAffectsChemicalAssociation",
             "knowledge_level": "knowledge_assertion",
             "agent_type": "manual_agent",
@@ -47229,8 +47204,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-13T20:12:34",
-  "source_file_size": 546580,
+  "source_file_date": "2026-12-14T16:51:54",
+  "source_file_size": 546804,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
