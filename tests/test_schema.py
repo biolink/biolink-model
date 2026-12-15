@@ -1,6 +1,22 @@
 from _schema_cache import schema_dict, schema_view, validate
 
 
+def test_genetic_code_attribute_and_predicate():
+    schema = schema_view()
+    genetic_code = schema.get_class("genetic code")
+    predicate = schema.get_slot("has genetic code")
+
+    assert "attribute" in schema.class_ancestors(genetic_code.name)
+    assert "GC" in genetic_code.id_prefixes
+    assert schema.schema.prefixes["GC"].prefix_reference + "11" == "https://bioregistry.io/ncbi.gc:11"
+    assert "related to" in schema.slot_ancestors(predicate.name)
+    assert predicate.domain == "organism taxon"
+    assert predicate.range == genetic_code.name
+    assert predicate.multivalued
+    assert predicate.annotations["canonical_predicate"].value is True
+    assert any(example.value == "GC:11" for example in genetic_code.examples)
+
+
 def test_ontology_class_description_uses_biolink_prefix():
     schema = schema_dict()
 

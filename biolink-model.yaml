@@ -66,6 +66,7 @@ prefixes:
   foodb.food: 'http://foodb.ca/foods/'
   FYECO: 'https://www.pombase.org/term/'
   FYPO: 'http://purl.obolibrary.org/obo/FYPO_'   # Fission Yeast Phenotype Ontology
+  GC: 'https://bioregistry.io/ncbi.gc:'
   gff3: 'https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#'
   GOREL: 'http://purl.obolibrary.org/obo/GOREL_'
    # GOP: Gene Ontology Property (not really a GO term but an associated metadatum)
@@ -4774,6 +4775,20 @@ slots:
       - SNOMED:inherent_location_of
       - NCIT:Anatomic_Structure_Has_Location_Role
 
+  has genetic code:
+    is_a: related to at instance level
+    description: >-
+      Relates an organism taxon to a genetic code used to translate its nucleotide sequences.
+      A taxon may use different genetic codes for nuclear and organellar genomes.
+    domain: organism taxon
+    range: genetic code
+    multivalued: true
+    annotations:
+      canonical_predicate: true
+    examples:
+      - value: biolink:has_genetic_code
+        description: NCBITaxon:2 has genetic code GC:11 (Bacterial, Archaeal and Plant Plastid Code).
+
   has habitat:
     is_a: related to at instance level
     description: >-
@@ -7579,6 +7594,16 @@ classes:
       - SIO:000614
     in_subset:
       - samples
+
+  genetic code:
+    is_a: attribute
+    description: >-
+      A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.
+    id_prefixes:
+      - GC
+    examples:
+      - value: GC:11
+        description: Bacterial, Archaeal and Plant Plastid Code
 
   chemical role:
     is_a: attribute
