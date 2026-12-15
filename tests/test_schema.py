@@ -256,6 +256,6 @@ def test_binding_site_is_not_limited_to_regulatory_regions():
     assert "SO:0000409" in binding_site.exact_mappings
     # Both descend from biological entity. SO relates them more closely
     # (SO:0000235 is a descendant of SO:0000409); Biolink deliberately does
-    # not yet -- the discrepancy is tracked in its own issue.
+    # not yet -- the discrepancy is tracked in issue #1913.
     for name in ("binding site", "transcription factor binding site"):
         assert "biological entity" in schema.class_ancestors(name)
