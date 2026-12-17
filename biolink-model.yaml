@@ -4100,10 +4100,11 @@ slots:
       able to ameliorate symptoms, stabilize progression, or cure the condition.
     notes:
       - >-
-        This predicate describes a narrower view of 'treats' - that covers interventions that are beneficial for existing
-        disease, and excludes interventions that prevent/reduce risk of developing a condition in the future.
+        This predicate covers interventions that are beneficial for an existing condition, and excludes interventions
+        that prevent/reduce risk of developing a condition in the future (see 'preventative for condition'). Its child
+        'treats' is the narrower subset backed by strong supporting evidence.
     mixins:
-      - treats
+      - treats or applied or studied to treat
     domain: chemical or drug or treatment
     range: disease or phenotypic feature
     annotations:
@@ -4115,14 +4116,14 @@ slots:
   condition ameliorated by:
     inverse: ameliorates condition
     is_a: affected by
+    mixins:
+      - subject of treatment application or study for treatment by
     domain: disease or phenotypic feature
     range: chemical or drug or treatment
 
   preventative for condition:
     aliases: ['prophylactic for', 'prevents']
     is_a: affects likelihood of
-    mixins:
-      - treats
     description: >-
       Holds between a substance, procedure, or activity and a medical condition (disease or phenotypic feature),
       and states that the  substance, procedure, or activity is able to prevent it manifesting in the first place.
@@ -4133,8 +4134,11 @@ slots:
       opposite_of: promotes condition
     in_subset:
       - translator_minimal
-    broad_mappings:
+    exact_mappings:
       - SEMMEDDB:PREVENTS
+    broad_mappings:
+      # capable of inhibiting or preventing pathological process (process-level, not condition-level)
+      - RO:0002599
 
   has preventative intervention:
     inverse: preventative for condition
@@ -4213,14 +4217,12 @@ slots:
       - translator_minimal
 
   treats:
-    is_a: treats or applied or studied to treat
-    mixin: true
-    aliases: ['is substance that treats', 'indicated for', 'ameliorates or prevents condition']
+    is_a: ameliorates condition
+    aliases: ['is substance that treats', 'indicated for']
     description: >-
-      Holds between an intervention (substance, procedure, or activity) and a medical condition
-      (disease or phenotypic feature), and states that the intervention is, in some population(s),
-      able to ameliorate, stabilize, or cure the condition or delay, prevent, or reduce the risk
-      of it manifesting in the first place.
+      Holds between an intervention (substance, procedure, or activity) and an existing medical
+      condition (disease or phenotypic feature), and states that the intervention is, in some
+      population(s), able to ameliorate, stabilize, or cure the condition.
       ‘Treats’ edges should be asserted (knowledge_level: assertion) only in cases where there
       is strong supporting evidence - i.e. in some population(s) the intervention is approved for
       the condition, passed phase 3 or in phase 4 trials for the condition, or is an otherwise
@@ -4274,8 +4276,7 @@ slots:
       - MONDO:disease_responds_to
 
   treated by:
-    is_a: subject of treatment application or study for treatment by
-    mixin: true
+    is_a: condition ameliorated by
     domain: disease or phenotypic feature
     range: chemical or drug or treatment
     # range: chemical or drug or treatment
@@ -4342,7 +4343,7 @@ slots:
     range: chemical or drug or treatment
 
   treated in studies by:
-    is_a: treated by
+    is_a: related to at instance level
     mixins:
       - subject of treatment application or study for treatment by
     inverse: studied to treat
