@@ -15,6 +15,16 @@ def test_genetic_code_attribute_and_predicate():
     assert predicate.annotations["canonical_predicate"].value is True
     assert any(example.value == "GC:11" for example in genetic_code.examples)
 
+def test_study_abstract():
+    schema = schema_view()
+
+    for class_name in ("study", "clinical trial"):
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        abstract = slots["abstract"]
+        assert abstract.range == "string"
+        assert not abstract.required
+        assert not abstract.multivalued
+
 def test_combined_research_phases():
     schema = schema_view()
 
