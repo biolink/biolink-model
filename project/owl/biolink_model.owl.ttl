@@ -4218,14 +4218,14 @@ biolink:condition_exacerbated_by a owl:ObjectProperty ;
 biolink:condition_predisposed_by a owl:ObjectProperty ;
 	rdfs:domain biolink:DiseaseOrPhenotypicFeature ;
 	rdfs:label "condition predisposed by" ;
-	rdfs:range biolink:ChemicalOrDrugOrTreatment ;
+	rdfs:range biolink:NamedThing ;
 	rdfs:subPropertyOf biolink:likelihood_affected_by ;
 	owl:inverseOf biolink:predisposes_to_condition ;
 	skos:inScheme biolink: .
 biolink:condition_promoted_by a owl:ObjectProperty ;
 	rdfs:domain biolink:DiseaseOrPhenotypicFeature ;
 	rdfs:label "condition promoted by" ;
-	rdfs:range biolink:ChemicalOrDrugOrTreatment ;
+	rdfs:range biolink:NamedThing ;
 	rdfs:subPropertyOf biolink:likelihood_affected_by ;
 	owl:inverseOf biolink:promotes_condition ;
 	skos:inScheme biolink: .
@@ -6547,13 +6547,13 @@ biolink:predicate_mappings a owl:ObjectProperty ;
 	skos:definition "A collection of relationships that are not used in biolink, but have biolink patterns that can be used to replace them.  This is a temporary slot to help with the transition to the fully qualified predicate model in Biolink3." ;
 	skos:inScheme biolink: .
 biolink:predisposes_to_condition a owl:ObjectProperty ;
-	rdfs:domain biolink:ChemicalOrDrugOrTreatment ;
+	rdfs:domain biolink:NamedThing ;
 	rdfs:label "predisposes to condition" ;
 	rdfs:range biolink:DiseaseOrPhenotypicFeature ;
 	rdfs:subPropertyOf biolink:affects_likelihood_of , biolink:promotes_condition ;
 	skos:altLabel "risk factor for" ;
 	skos:broadMatch SEMMEDDB:PREDISPOSES ;
-	skos:definition "Holds between two entities where the presence or application of one increases the chance that the other will come to be." ;
+	skos:definition "Holds between two entities where the presence or application of one increases the chance that the other will come to be. The first entity can be a genetic variant, disease, chemical, or other risk factor." ;
 	skos:inScheme biolink: ;
 	biolink:canonical_predicate true .
 biolink:preventative_for_condition a owl:ObjectProperty ;
@@ -6599,11 +6599,11 @@ biolink:produces a owl:DatatypeProperty ;
 	skos:relatedMatch GOREL:0001010 ;
 	biolink:canonical_predicate true .
 biolink:promotes_condition a owl:ObjectProperty ;
-	rdfs:domain biolink:ChemicalOrDrugOrTreatment ;
+	rdfs:domain biolink:NamedThing ;
 	rdfs:label "promotes condition" ;
 	rdfs:range biolink:DiseaseOrPhenotypicFeature ;
 	rdfs:subPropertyOf biolink:affects_likelihood_of ;
-	skos:definition "Holds between a substance, procedure, or activity and a medical condition (disease or phenotypic feature), and states that the  substance, procedure, or activity is able to promote it manifesting in the first place." ;
+	skos:definition "Holds between an entity and a medical condition (disease or phenotypic feature), and states that the entity is able to promote it manifesting in the first place." ;
 	skos:inScheme biolink: ;
 	biolink:canonical_predicate true ;
 	biolink:opposite_of "preventative for condition" .
