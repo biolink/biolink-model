@@ -5227,6 +5227,13 @@
     {
       "name": "response_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/response_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a biological response (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "context_qualifier",
@@ -5242,6 +5249,13 @@
     {
       "name": "response_target_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/response_target_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a biological response target (a patient, a cohort, a model system, a cell line, a sample of biological material, etc.)",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "context_qualifier",
@@ -5257,6 +5271,13 @@
     {
       "name": "population_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/population_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "qualifier",
@@ -5276,6 +5297,13 @@
     {
       "name": "temporal_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/temporal_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a constraint of time placed upon the truth value of an association. for time intervales, use temporal interval qualifier.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "qualifier",
@@ -5291,6 +5319,13 @@
     {
       "name": "temporal_interval_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/temporal_interval_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a constraint of a time interval placed upon the truth value of an association.",
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "temporal_context_qualifier",
@@ -5810,6 +5845,13 @@
     {
       "name": "subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -5860,6 +5902,13 @@
     {
       "name": "subject_specialization_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_specialization_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.",
       "in_subset": [
         "translator_minimal"
@@ -5880,6 +5929,13 @@
     {
       "name": "subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -5930,6 +5986,13 @@
     {
       "name": "subject_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_part_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -5963,6 +6026,13 @@
     {
       "name": "subject_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_derivative_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -5992,6 +6062,13 @@
     {
       "name": "subject_activity_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_activity_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "in_subset": [
         "translator_minimal"
       ],
@@ -6009,6 +6086,13 @@
     {
       "name": "subject_process_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_process_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "in_subset": [
         "translator_minimal"
       ],
@@ -6026,6 +6110,13 @@
     {
       "name": "subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -6050,6 +6141,13 @@
     {
       "name": "subject_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_direction_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "subject",
+          "@type": "Annotation"
+        }
+      ],
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).",
       "examples": [
         {
@@ -6087,6 +6185,13 @@
     {
       "name": "object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -6135,6 +6240,13 @@
     {
       "name": "object_specialization_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_specialization_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier.",
       "in_subset": [
         "translator_minimal"
@@ -6156,6 +6268,13 @@
     {
       "name": "object_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_form_or_variant_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -6201,6 +6320,13 @@
     {
       "name": "object_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_part_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -6234,6 +6360,13 @@
     {
       "name": "object_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_derivative_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -6260,6 +6393,13 @@
     {
       "name": "object_activity_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_activity_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "in_subset": [
         "translator_minimal"
       ],
@@ -6277,6 +6417,13 @@
     {
       "name": "object_process_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_process_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "in_subset": [
         "translator_minimal"
       ],
@@ -6294,6 +6441,13 @@
     {
       "name": "object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -6318,6 +6472,13 @@
     {
       "name": "object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "object",
+          "@type": "Annotation"
+        }
+      ],
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -6363,6 +6524,13 @@
     {
       "name": "qualified_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/qualified_predicate",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "predicate",
+          "@type": "Annotation"
+        }
+      ],
       "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
       "notes": [
         "to express the statement that \u201cChemical X causes increased expression of Gene Y\u201d, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate \u2018affects\u2019 is needed for the core triple reading, but does not make sense in the full statement reading  (because \u201cChemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)"
@@ -6403,6 +6571,13 @@
     {
       "name": "statement_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/statement_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A property that qualifies the entirety of the statement made in an association.  It applies to both a fully qualified subject and a fully qualified object as well as the predicate and qualified predicate in an association.",
       "in_subset": [
         "translator_minimal"
@@ -6418,6 +6593,13 @@
     {
       "name": "causal_mechanism_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/causal_mechanism_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A statement qualifier representing a type of molecular control mechanism through which an effect of a chemical on a gene or gene product is mediated",
       "examples": [
         {
@@ -6452,6 +6634,13 @@
     {
       "name": "anatomical_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/anatomical_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).",
       "notes": [
         "Anatomical context values can be any term from UBERON. For example, the context qualifier \u2018cerebral cortext\u2019 combines with a core concept of \u2018neuron\u2019 to express the composed concept \u2018neuron in the cerebral cortext\u2019. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -6500,6 +6689,13 @@
     {
       "name": "species_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/species_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.",
       "notes": [
         "Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -6546,6 +6742,13 @@
     {
       "name": "disease_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/disease_context_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A context qualifier representing a disease or condition in which a relationship expressed in an association took place.",
       "examples": [
         {
@@ -6578,6 +6781,13 @@
     {
       "name": "association_basis_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/association_basis_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association.",
       "in_subset": [
         "translator_minimal"
@@ -6596,6 +6806,13 @@
     {
       "name": "hazard_classification_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/hazard_classification_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system.",
       "notes": [
         "Used for standardized hazard classifications from regulatory frameworks.",
@@ -6629,6 +6846,13 @@
     {
       "name": "statistical_significance_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/statistical_significance_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments.",
       "notes": [
         "For a statistically derived assessment, also populate 'p value' or 'adjusted p value' with the underlying statistic. Numeric values remain authoritative whenever present.",
@@ -6697,6 +6921,13 @@
     {
       "name": "frequency_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/frequency_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject",
       "in_subset": [
         "translator_minimal"
@@ -6719,6 +6950,13 @@
     {
       "name": "severity_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/severity_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a qualifier used in a phenotypic association to state how severe the phenotype is in the subject",
       "deprecated": "true",
       "in_subset": [
@@ -6735,6 +6973,13 @@
     {
       "name": "sex_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/sex_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex.",
       "in_subset": [
         "translator_minimal"
@@ -6755,6 +7000,13 @@
     {
       "name": "onset_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/onset_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a qualifier used in a phenotypic association to state when the phenotype appears is in the subject.",
       "notes": [
         "This  is in Biolink to support HP ontology annotations which use \"onset\" (with terms from HP) as an annotation on a disease to phenotypic feature association.  Please only use it for this purpose.  If the intent is to describe the onset of a disease in the context of a treatment, use object_aspect_qualifier and object_direction_qualifier to capture \"delayed onset\" or \"exacerbated onset\" slot."
@@ -6825,6 +7077,13 @@
     {
       "name": "catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "a qualifier that connects an association between two causally connected entities (for example, two chemical entities, or a chemical entity in that changes location) and the gene product, gene, or complex that enables or catalyzes the change.",
       "comments": [
         "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
@@ -6851,6 +7110,13 @@
     {
       "name": "stage_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/stage_qualifier",
+      "annotations": [
+        {
+          "tag": "applies_to",
+          "value": "statement",
+          "@type": "Annotation"
+        }
+      ],
       "description": "stage during which gene or protein expression of takes place.",
       "examples": [
         {
@@ -13672,7 +13938,7 @@
     {
       "name": "qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/qualifier",
-      "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+      "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
       "in_subset": [
         "translator_minimal"
       ],
@@ -18307,6 +18573,14 @@
     {
       "name": "gene_to_gene_association_subject_activity_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_activity_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "in_subset": [
         "translator_minimal"
       ],
@@ -18327,6 +18601,14 @@
     {
       "name": "gene_to_gene_association_subject_process_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_process_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "in_subset": [
         "translator_minimal"
       ],
@@ -18347,6 +18629,14 @@
     {
       "name": "gene_to_gene_association_subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -18406,6 +18696,14 @@
     {
       "name": "gene_to_gene_association_object_activity_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_activity_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "in_subset": [
         "translator_minimal"
       ],
@@ -18426,6 +18724,14 @@
     {
       "name": "gene_to_gene_association_object_process_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_process_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "in_subset": [
         "translator_minimal"
       ],
@@ -18446,6 +18752,14 @@
     {
       "name": "gene_to_gene_association_object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -19642,6 +19956,14 @@
     {
       "name": "chemical_entity_to_chemical_derivation_association_catalyst_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/catalyst_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "this connects the derivation edge to the chemical entity that catalyzes the reaction that causes the subject chemical to transform into the object chemical.",
       "comments": [
         "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity."
@@ -20219,6 +20541,14 @@
     {
       "name": "named_thing_associated_with_likelihood_of_named_thing_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -20258,6 +20588,14 @@
     {
       "name": "named_thing_associated_with_likelihood_of_named_thing_association_subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -20279,6 +20617,14 @@
     {
       "name": "named_thing_associated_with_likelihood_of_named_thing_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -20318,6 +20664,14 @@
     {
       "name": "named_thing_associated_with_likelihood_of_named_thing_association_object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -20450,6 +20804,14 @@
     {
       "name": "chemical_gene_interaction_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -20493,6 +20855,14 @@
     {
       "name": "chemical_gene_interaction_association_subject_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -20524,6 +20894,14 @@
     {
       "name": "chemical_gene_interaction_association_subject_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_derivative_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -20551,6 +20929,14 @@
     {
       "name": "chemical_gene_interaction_association_subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -20572,6 +20958,14 @@
     {
       "name": "chemical_gene_interaction_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -20603,6 +20997,14 @@
     {
       "name": "chemical_gene_interaction_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -20642,6 +21044,14 @@
     {
       "name": "chemical_gene_interaction_association_object_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -20685,6 +21095,14 @@
     {
       "name": "chemical_gene_interaction_association_object_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -20716,6 +21134,14 @@
     {
       "name": "chemical_gene_interaction_association_object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -20737,6 +21163,14 @@
     {
       "name": "chemical_gene_interaction_association_anatomical_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/anatomical_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).",
       "notes": [
         "Anatomical context values can be any term from UBERON. For example, the context qualifier \u2018cerebral cortext\u2019 combines with a core concept of \u2018neuron\u2019 to express the composed concept \u2018neuron in the cerebral cortext\u2019. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -20779,6 +21213,14 @@
     {
       "name": "chemical_gene_interaction_association_causal_mechanism_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/causal_mechanism_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a type of molecular control mechanism through which an effect of a chemical on a gene or gene product is mediated",
       "examples": [
         {
@@ -21036,6 +21478,14 @@
     {
       "name": "gene_regulates_gene_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "the aspect of the object gene or gene product that is being regulated, must be a descendant of \"activity_or_abundance\"\"",
       "examples": [
         {
@@ -21076,6 +21526,14 @@
     {
       "name": "gene_regulates_gene_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -21108,6 +21566,14 @@
     {
       "name": "gene_regulates_gene_association_qualified_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/qualified_predicate",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "predicate",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
       "notes": [
         "to express the statement that \u201cChemical X causes increased expression of Gene Y\u201d, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate \u2018affects\u2019 is needed for the core triple reading, but does not make sense in the full statement reading  (because \u201cChemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)"
@@ -21283,6 +21749,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -21326,6 +21800,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -21357,6 +21839,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_derivative_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -21384,6 +21874,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -21423,6 +21921,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -21444,6 +21950,14 @@
     {
       "name": "chemical_affects_biological_entity_association_subject_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).",
       "examples": [
         {
@@ -21512,6 +22026,14 @@
     {
       "name": "chemical_affects_biological_entity_association_qualified_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/qualified_predicate",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "predicate",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
       "notes": [
         "to express the statement that \u201cChemical X causes increased expression of Gene Y\u201d, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate \u2018affects\u2019 is needed for the core triple reading, but does not make sense in the full statement reading  (because \u201cChemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)"
@@ -21577,6 +22099,14 @@
     {
       "name": "chemical_affects_biological_entity_association_object_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -21620,6 +22150,14 @@
     {
       "name": "chemical_affects_biological_entity_association_object_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -21651,6 +22189,14 @@
     {
       "name": "chemical_affects_biological_entity_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -21690,6 +22236,14 @@
     {
       "name": "chemical_affects_biological_entity_association_object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -21711,6 +22265,14 @@
     {
       "name": "chemical_affects_biological_entity_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -21742,6 +22304,14 @@
     {
       "name": "chemical_affects_biological_entity_association_causal_mechanism_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/causal_mechanism_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a type of molecular control mechanism through which an effect of a chemical on a gene or gene product is mediated",
       "examples": [
         {
@@ -21773,6 +22343,14 @@
     {
       "name": "chemical_affects_biological_entity_association_anatomical_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/anatomical_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).",
       "notes": [
         "Anatomical context values can be any term from UBERON. For example, the context qualifier \u2018cerebral cortext\u2019 combines with a core concept of \u2018neuron\u2019 to express the composed concept \u2018neuron in the cerebral cortext\u2019. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -21815,6 +22393,14 @@
     {
       "name": "chemical_affects_biological_entity_association_species_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/species_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.",
       "notes": [
         "Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -21962,6 +22548,14 @@
     {
       "name": "chemical_gene_sensitivity_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22005,6 +22599,14 @@
     {
       "name": "chemical_gene_sensitivity_association_subject_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -22036,6 +22638,14 @@
     {
       "name": "chemical_gene_sensitivity_association_subject_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_derivative_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -22063,6 +22673,14 @@
     {
       "name": "chemical_gene_sensitivity_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22102,6 +22720,14 @@
     {
       "name": "chemical_gene_sensitivity_association_subject_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22133,6 +22759,14 @@
     {
       "name": "chemical_gene_sensitivity_association_qualified_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/qualified_predicate",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "predicate",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
       "notes": [
         "to express the statement that \u201cChemical X causes increased expression of Gene Y\u201d, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate \u2018affects\u2019 is needed for the core triple reading, but does not make sense in the full statement reading  (because \u201cChemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)"
@@ -22162,6 +22796,14 @@
     {
       "name": "chemical_gene_sensitivity_association_object_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -22205,6 +22847,14 @@
     {
       "name": "chemical_gene_sensitivity_association_object_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -22236,6 +22886,14 @@
     {
       "name": "chemical_gene_sensitivity_association_object_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_derivative_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -22263,6 +22921,14 @@
     {
       "name": "chemical_gene_sensitivity_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -22302,6 +22968,14 @@
     {
       "name": "chemical_gene_sensitivity_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -22333,6 +23007,14 @@
     {
       "name": "chemical_gene_sensitivity_association_anatomical_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/anatomical_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).",
       "notes": [
         "Anatomical context values can be any term from UBERON. For example, the context qualifier \u2018cerebral cortext\u2019 combines with a core concept of \u2018neuron\u2019 to express the composed concept \u2018neuron in the cerebral cortext\u2019. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -22375,6 +23057,14 @@
     {
       "name": "chemical_gene_sensitivity_association_species_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/species_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.",
       "notes": [
         "Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -22449,6 +23139,14 @@
     {
       "name": "gene_affects_chemical_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22492,6 +23190,14 @@
     {
       "name": "gene_affects_chemical_association_subject_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement).",
       "examples": [
         {
@@ -22523,6 +23229,14 @@
     {
       "name": "gene_affects_chemical_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22562,6 +23276,14 @@
     {
       "name": "gene_affects_chemical_association_subject_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the subject of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -22583,6 +23305,14 @@
     {
       "name": "gene_affects_chemical_association_subject_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement).",
       "examples": [
         {
@@ -22651,6 +23381,14 @@
     {
       "name": "gene_affects_chemical_association_qualified_predicate",
       "definition_uri": "https://w3id.org/biolink/vocab/qualified_predicate",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "predicate",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a \u2018full statement\u2019 reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading.",
       "notes": [
         "to express the statement that \u201cChemical X causes increased expression of Gene Y\u201d, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate \u2018affects\u2019 is needed for the core triple reading, but does not make sense in the full statement reading  (because \u201cChemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)"
@@ -22716,6 +23454,14 @@
     {
       "name": "gene_affects_chemical_association_object_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -22759,6 +23505,14 @@
     {
       "name": "gene_affects_chemical_association_object_part_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_part_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -22790,6 +23544,14 @@
     {
       "name": "gene_affects_chemical_association_object_derivative_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_derivative_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier \u2018metabolite\u2019 combines with a \u2018Chemical X\u2019 core concept to express the composed concept \u2018a metabolite of Chemical X\u2019.  This qualifier is for the object of an association (or statement).",
       "examples": [
         {
@@ -22817,6 +23579,14 @@
     {
       "name": "gene_affects_chemical_association_object_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement).",
       "examples": [
         {
@@ -22856,6 +23626,14 @@
     {
       "name": "gene_affects_chemical_association_object_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier describing the context in which the object of an association holds.",
       "in_subset": [
         "translator_minimal"
@@ -22877,6 +23655,14 @@
     {
       "name": "gene_affects_chemical_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -22908,6 +23694,14 @@
     {
       "name": "gene_affects_chemical_association_causal_mechanism_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/causal_mechanism_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a type of molecular control mechanism through which an effect of a chemical on a gene or gene product is mediated",
       "examples": [
         {
@@ -22939,6 +23733,14 @@
     {
       "name": "gene_affects_chemical_association_anatomical_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/anatomical_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location).",
       "notes": [
         "Anatomical context values can be any term from UBERON. For example, the context qualifier \u2018cerebral cortext\u2019 combines with a core concept of \u2018neuron\u2019 to express the composed concept \u2018neuron in the cerebral cortext\u2019. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -22981,6 +23783,14 @@
     {
       "name": "gene_affects_chemical_association_species_context_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/species_context_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.",
       "notes": [
         "Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs."
@@ -24611,6 +25421,14 @@
     {
       "name": "gene_to_phenotypic_feature_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -24654,6 +25472,14 @@
     {
       "name": "gene_to_phenotypic_feature_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -24729,6 +25555,14 @@
     {
       "name": "gene_to_phenotypic_feature_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -24834,6 +25668,14 @@
     {
       "name": "gene_to_disease_association_subject_form_or_variant_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_form_or_variant_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier \u2018mutation\u2019 combines with the core concept \u2018Gene X\u2019 to express the compose concept \u2018a mutation of Gene X\u2019.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -24877,6 +25719,14 @@
     {
       "name": "gene_to_disease_association_subject_aspect_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/subject_aspect_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "subject",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement).",
       "examples": [
         {
@@ -24916,6 +25766,14 @@
     {
       "name": "gene_to_disease_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -26772,6 +27630,14 @@
     {
       "name": "gene_to_expression_site_association_stage_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/stage_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "statement",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "stage at which the gene is expressed in the site",
       "examples": [
         {
@@ -27997,6 +28863,14 @@
     {
       "name": "chemical_entity_or_gene_or_gene_product_regulates_gene_association_object_direction_qualifier",
       "definition_uri": "https://w3id.org/biolink/vocab/object_direction_qualifier",
+      "annotations": {
+        "applies_to": {
+          "tag": "applies_to",
+          "value": "object",
+          "extensions": {},
+          "annotations": {}
+        }
+      },
       "description": "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement).",
       "examples": [
         {
@@ -47393,8 +48267,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-29T22:33:48",
-  "source_file_size": 550530,
+  "source_file_date": "2026-12-29T22:56:47",
+  "source_file_size": 552479,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

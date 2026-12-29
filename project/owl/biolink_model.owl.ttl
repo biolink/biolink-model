@@ -3658,7 +3658,8 @@ biolink:anatomical_context_qualifier a owl:DatatypeProperty ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "A statement qualifier representing an anatomical location where an relationship expressed in an association took place (can be a tissue, cell type, or sub-cellular location)." ;
 	skos:editorialNote "Anatomical context values can be any term from UBERON. For example, the context qualifier ‘cerebral cortext’ combines with a core concept of ‘neuron’ to express the composed concept ‘neuron in the cerebral cortext’. The species_context_qualifier applies taxonomic context.  Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:animal_model_available_from a owl:DatatypeProperty ;
 	rdfs:label "animal model available from" ;
 	rdfs:range xsd:string ;
@@ -3743,7 +3744,8 @@ biolink:association_basis_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:AssociationBasisEnum ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "A statement-level qualifier used with the 'associated with' predicate (or one of its subpredicates) to indicate the biological, clinical, or statistical basis of the asserted association. Use this qualifier when no more specific predicate exists to capture the intended meaning of the association." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:association_slot a owl:DatatypeProperty ;
 	rdfs:domain biolink:Association ;
 	rdfs:label "association slot" ;
@@ -3857,7 +3859,8 @@ biolink:catalyst_qualifier a owl:ObjectProperty ;
 	rdfs:subPropertyOf biolink:association_slot ;
 	skos:definition "a qualifier that connects an association between two causally connected entities (for example, two chemical entities, or a chemical entity in that changes location) and the gene product, gene, or complex that enables or catalyzes the change." ;
 	skos:inScheme biolink: ;
-	skos:note "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity." .
+	skos:note "The range is biological entity to allow identifier (CURIE) values, but values should be the catalyst of the change (a gene, gene product, or macromolecular complex), not a disease, phenotype, or other biological entity." ;
+	biolink:applies_to "statement" .
 biolink:catalyzes a owl:DatatypeProperty ;
 	rdfs:label "catalyzes" ;
 	rdfs:subPropertyOf biolink:participates_in ;
@@ -3877,7 +3880,8 @@ biolink:causal_mechanism_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:CausalMechanismQualifierEnum ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "A statement qualifier representing a type of molecular control mechanism through which an effect of a chemical on a gene or gene product is mediated" ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:caused_by a owl:DatatypeProperty ;
 	rdfs:label "caused by" ;
 	rdfs:subPropertyOf biolink:contribution_from ;
@@ -4451,7 +4455,8 @@ biolink:disease_context_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:Disease ;
 	rdfs:subPropertyOf biolink:context_qualifier ;
 	skos:definition "A context qualifier representing a disease or condition in which a relationship expressed in an association took place." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:disease_has_basis_in a owl:DatatypeProperty ;
 	rdfs:label "disease has basis in" ;
 	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
@@ -4757,7 +4762,8 @@ biolink:frequency_qualifier a owl:DatatypeProperty ;
 	rdfs:range <http://purl.obolibrary.org/obo/UO_0000105> ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a qualifier used in a phenotypic association to state how frequent the phenotype is observed in the subject" ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:full_name a owl:DatatypeProperty ;
 	rdfs:domain biolink:NamedThing ;
 	rdfs:label "full name" ;
@@ -5521,7 +5527,8 @@ biolink:hazard_classification_qualifier a owl:DatatypeProperty ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "A qualifier that specifies the hazard classification assigned to a chemical substance based on a standardized regulatory framework such as GHS, EPA, or another established classification system." ;
 	skos:editorialNote "Common frameworks include GHS, EPA, IARC, and EU CLP." , "Used for standardized hazard classifications from regulatory frameworks." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:hgvs_nomenclature a owl:DatatypeProperty ;
 	rdfs:domain biolink:SequenceVariant ;
 	rdfs:label "hgvs nomenclature" ;
@@ -6187,13 +6194,15 @@ biolink:object a owl:ObjectProperty ;
 biolink:object_activity_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object activity qualifier" ;
 	rdfs:subPropertyOf biolink:process_qualifier ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_aspect_qualifier a owl:ObjectProperty ;
 	rdfs:label "object aspect qualifier" ;
 	rdfs:range biolink:GeneOrGeneProductOrChemicalEntityAspectEnum ;
 	rdfs:subPropertyOf biolink:aspect_qualifier ;
 	skos:definition "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the object of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_category a owl:ObjectProperty ;
 	rdfs:domain biolink:Association ;
 	rdfs:label "object category" ;
@@ -6221,18 +6230,21 @@ biolink:object_context_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object context qualifier" ;
 	rdfs:subPropertyOf biolink:context_qualifier ;
 	skos:definition "A qualifier describing the context in which the object of an association holds." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_derivative_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object derivative qualifier" ;
 	rdfs:subPropertyOf biolink:derivative_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier ‘metabolite’ combines with a ‘Chemical X’ core concept to express the composed concept ‘a metabolite of Chemical X’.  This qualifier is for the object of an association (or statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_direction_qualifier a owl:ObjectProperty ;
 	rdfs:label "object direction qualifier" ;
 	rdfs:range biolink:DirectionQualifierEnum ;
 	rdfs:subPropertyOf biolink:direction_qualifier ;
 	skos:definition "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the object of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_feature_name a owl:DatatypeProperty ;
 	rdfs:label "object feature name" ;
 	rdfs:subPropertyOf biolink:association_slot ;
@@ -6242,7 +6254,8 @@ biolink:object_form_or_variant_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object form or variant qualifier" ;
 	rdfs:subPropertyOf biolink:form_or_variant_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept ‘a mutation of Gene X’.  This qualifier specifies a change in the object of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_label_closure a owl:DatatypeProperty ;
 	rdfs:domain biolink:Association ;
 	rdfs:label "object label closure" ;
@@ -6270,17 +6283,20 @@ biolink:object_part_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object part qualifier" ;
 	rdfs:subPropertyOf biolink:part_qualifier ;
 	skos:definition "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the object of an association (or statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_process_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object process qualifier" ;
 	rdfs:subPropertyOf biolink:process_qualifier ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:object_specialization_qualifier a owl:DatatypeProperty ;
 	rdfs:label "object specialization qualifier" ;
 	rdfs:range xsd:anyURI ;
 	rdfs:subPropertyOf biolink:specialization_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "object" .
 biolink:occurs_in a owl:DatatypeProperty ;
 	rdfs:label "occurs in" ;
 	rdfs:subPropertyOf biolink:related_to_at_instance_level ;
@@ -6309,7 +6325,8 @@ biolink:onset_qualifier a owl:ObjectProperty ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a qualifier used in a phenotypic association to state when the phenotype appears is in the subject." ;
 	skos:editorialNote "This  is in Biolink to support HP ontology annotations which use \"onset\" (with terms from HP) as an annotation on a disease to phenotypic feature association.  Please only use it for this purpose.  If the intent is to describe the onset of a disease in the context of a treatment, use object_aspect_qualifier and object_direction_qualifier to capture \"delayed onset\" or \"exacerbated onset\" slot." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:opposite_of a owl:DatatypeProperty , owl:SymmetricProperty ;
 	rdfs:label "opposite of" ;
 	rdfs:seeAlso doi:10.1101\/108977 , <https://github.com/biolink/biolink-model/issues/657> ;
@@ -6500,7 +6517,8 @@ biolink:population_context_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:PopulationOfIndividualOrganisms ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a biological population (general, study, cohort, etc.) with a specific set of characteristics to constrain an association." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:positively_correlated_with a owl:ObjectProperty , owl:SymmetricProperty ;
 	rdfs:domain biolink:NamedThing ;
 	rdfs:label "positively correlated with" ;
@@ -6651,11 +6669,12 @@ biolink:qualified_predicate a owl:DatatypeProperty ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "Predicate to be used in an association when subject and object qualifiers are present and the full reading of the statement requires a qualification to the predicate in use in order to refine or increase the specificity of the full statement reading.  Has a value from the Biolink 'related_to' hierarchy, for example, biolink:related_to, biolink:causes, biolink:treats This qualifier holds a relationship to be used instead of that expressed by the primary predicate, in a ‘full statement’ reading of the association, where qualifier-based semantics are included. This is necessary only in cases where the primary predicate does not work in a full statement reading." ;
 	skos:editorialNote "to express the statement that “Chemical X causes increased expression of Gene Y”, the core triple is read using the fields subject:ChemX, predicate:affects, object:GeneY . . . and the full statement is read using the fields subject:ChemX, qualified_predicate:causes, object:GeneY, object_aspect: expression, object_direction:increased. The predicate ‘affects’ is needed for the core triple reading, but does not make sense in the full statement reading  (because “Chemical X affects increased expression of Gene Y'' is not what we mean to say here: it causes increased expression of Gene Y)" ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "predicate" .
 biolink:qualifier a owl:DatatypeProperty ;
 	rdfs:label "qualifier" ;
 	rdfs:subPropertyOf biolink:association_slot ;
-	skos:definition "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes" ;
+	skos:definition "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are." ;
 	skos:inScheme biolink: .
 biolink:qualifiers a owl:ObjectProperty ;
 	rdfs:label "qualifiers" ;
@@ -6805,13 +6824,15 @@ biolink:response_context_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:ResponseEnum ;
 	rdfs:subPropertyOf biolink:context_qualifier ;
 	skos:definition "a biological response (general, study, cohort, etc.) with a specific set of characteristics to constrain an association." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:response_target_context_qualifier a owl:ObjectProperty ;
 	rdfs:label "response target context qualifier" ;
 	rdfs:range biolink:ResponseTargetEnum ;
 	rdfs:subPropertyOf biolink:context_qualifier ;
 	skos:definition "a biological response target (a patient, a cohort, a model system, a cell line, a sample of biological material, etc.)" ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:retrieval_source_ids a owl:ObjectProperty ;
 	rdfs:label "retrieval source ids" ;
 	rdfs:range biolink:RetrievalSource ;
@@ -6904,13 +6925,15 @@ biolink:severity_qualifier a owl:ObjectProperty ;
 	rdfs:range biolink:SeverityValue ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a qualifier used in a phenotypic association to state how severe the phenotype is in the subject" ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:sex_qualifier a owl:ObjectProperty ;
 	rdfs:label "sex qualifier" ;
 	rdfs:range biolink:BiologicalSex ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a qualifier used in a phenotypic association to state whether the association is specific to a particular sex." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:signor_confidence_score a owl:DatatypeProperty ;
 	rdfs:label "signor confidence score" ;
 	rdfs:range xsd:float ;
@@ -6962,13 +6985,15 @@ biolink:species_context_qualifier a owl:ObjectProperty ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place." ;
 	skos:editorialNote "Ontology CURIEs are expected as values here, the examples below are intended to help clarify the content of the CURIEs." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:stage_qualifier a owl:ObjectProperty ;
 	rdfs:label "stage qualifier" ;
 	rdfs:range biolink:LifeStage ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "stage during which gene or protein expression of takes place." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:start_coordinate a owl:DatatypeProperty ;
 	rdfs:label "start coordinate" ;
 	rdfs:subPropertyOf biolink:base_coordinate ;
@@ -6988,14 +7013,16 @@ biolink:statement_qualifier a owl:DatatypeProperty ;
 	rdfs:label "statement qualifier" ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "A property that qualifies the entirety of the statement made in an association.  It applies to both a fully qualified subject and a fully qualified object as well as the predicate and qualified predicate in an association." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:statistical_significance_qualifier a owl:ObjectProperty ;
 	rdfs:label "statistical significance qualifier" ;
 	rdfs:range biolink:StatisticalSignificanceQualifierEnum ;
 	rdfs:subPropertyOf biolink:statement_qualifier ;
 	skos:definition "A statement qualifier that categorizes a source's significance judgment about an association's evidence into coarse bands, as a categorical companion to the numeric 'p value' and 'adjusted p value' slots. A discipline- or industry-specific definition, including a domain expert's judgment, governs band placement when provided by the source. Otherwise, use the conventional alpha = 0.05 thresholds described in the enum. This qualifier MUST NOT encode ordinal study-stage, evidence-tier, or confidence-level labels (e.g. clinical trial phases) that are not significance judgments." ;
 	skos:editorialNote "For a statistically derived assessment, also populate 'p value' or 'adjusted p value' with the underlying statistic. Numeric values remain authoritative whenever present." , "Record the basis of a domain-specific judgment in the association's description or provenance when available." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:stoichiometry a owl:DatatypeProperty ;
 	rdfs:label "stoichiometry" ;
 	rdfs:range xsd:integer ;
@@ -7097,13 +7124,15 @@ biolink:subject a owl:ObjectProperty ;
 biolink:subject_activity_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject activity qualifier" ;
 	rdfs:subPropertyOf biolink:process_qualifier ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_aspect_qualifier a owl:ObjectProperty ;
 	rdfs:label "subject aspect qualifier" ;
 	rdfs:range biolink:GeneOrGeneProductOrChemicalEntityAspectEnum ;
 	rdfs:subPropertyOf biolink:aspect_qualifier ;
 	skos:definition "Composes with the core concept to describe new concepts of a different ontological type. e.g. a process in which the core concept participates, a function/activity/role held by the core concept, or a characteristic/quality that inheres in the core concept.  The purpose of the aspect slot is to indicate what aspect is being affected in an 'affects' association.  This qualifier specifies a change in the subject of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_category a owl:ObjectProperty ;
 	rdfs:domain biolink:Association ;
 	rdfs:label "subject category" ;
@@ -7131,18 +7160,21 @@ biolink:subject_context_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject context qualifier" ;
 	rdfs:subPropertyOf biolink:context_qualifier ;
 	skos:definition "A qualifier describing the context in which the subject of an association holds." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_derivative_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject derivative qualifier" ;
 	rdfs:subPropertyOf biolink:derivative_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object  concept to describe something that is derived from the core concept.  For example, the qualifier ‘metabolite’ combines with a ‘Chemical X’ core concept to express the composed concept ‘a metabolite of Chemical X’.  This qualifier is for the subject of an association (or statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_direction_qualifier a owl:ObjectProperty ;
 	rdfs:label "subject direction qualifier" ;
 	rdfs:range biolink:DirectionQualifierEnum ;
 	rdfs:subPropertyOf biolink:direction_qualifier ;
 	skos:definition "Composes with the core concept (+ aspect if provided) to describe a change in its direction or degree. This qualifier qualifies the subject of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_feature_name a owl:DatatypeProperty ;
 	rdfs:label "subject feature name" ;
 	rdfs:subPropertyOf biolink:association_slot ;
@@ -7152,7 +7184,8 @@ biolink:subject_form_or_variant_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject form or variant qualifier" ;
 	rdfs:subPropertyOf biolink:form_or_variant_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object concept to define a specific type, variant, alternative version of this concept. The composed concept remains a subtype or instance of the core concept. For example, the qualifier ‘mutation’ combines with the core concept ‘Gene X’ to express the compose concept ‘a mutation of Gene X’.  This qualifier specifies a change in the subject of an association (aka: statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_label_closure a owl:DatatypeProperty ;
 	rdfs:domain biolink:Association ;
 	rdfs:label "subject label closure" ;
@@ -7187,17 +7220,20 @@ biolink:subject_part_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject part qualifier" ;
 	rdfs:subPropertyOf biolink:part_qualifier ;
 	skos:definition "defines a specific part/component of the core concept (used in cases there this specific part has no IRI we can use to directly represent it).  This qualifier is for the subject of an association (or statement)." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_process_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject process qualifier" ;
 	rdfs:subPropertyOf biolink:process_qualifier ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subject_specialization_qualifier a owl:DatatypeProperty ;
 	rdfs:label "subject specialization qualifier" ;
 	rdfs:range xsd:anyURI ;
 	rdfs:subPropertyOf biolink:specialization_qualifier ;
 	skos:definition "A qualifier that composes with a core subject/object concept to define a more specific version of the subject concept, specifically using an ontology term that is not a subclass or descendant of the core concept and in the vast majority of cases, is of a different ontological namespace than the category or namespace of the subject identifier." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "subject" .
 biolink:subsets a owl:DatatypeProperty ;
 	rdfs:domain biolink:NamedThing ;
 	rdfs:label "subsets" ;
@@ -7361,12 +7397,14 @@ biolink:temporal_context_qualifier a owl:DatatypeProperty ;
 	rdfs:range xsd:string ;
 	rdfs:subPropertyOf biolink:qualifier ;
 	skos:definition "a constraint of time placed upon the truth value of an association. for time intervales, use temporal interval qualifier." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:temporal_interval_qualifier a owl:DatatypeProperty ;
 	rdfs:label "temporal interval qualifier" ;
 	rdfs:subPropertyOf biolink:temporal_context_qualifier ;
 	skos:definition "a constraint of a time interval placed upon the truth value of an association." ;
-	skos:inScheme biolink: .
+	skos:inScheme biolink: ;
+	biolink:applies_to "statement" .
 biolink:temporally_related_to a owl:ObjectProperty , owl:SymmetricProperty ;
 	rdfs:domain biolink:Occurrent ;
 	rdfs:label "temporally related to" ;
