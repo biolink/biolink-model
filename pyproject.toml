@@ -49,7 +49,6 @@ dev = [
     "mkdocs>=1.4.2,<2",
     "mkdocs-material>=9.5.17,<10",
     "mkdocs-mermaid2-plugin>=1.1.1,<2",
-    "schemasheets>=0.2.1,<0.5",
     "codespell>=2.2.6,<3",
     "pytest>=8.1.1,<10",
     "yamllint>=1.35.1,<2",
@@ -76,6 +75,15 @@ packages = ["src/biolink_model"]
 # `exclude-newer` timestamp for backwards compatibility), avoiding per-relock absolute timestamps and
 # reducing cross-branch merge conflicts (see astral-sh/uv#18708). Requires uv >= 0.9.17.
 exclude-newer = "7 days"
+
+# linkml declares sphinx-click as a core dependency but never imports it (it is
+# only used to build linkml's own documentation). The always-false marker drops
+# it from resolution, removing sphinx and docutils (CVE-2026-144963 /
+# CVE-2026-144966 in the 3.11/3.12-compatible docutils line) from uv.lock.
+# Remove this override once linkml moves sphinx-click out of its core deps.
+override-dependencies = [
+    "sphinx-click; python_version < '3.11'",
+]
 
 [tool.codespell]
 skip = '.idea,.git,SEMMEDDB*,semmed*,*.svg,docs,./src/docs/registry.md,./.venv'
