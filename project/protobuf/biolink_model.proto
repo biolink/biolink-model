@@ -244,7 +244,7 @@ message AnatomicalEntityHasPartAnatomicalEntityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -365,7 +365,7 @@ message AnatomicalEntityPartOfAnatomicalEntityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -488,7 +488,7 @@ message AnatomicalEntityToAnatomicalEntityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -607,7 +607,7 @@ message AnatomicalEntityToAnatomicalEntityOntogenicAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -808,7 +808,7 @@ message Association {
   NamedThing object = 9;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 10;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 11;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 12;
@@ -1072,7 +1072,7 @@ message BehaviorToBehavioralFeatureAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -1533,7 +1533,7 @@ message BiologicalProcessOrActivityToAnatomicalEntityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -1652,7 +1652,7 @@ message BiologicalProcessOrActivityToBiologicalProcessOrActivityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -1773,7 +1773,7 @@ message BiologicalProcessOrActivityToGeneOrGeneProductOrGeneFamilyAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -2120,6 +2120,51 @@ message BookChapter {
   // chapter of a book
   string chapter = 33;
 }
+// A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.
+message CareSite {
+  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
+  string id = 1;
+  // An IRI for an entity. This is determined by the id using expansion rules.
+  string iri = 2;
+  // An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.
+  repeated string type = 3;
+  // A human-readable name for an attribute or entity.
+  string name = 4;
+  // a human-readable description of an entity
+  string description = 5;
+  // connects any entity to an attribute
+  repeated Attribute has_attribute = 6;
+  // A boolean flag indicating that an entity is no longer considered current or valid.
+  bool deprecated = 7;
+  // The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.
+  repeated string provided_by = 8;
+  // A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.
+  repeated string xref = 9;
+  // a long-form human readable name for a thing
+  string full_name = 10;
+  // Alternate human-readable names for a thing
+  repeated string synonym = 11;
+  // An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.
+  repeated string exact_synonym = 12;
+  // An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.
+  repeated string broad_synonym = 13;
+  // An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.
+  repeated string narrow_synonym = 14;
+  // An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.
+  repeated string related_synonym = 15;
+  // A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.
+  repeated string equivalent_identifiers = 16;
+  // Information content (IC) value for a term, primarily from Automats.
+  float information_content = 17;
+  // A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.
+  string taxon = 18;
+  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
+  repeated string category = 19;
+  // latitude
+  float latitude = 20;
+  // longitude
+  float longitude = 21;
+}
 // An individual (human) organism that has a patient role in some clinical context.
 message Case {
   // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
@@ -2183,7 +2228,7 @@ message CaseToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -2306,7 +2351,7 @@ message CaseToGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -2429,7 +2474,7 @@ message CaseToPhenotypicFeatureAssociation {
   string predicate = 7;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   NamedThing object = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -2581,7 +2626,7 @@ message CaseToVariantAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -2706,7 +2751,7 @@ message CausalGeneToDiseaseAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -2929,7 +2974,7 @@ message CellLineAsAModelOfDiseaseAssociation {
   NamedThing object = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -3083,7 +3128,7 @@ message CellLineToDiseaseOrPhenotypicFeatureAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -3314,7 +3359,7 @@ message ChemicalAffectsBiologicalEntityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -3463,7 +3508,7 @@ message ChemicalAffectsGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -3682,7 +3727,7 @@ message ChemicalEntityAssessesNamedThingAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -3806,7 +3851,7 @@ message ChemicalEntityOrGeneOrGeneProductRegulatesGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -3934,7 +3979,7 @@ message ChemicalEntityToAnatomicalEntityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -4053,7 +4098,7 @@ message ChemicalEntityToBiologicalProcessAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -4180,7 +4225,7 @@ message ChemicalEntityToChemicalDerivationAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -4303,7 +4348,7 @@ message ChemicalEntityToChemicalEntityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -4428,7 +4473,7 @@ message ChemicalEntityToDiseaseOrPhenotypicFeatureAssociation {
   string predicate = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -4569,7 +4614,7 @@ message ChemicalEntityToPathwayAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -4751,7 +4796,7 @@ message ChemicalGeneInteractionAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -4900,7 +4945,7 @@ message ChemicalGeneSensitivityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -5127,7 +5172,7 @@ message ChemicalOrDrugOrTreatmentAdverseEventAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -5272,7 +5317,7 @@ message ChemicalOrDrugOrTreatmentSideEffectAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -5415,7 +5460,7 @@ message ChemicalOrDrugOrTreatmentToDiseaseOrPhenotypicFeatureAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -6440,7 +6485,7 @@ message ContributorAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // One or more publications that report the statement expressed in an Association, or provide information used as evidence supporting this statement.
   repeated Publication publications = 9;
@@ -6561,7 +6606,7 @@ message CorrelatedGeneToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -7060,7 +7105,7 @@ message DiseaseAssociatedWithResponseToChemicalEntityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -7298,7 +7343,7 @@ message DiseaseOrPhenotypicFeatureToGeneticInheritanceAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -7421,7 +7466,7 @@ message DiseaseOrPhenotypicFeatureToLocationAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -7540,7 +7585,7 @@ message DiseaseToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -7694,7 +7739,7 @@ message DiseaseToExposureEventAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -7815,7 +7860,7 @@ message DiseaseToPhenotypicFeatureAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -8168,7 +8213,7 @@ message DrugToGeneAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -8352,7 +8397,7 @@ message DruggableGeneToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -8542,7 +8587,7 @@ message EntityToDiseaseAssociation {
   NamedThing object = 9;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 10;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 11;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 12;
@@ -8768,7 +8813,7 @@ message EntityToPhenotypicFeatureAssociation {
   NamedThing object = 9;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 10;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 11;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 12;
@@ -9354,7 +9399,7 @@ message ExonToTranscriptRelationship {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -9538,7 +9583,7 @@ message ExposureEventToOutcomeAssociation {
   string predicate = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -9663,7 +9708,7 @@ message ExposureEventToPhenotypicFeatureAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -9961,7 +10006,7 @@ message FunctionalAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -10060,7 +10105,7 @@ message FunctionalAssociation {
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 57;
   // gene, product or macromolecular complex that has the function associated with the GO term
-  MacromolecularMachineMixin subject = 58;
+  BiologicalEntity subject = 58;
   // class describing the activity, process or localization of the gene product
   OntologyClass object = 59;
 }
@@ -10175,7 +10220,7 @@ message GeneAffectsChemicalAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -10326,7 +10371,7 @@ message GeneAsAModelOfDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -10544,7 +10589,7 @@ message GeneFamilyToGeneOrGeneProductOrGeneFamilyAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -10670,7 +10715,7 @@ message GeneHasVariantThatContributesToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -10842,7 +10887,7 @@ message GeneOrGeneProductOrGeneFamilyToAnatomicalEntityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -10961,7 +11006,7 @@ message GeneOrGeneProductOrGeneFamilyToBiologicalProcessOrActivityAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11100,7 +11145,7 @@ message GeneRegulatesGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11229,7 +11274,7 @@ message GeneToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11389,7 +11434,7 @@ message GeneToExpressionSiteAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11516,7 +11561,7 @@ message GeneToGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11657,7 +11702,7 @@ message GeneToGeneCoexpressionAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11806,7 +11851,7 @@ message GeneToGeneFamilyAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -11927,7 +11972,7 @@ message GeneToGeneHomologyAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -12068,7 +12113,7 @@ message GeneToGeneProductRelationship {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -12191,7 +12236,7 @@ message GeneToGoTermAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -12312,7 +12357,7 @@ message GeneToPathwayAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -12431,7 +12476,7 @@ message GeneToPhenotypicFeatureAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -12755,7 +12800,7 @@ message GenomicSequenceLocalization {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -12937,7 +12982,7 @@ message GenotypeAsAModelOfDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -13089,7 +13134,7 @@ message GenotypeToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -13241,7 +13286,7 @@ message GenotypeToGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -13362,7 +13407,7 @@ message GenotypeToGenotypePartAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -13485,7 +13530,7 @@ message GenotypeToPhenotypicFeatureAssociation {
   NamedThing object = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -13635,7 +13680,7 @@ message GenotypeToVariantAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -14296,7 +14341,7 @@ message InformationContentEntityToNamedThingAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -14679,7 +14724,7 @@ message MacromolecularMachineHasSubstrateAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -14835,7 +14880,7 @@ message MacromolecularMachineToBiologicalProcessAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -14934,7 +14979,7 @@ message MacromolecularMachineToBiologicalProcessAssociation {
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
   OrganismTaxon species_context_qualifier = 57;
   // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  MacromolecularMachineMixin subject = 58;
+  BiologicalEntity subject = 58;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   BiologicalProcess object = 59;
 }
@@ -14956,7 +15001,7 @@ message MacromolecularMachineToCellularComponentAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -15055,7 +15100,7 @@ message MacromolecularMachineToCellularComponentAssociation {
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
   OrganismTaxon species_context_qualifier = 57;
   // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  MacromolecularMachineMixin subject = 58;
+  BiologicalEntity subject = 58;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   CellularComponent object = 59;
 }
@@ -15077,7 +15122,7 @@ message MacromolecularMachineToMolecularActivityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -15176,7 +15221,7 @@ message MacromolecularMachineToMolecularActivityAssociation {
   // A statement qualifier representing a taxonomic category of species in which a relationship expressed in an association took place.
   OrganismTaxon species_context_qualifier = 57;
   // connects an association to the subject of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
-  MacromolecularMachineMixin subject = 58;
+  BiologicalEntity subject = 58;
   // connects an association to the object of the association. For example, in a gene-to-phenotype association, the gene is subject and phenotype is object.
   MolecularActivity object = 59;
 }
@@ -15286,7 +15331,7 @@ message MaterialSampleDerivationAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -15411,7 +15456,7 @@ message MaterialSampleToDiseaseOrPhenotypicFeatureAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -15650,7 +15695,7 @@ message MolecularActivityToChemicalEntityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -15771,7 +15816,7 @@ message MolecularActivityToMolecularActivityAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -15890,7 +15935,7 @@ message MolecularActivityToPathwayAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -16197,7 +16242,7 @@ message NamedThingAssociatedWithLikelihoodOfNamedThingAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -16735,7 +16780,7 @@ message OrganismTaxonToEnvironmentAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -16858,7 +16903,7 @@ message OrganismTaxonToOrganismTaxonAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -16977,7 +17022,7 @@ message OrganismTaxonToOrganismTaxonInteraction {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -17100,7 +17145,7 @@ message OrganismTaxonToOrganismTaxonSpecialization {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -17223,7 +17268,7 @@ message OrganismToOrganismAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -17389,7 +17434,7 @@ message OrganismalEntityAsAModelOfDiseaseAssociation {
   NamedThing object = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -17542,7 +17587,7 @@ message PairwiseGeneToGeneInteraction {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -17681,7 +17726,7 @@ message PairwiseMolecularInteraction {
   bool deprecated = 5;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 6;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 7;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 8;
@@ -18269,7 +18314,7 @@ message PhenotypicFeatureToDiseaseAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -18449,7 +18494,7 @@ message PhenotypicFeatureToPhenotypicFeatureAssociation {
   NamedThing object = 9;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 10;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 11;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 12;
@@ -18968,7 +19013,7 @@ message PopulationToPopulationAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -19283,7 +19328,7 @@ message ProcessRegulatesProcessAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -19792,7 +19837,7 @@ message ReactionToCatalystAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -19919,7 +19964,7 @@ message ReactionToParticipantAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -20307,7 +20352,7 @@ message SequenceAssociation {
   NamedThing object = 9;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 10;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 11;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 12;
@@ -20424,7 +20469,7 @@ message SequenceFeatureRelationship {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -20598,7 +20643,7 @@ message SequenceVariantModulatesTreatmentAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -21313,7 +21358,7 @@ message TaxonToTaxonAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -21548,7 +21593,7 @@ message TranscriptToGeneRelationship {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;
@@ -21783,7 +21828,7 @@ message VariantAsAModelOfDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -21935,7 +21980,7 @@ message VariantToDiseaseAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -22087,7 +22132,7 @@ message VariantToGeneAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -22208,7 +22253,7 @@ message VariantToGeneExpressionAssociation {
   bool deprecated = 6;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 7;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 8;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 9;
@@ -22341,7 +22386,7 @@ message VariantToPhenotypicFeatureAssociation {
   NamedThing object = 8;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 9;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 10;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 11;
@@ -22491,7 +22536,7 @@ message VariantToPopulationAssociation {
   string predicate = 7;
   // if set to true, then the association is negated i.e. is not true
   bool negated = 8;
-  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes
+  // grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.
   string qualifier = 9;
   // connects an association to qualifiers that modify or qualify the meaning of that association
   repeated OntologyClass qualifiers = 10;

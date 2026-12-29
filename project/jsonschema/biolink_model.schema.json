@@ -1399,7 +1399,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -2033,7 +2033,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -2658,7 +2658,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -3286,7 +3286,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -4285,7 +4285,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -5677,7 +5677,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -7677,7 +7677,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -8305,7 +8305,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -8940,7 +8940,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -10176,6 +10176,196 @@
             "title": "BookChapter",
             "type": "object"
         },
+        "CareSite": {
+            "additionalProperties": false,
+            "description": "A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.",
+            "properties": {
+                "broad_synonym": {
+                    "description": "An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "category": {
+                    "description": "Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}",
+                    "enum": [
+                        "biolink:CareSite",
+                        "https://w3id.org/biolink/vocab/CareSite"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "deprecated": {
+                    "description": "A boolean flag indicating that an entity is no longer considered current or valid.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "a human-readable description of an entity",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "equivalent_identifiers": {
+                    "description": "A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "exact_synonym": {
+                    "description": "An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "full_name": {
+                    "description": "a long-form human readable name for a thing",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "has_attribute": {
+                    "description": "connects any entity to an attribute",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI",
+                    "type": "string"
+                },
+                "information_content": {
+                    "description": "Information content (IC) value for a term, primarily from Automats.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "iri": {
+                    "description": "An IRI for an entity. This is determined by the id using expansion rules.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "latitude": {
+                    "description": "latitude",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "longitude": {
+                    "description": "longitude",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "description": "A human-readable name for an attribute or entity.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "narrow_synonym": {
+                    "description": "An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "provided_by": {
+                    "description": "The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "related_synonym": {
+                    "description": "An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "synonym": {
+                    "description": "Alternate human-readable names for a thing",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "taxon": {
+                    "description": "A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "description": "An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "xref": {
+                    "description": "A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "category"
+            ],
+            "title": "CareSite",
+            "type": "object"
+        },
         "Case": {
             "additionalProperties": false,
             "description": "An individual (human) organism that has a patient role in some clinical context.",
@@ -10790,7 +10980,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -11415,7 +11605,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -12170,7 +12360,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -12848,7 +13038,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -13506,7 +13696,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -14794,7 +14984,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -15560,7 +15750,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -16753,7 +16943,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -17672,7 +17862,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -18675,7 +18865,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -19332,7 +19522,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -19963,7 +20153,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -20865,7 +21055,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -21526,7 +21716,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -22177,7 +22367,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -22915,7 +23105,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -23579,7 +23769,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -24637,7 +24827,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -25450,7 +25640,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -26597,7 +26787,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -27359,7 +27549,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -28184,7 +28374,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -33049,7 +33239,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -33837,7 +34027,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -35969,7 +36159,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -37089,7 +37279,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -37721,7 +37911,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -38498,7 +38688,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -39172,7 +39362,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -39930,7 +40120,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -41471,7 +41661,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -42535,7 +42725,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -43534,7 +43724,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -44737,7 +44927,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -47260,7 +47450,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -48143,7 +48333,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -48899,7 +49089,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -50215,7 +50405,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -50309,11 +50499,11 @@
                     ]
                 },
                 "subject": {
-                    "$ref": "#/$defs/MacromolecularMachineMixin",
                     "description": "gene, product or macromolecular complex that has the function associated with the GO term",
                     "examples": [
                         "ZFIN:ZDB-GENE-050417-357"
-                    ]
+                    ],
+                    "type": "string"
                 },
                 "subject_category": {
                     "description": "Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.",
@@ -51425,7 +51615,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -52278,7 +52468,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -53221,7 +53411,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -54011,7 +54201,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -54808,7 +54998,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -55443,7 +55633,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -56187,7 +56377,7 @@
                     "type": "string"
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -56976,7 +57166,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -57688,7 +57878,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -58406,7 +58596,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -59178,7 +59368,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -59874,7 +60064,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -60581,7 +60771,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -61260,7 +61450,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -61968,7 +62158,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -62596,7 +62786,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -63352,7 +63542,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -64786,7 +64976,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -65770,7 +65960,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -66565,7 +66755,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -67236,7 +67426,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -67864,7 +68054,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -68615,7 +68805,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -69286,7 +69476,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -72214,7 +72404,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -73892,6 +74082,9 @@
                                 "$ref": "#/$defs/GeographicLocationAtTime"
                             },
                             {
+                                "$ref": "#/$defs/CareSite"
+                            },
+                            {
                                 "$ref": "#/$defs/Study"
                             },
                             {
@@ -75164,7 +75357,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -75882,7 +76075,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -75976,11 +76169,11 @@
                     ]
                 },
                 "subject": {
-                    "$ref": "#/$defs/MacromolecularMachineMixin",
                     "description": "gene, product or macromolecular complex that has the function associated with the GO term",
                     "examples": [
                         "ZFIN:ZDB-GENE-050417-357"
-                    ]
+                    ],
+                    "type": "string"
                 },
                 "subject_category": {
                     "description": "Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.",
@@ -76514,7 +76707,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -76608,11 +76801,11 @@
                     ]
                 },
                 "subject": {
-                    "$ref": "#/$defs/MacromolecularMachineMixin",
                     "description": "gene, product or macromolecular complex that has the function associated with the GO term",
                     "examples": [
                         "ZFIN:ZDB-GENE-050417-357"
-                    ]
+                    ],
+                    "type": "string"
                 },
                 "subject_category": {
                     "description": "Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.",
@@ -77146,7 +77339,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -77240,11 +77433,11 @@
                     ]
                 },
                 "subject": {
-                    "$ref": "#/$defs/MacromolecularMachineMixin",
                     "description": "gene, product or macromolecular complex that has the function associated with the GO term",
                     "examples": [
                         "ZFIN:ZDB-GENE-050417-357"
-                    ]
+                    ],
+                    "type": "string"
                 },
                 "subject_category": {
                     "description": "Used to hold the biolink class/category of an association. This is a denormalized field used primarily in the SQL serialization of a knowledge graph via KGX.",
@@ -78165,7 +78358,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -78885,7 +79078,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -79975,7 +80168,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -80600,7 +80793,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -81234,7 +81427,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -82703,7 +82896,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -85071,7 +85264,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -85696,7 +85889,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -86340,7 +86533,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -86968,7 +87161,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -87593,7 +87786,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -88535,7 +88728,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -89316,7 +89509,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -90095,7 +90288,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -92783,7 +92976,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -93717,7 +93910,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -95988,7 +96181,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -97512,7 +97705,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -100234,7 +100427,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -100888,7 +101081,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -102280,7 +102473,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -102914,7 +103107,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -103773,7 +103966,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -107198,7 +107391,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -108347,7 +108540,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -109600,7 +109793,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -110398,7 +110591,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -111077,7 +111270,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -111732,7 +111925,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -112501,7 +112694,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -113223,7 +113416,7 @@
                     ]
                 },
                 "qualifier": {
-                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes",
+                    "description": "grouping slot for all qualifiers on an edge.  useful for testing compliance with association classes Concrete qualifier slots carry an applies_to annotation identifying the part of the association they qualify: subject, object, predicate, or statement (the association as a whole). Abstract grouping qualifier slots are not annotated; their concrete descendants are.",
                     "type": [
                         "string",
                         "null"
@@ -115280,6 +115473,9 @@
                     },
                     {
                         "$ref": "#/$defs/GeographicLocationAtTime"
+                    },
+                    {
+                        "$ref": "#/$defs/CareSite"
                     },
                     {
                         "$ref": "#/$defs/Study"
