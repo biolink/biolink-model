@@ -3637,6 +3637,7 @@
    "_class": "mixin=N abstract=N is_a=study",
    "overrides": {},
    "slots": [
+    "abstract",
     "broad synonym",
     "category",
     "clinical trial age range",
@@ -12654,6 +12655,7 @@
    "_class": "mixin=N abstract=N is_a=activity",
    "overrides": {},
    "slots": [
+    "abstract",
     "broad synonym",
     "category",
     "deprecated",
@@ -13668,6 +13670,7 @@
  },
  "slot_defaults": {
   "FDA adverse event level": "range=FDAIDAAdverseEventEnum union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The level or severity grade of an adverse event as classified by FDA adverse-event terminology, drawn from FDAIDAAdverseEventEnum; used on adverse-event associations.",
+  "abstract": "range=string union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The body of the abstract describing a study.",
   "address": "range=string union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=the particulars of the place where someone or an organization is situated. For now, this slot is a simple text \"blob\" containing all relevant details of the given location for fitness of purpose. For the moment, this \"address\" can include other contact details such as email and phone number(?).",
   "adjusted p value": "range=float union=- required=N multivalued=N subproperty_of=- values_from=- examples=- desc=The adjusted p-value is the probability of obtaining test results at least as extreme as the results actually observed, under the assumption that the null hypothesis is correct, adjusted for multiple comparisons. P is always italicized and capitalized. The actual P value* should be expressed (P=. 04) rather than expressing a statement of inequality (P<. 05), unless P<.",
   "affiliation": "range=uriorcurie union=- required=N multivalued=Y subproperty_of=- values_from=- examples=- desc=a professional relationship between one provider (often a person) within another provider (often an organization). Target provider identity should be specified by a CURIE. Providers may have multiple affiliations.",
