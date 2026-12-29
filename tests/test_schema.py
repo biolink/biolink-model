@@ -333,14 +333,16 @@ def test_qualifier_placement_annotations():
         "sex qualifier": "statement",
         "stage qualifier": "statement",
         "catalyst qualifier": "statement",
-        "onset qualifier": "object",
+        "onset qualifier": "statement",
+        "hazard classification qualifier": "statement",
+        "severity qualifier": "statement",
     })
     for name, placement in expected.items():
-        assert slots[name]["annotations"]["qualifier_applies_to"] == placement
-        assert schema.get_slot(name).annotations["qualifier_applies_to"].value == placement
+        assert slots[name]["annotations"]["applies_to"] == placement
+        assert schema.get_slot(name).annotations["applies_to"].value == placement
 
-    for name in ("qualifier", "context qualifier", "hazard classification qualifier", "quantifier qualifier"):
-        assert "qualifier_applies_to" not in slots[name].get("annotations", {})
+    for name in ("qualifier", "context qualifier", "aspect qualifier", "quantifier qualifier"):
+        assert "applies_to" not in slots[name].get("annotations", {})
 
     for name, association in (
         ("subject context qualifier", "gene to gene association"),
@@ -348,7 +350,7 @@ def test_qualifier_placement_annotations():
         ("species context qualifier", "association"),
         ("qualified predicate", "gene to gene association"),
     ):
-        assert schema.induced_slot(name, association).annotations["qualifier_applies_to"].value == expected[name]
+        assert schema.induced_slot(name, association).annotations["applies_to"].value == expected[name]
 
 
 def test_care_site_is_a_geographic_location():
