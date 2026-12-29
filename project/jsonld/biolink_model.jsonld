@@ -362,6 +362,10 @@
       "prefix_reference": "https://bioregistry.io/nlm:"
     },
     {
+      "prefix_prefix": "OBA",
+      "prefix_reference": "http://purl.obolibrary.org/obo/OBA_"
+    },
+    {
       "prefix_prefix": "OBAN",
       "prefix_reference": "http://purl.org/oban/"
     },
@@ -9995,14 +9999,14 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a substance, procedure, or activity and a medical condition (disease or phenotypic feature), and states that the  substance, procedure, or activity is able to promote it manifesting in the first place.",
+      "description": "Holds between an entity and a medical condition (disease or phenotypic feature), and states that the entity is able to promote it manifesting in the first place.",
       "in_subset": [
         "translator_minimal"
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "affects_likelihood_of",
       "mixin": true,
-      "domain": "ChemicalOrDrugOrTreatment",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/promotes_condition",
       "inherited": true,
       "owner": "promotes_condition",
@@ -10022,10 +10026,8 @@
       "inherited": true,
       "owner": "condition_promoted_by",
       "inverse": "promotes_condition",
-      "range": "ChemicalOrDrugOrTreatment",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -10038,7 +10040,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between two entities where the presence or application of one increases the chance that the other will come to be.",
+      "description": "Holds between two entities where the presence or application of one increases the chance that the other will come to be. The first entity can be a genetic variant, disease, chemical, or other risk factor.",
       "in_subset": [
         "translator_minimal"
       ],
@@ -10053,7 +10055,7 @@
       "mixins": [
         "promotes_condition"
       ],
-      "domain": "ChemicalOrDrugOrTreatment",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/predisposes_to_condition",
       "inherited": true,
       "owner": "predisposes_to_condition",
@@ -10072,10 +10074,8 @@
       "inherited": true,
       "owner": "condition_predisposed_by",
       "inverse": "predisposes_to_condition",
-      "range": "ChemicalOrDrugOrTreatment",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -26933,10 +26933,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "required": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -27022,10 +27020,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "required": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -27096,10 +27092,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "required": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -27170,10 +27164,8 @@
       ],
       "is_usage_slot": true,
       "usage_slot_name": "subject",
-      "range": "MacromolecularMachineMixin",
+      "range": "BiologicalEntity",
       "required": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -31812,6 +31804,50 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "CareSite",
+      "definition_uri": "https://w3id.org/biolink/vocab/CareSite",
+      "description": "A site at which healthcare is delivered, such as a hospital, clinic, ward, or other healthcare facility or a unit within one. Corresponds to the OMOP CDM care_site table; the inherited 'id' and 'name' slots carry the care site identifier and name.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "exact_mappings": [
+        "OPMI:0000479",
+        "NCIT:C19696",
+        "SNOMEDCT:43741000"
+      ],
+      "narrow_mappings": [
+        "NCIT:C21541",
+        "ENVO:03501134",
+        "OMRSE:00000102",
+        "SNOMEDCT:257622000"
+      ],
+      "is_a": "GeographicLocation",
+      "slots": [
+        "id",
+        "iri",
+        "type",
+        "name",
+        "description",
+        "has_attribute",
+        "deprecated",
+        "provided_by",
+        "xref",
+        "full_name",
+        "synonym",
+        "exact_synonym",
+        "broad_synonym",
+        "narrow_synonym",
+        "related_synonym",
+        "equivalent_identifiers",
+        "information_content",
+        "taxon",
+        "named_thing_category",
+        "latitude",
+        "longitude"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/biolink/vocab/CareSite",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "ThingWithTaxon",
       "definition_uri": "https://w3id.org/biolink/vocab/ThingWithTaxon",
       "description": "A mixin that can be used on any entity that can be taxonomically classified. This includes individual organisms; genes, their products and other molecular entities; body parts; biological processes",
@@ -35744,7 +35780,6 @@
     {
       "name": "MicroRNA",
       "id_prefixes": [
-        "MIR",
         "HGNC",
         "WormBase",
         "mirbase"
@@ -47358,8 +47393,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-15T02:31:02",
-  "source_file_size": 549783,
+  "source_file_date": "2026-12-29T22:33:48",
+  "source_file_size": 550530,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
