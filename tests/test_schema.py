@@ -1,5 +1,30 @@
 from _schema_cache import schema_dict, schema_view, validate
 
+def test_study_abstract():
+    schema = schema_view()
+
+    for class_name in ("study", "clinical trial"):
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        abstract = slots["abstract"]
+        assert abstract.range == "string"
+        assert not abstract.required
+        assert not abstract.multivalued
+
+def test_combined_research_phases():
+    schema = schema_view()
+
+    for class_name, slot_name in (
+        ("entity to disease association", "max research phase"),
+        ("clinical trial", "clinical trial phase"),
+    ):
+        slots = {slot.name: slot for slot in schema.class_induced_slots(class_name)}
+        assert slots[slot_name].range == "ResearchPhaseEnum"
+
+    values = schema.get_enum("ResearchPhaseEnum").permissible_values
+    for phase in ("clinical_trial_phase_1_to_2", "clinical_trial_phase_2_to_3"):
+        assert values[phase].is_a == "clinical_trial_phase"
+        assert values[phase].description
+
 
 def test_ontology_class_description_uses_biolink_prefix():
     schema = schema_dict()
@@ -129,6 +154,26 @@ def test_participation_predicate_domains_and_ranges():
     assert participates_in.inverse == "has participant"
     assert has_participant.domain == participates_in.range
     assert has_participant.range == participates_in.domain
+
+
+def test_predisposition_predicates_allow_varied_risk_factors():
+    schema = schema_view()
+
+    for forward, inverse in (
+        ("promotes condition", "condition promoted by"),
+        ("predisposes to condition", "condition predisposed by"),
+    ):
+        predicate = schema.induced_slot(forward)
+        inverse_predicate = schema.induced_slot(inverse)
+        assert predicate.domain == inverse_predicate.range == "named thing"
+        assert predicate.range == inverse_predicate.domain == "disease or phenotypic feature"
+        assert inverse_predicate.inverse == forward
+        for factor in ("sequence variant", "disease", "chemical entity", "procedure", "exposure event"):
+            assert predicate.domain in schema.class_ancestors(factor)
+
+    assert "promotes condition" in schema.slot_ancestors("predisposes to condition")
+    assert schema.induced_slot("exacerbates condition").domain == "chemical or drug or treatment"
+
 
 def test_substrate_predicates_describe_entities_not_processes():
     schema = schema_view()
@@ -301,6 +346,57 @@ def test_hazard_classification_qualifier():
         assert slot.domain == "association"
         assert slot.range == "string"
         assert not slot.multivalued
+
+
+def test_qualifier_placement_annotations():
+    schema = schema_view()
+    slots = schema_dict()["slots"]
+    qualifier_types = (
+        "aspect", "specialization", "form or variant", "part", "derivative",
+        "activity", "process", "context", "direction",
+    )
+    expected = {
+        f"{side} {kind} qualifier": side
+        for side in ("subject", "object")
+        for kind in qualifier_types
+    }
+    expected.update({
+        "qualified predicate": "predicate",
+        "statement qualifier": "statement",
+        "causal mechanism qualifier": "statement",
+        "anatomical context qualifier": "statement",
+        "species context qualifier": "statement",
+        "disease context qualifier": "statement",
+        "association basis qualifier": "statement",
+        "statistical significance qualifier": "statement",
+        "response context qualifier": "statement",
+        "response target context qualifier": "statement",
+        "population context qualifier": "statement",
+        "temporal context qualifier": "statement",
+        "temporal interval qualifier": "statement",
+        "frequency qualifier": "statement",
+        "sex qualifier": "statement",
+        "stage qualifier": "statement",
+        "catalyst qualifier": "statement",
+        "onset qualifier": "statement",
+        "hazard classification qualifier": "statement",
+        "severity qualifier": "statement",
+    })
+    for name, placement in expected.items():
+        assert slots[name]["annotations"]["applies_to"] == placement
+        assert schema.get_slot(name).annotations["applies_to"].value == placement
+
+    for name in ("qualifier", "context qualifier", "aspect qualifier", "quantifier qualifier"):
+        assert "applies_to" not in slots[name].get("annotations", {})
+
+    for name, association in (
+        ("subject context qualifier", "gene to gene association"),
+        ("object direction qualifier", "gene to gene association"),
+        ("species context qualifier", "association"),
+        ("qualified predicate", "gene to gene association"),
+    ):
+        assert schema.induced_slot(name, association).annotations["applies_to"].value == expected[name]
+
 
 def test_care_site_is_a_geographic_location():
     # Care sites are facilities/sites of care delivery, not organizations:
