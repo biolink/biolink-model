@@ -707,6 +707,14 @@ linkml:Sparqlpath xsd:string
     )
 }
 
+<CareSite> CLOSED {
+    (  $<CareSite_tes> (  &<GeographicLocation_tes> ;
+          rdf:type [ <GeographicLocation> ] ?
+       ) ;
+       rdf:type [ <CareSite> ]
+    )
+}
+
 <Case> CLOSED {
     (  $<Case_tes> (  &<IndividualOrganism_tes> ;
           rdf:type [ <IndividualOrganism> ] ? ;
@@ -4693,7 +4701,7 @@ linkml:Sparqlpath xsd:string
     CLOSED {
        (  $<FunctionalAssociation_tes> (  &<Association_tes> ;
              rdf:type [ <Association> ] ? ;
-             rdf:subject @<MacromolecularMachineMixin> ;
+             rdf:subject @<BiologicalEntity> ;
              rdf:object @<OntologyClass>
           ) ;
           rdf:type [ <FunctionalAssociation> ]
@@ -6433,7 +6441,7 @@ linkml:Sparqlpath xsd:string
           ) ;
           rdf:type [ <GeographicLocation> ]
        )
-    } OR @<GeographicLocationAtTime>
+    } OR @<CareSite> OR @<GeographicLocationAtTime>
 )
 
 <GeographicLocationAtTime> CLOSED {
@@ -6870,7 +6878,7 @@ linkml:Sparqlpath xsd:string
 <MacromolecularMachineToBiologicalProcessAssociation> CLOSED {
     (  $<MacromolecularMachineToBiologicalProcessAssociation_tes> (  &<FunctionalAssociation_tes> ;
           rdf:type [ <FunctionalAssociation> ] ? ;
-          rdf:subject @<MacromolecularMachineMixin> ;
+          rdf:subject @<BiologicalEntity> ;
           rdf:object @<BiologicalProcess>
        ) ;
        rdf:type [ <MacromolecularMachineToBiologicalProcessAssociation> ]
@@ -6880,7 +6888,7 @@ linkml:Sparqlpath xsd:string
 <MacromolecularMachineToCellularComponentAssociation> CLOSED {
     (  $<MacromolecularMachineToCellularComponentAssociation_tes> (  &<FunctionalAssociation_tes> ;
           rdf:type [ <FunctionalAssociation> ] ? ;
-          rdf:subject @<MacromolecularMachineMixin> ;
+          rdf:subject @<BiologicalEntity> ;
           rdf:object @<CellularComponent>
        ) ;
        rdf:type [ <MacromolecularMachineToCellularComponentAssociation> ]
@@ -6890,7 +6898,7 @@ linkml:Sparqlpath xsd:string
 <MacromolecularMachineToMolecularActivityAssociation> CLOSED {
     (  $<MacromolecularMachineToMolecularActivityAssociation_tes> (  &<FunctionalAssociation_tes> ;
           rdf:type [ <FunctionalAssociation> ] ? ;
-          rdf:subject @<MacromolecularMachineMixin> ;
+          rdf:subject @<BiologicalEntity> ;
           rdf:object @<MolecularActivity>
        ) ;
        rdf:type [ <MacromolecularMachineToMolecularActivityAssociation> ]
