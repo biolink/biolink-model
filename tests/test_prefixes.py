@@ -2,6 +2,7 @@ import json
 from urllib.parse import urlsplit
 from pathlib import Path
 
+import pytest
 import yaml
 
 from _schema_cache import schema_dict
@@ -23,22 +24,23 @@ def test_ordo_prefix():
     assert "orphanet" not in schema["prefixes"]
 
 
-def test_cob_prefix_mapping():
-    expected = "http://purl.obolibrary.org/obo/COB_"
+@pytest.mark.parametrize("prefix", ["COB", "OBA"])
+def test_obo_prefix_mapping(prefix):
+    expected = f"http://purl.obolibrary.org/obo/{prefix}_"
     schema = schema_dict()
     with open("src/biolink_model/prefixmaps/biolink-model-prefix-map.json") as prefix_map_file:
         prefix_map = json.load(prefix_map_file)
     with open("project/jsonld/biolink_model.context.jsonld") as context_file:
         context = json.load(context_file)
 
-    assert schema["prefixes"]["COB"] == expected
-    assert prefix_map["COB"] == expected
-    cob_context = context["@context"]["COB"]
-    if isinstance(cob_context, dict):
-        assert cob_context["@id"] == expected
-        assert cob_context["@prefix"] is True
+    assert schema["prefixes"][prefix] == expected
+    assert prefix_map[prefix] == expected
+    prefix_context = context["@context"][prefix]
+    if isinstance(prefix_context, dict):
+        assert prefix_context["@id"] == expected
+        assert prefix_context["@prefix"] is True
     else:
-        assert cob_context == expected
+        assert prefix_context == expected
 
 
 def test_persistent_prefix_expansions():
