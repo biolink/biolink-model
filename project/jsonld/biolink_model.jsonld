@@ -9999,14 +9999,14 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between a substance, procedure, or activity and a medical condition (disease or phenotypic feature), and states that the  substance, procedure, or activity is able to promote it manifesting in the first place.",
+      "description": "Holds between an entity and a medical condition (disease or phenotypic feature), and states that the entity is able to promote it manifesting in the first place.",
       "in_subset": [
         "translator_minimal"
       ],
       "from_schema": "https://w3id.org/biolink/vocab/",
       "is_a": "affects_likelihood_of",
       "mixin": true,
-      "domain": "ChemicalOrDrugOrTreatment",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/promotes_condition",
       "inherited": true,
       "owner": "promotes_condition",
@@ -10026,10 +10026,8 @@
       "inherited": true,
       "owner": "condition_promoted_by",
       "inverse": "promotes_condition",
-      "range": "ChemicalOrDrugOrTreatment",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -10042,7 +10040,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Holds between two entities where the presence or application of one increases the chance that the other will come to be.",
+      "description": "Holds between two entities where the presence or application of one increases the chance that the other will come to be. The first entity can be a genetic variant, disease, chemical, or other risk factor.",
       "in_subset": [
         "translator_minimal"
       ],
@@ -10057,7 +10055,7 @@
       "mixins": [
         "promotes_condition"
       ],
-      "domain": "ChemicalOrDrugOrTreatment",
+      "domain": "NamedThing",
       "slot_uri": "https://w3id.org/biolink/vocab/predisposes_to_condition",
       "inherited": true,
       "owner": "predisposes_to_condition",
@@ -10076,10 +10074,8 @@
       "inherited": true,
       "owner": "condition_predisposed_by",
       "inverse": "predisposes_to_condition",
-      "range": "ChemicalOrDrugOrTreatment",
+      "range": "NamedThing",
       "multivalued": true,
-      "inlined": true,
-      "inlined_as_list": true,
       "@type": "SlotDefinition"
     },
     {
@@ -47405,8 +47401,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-29T22:05:37",
-  "source_file_size": 550583,
+  "source_file_date": "2026-12-29T22:28:00",
+  "source_file_size": 550541,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
