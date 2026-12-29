@@ -14283,7 +14283,7 @@ class FunctionalAssociation(Association):
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[dict, MacromolecularMachineMixin] = None
+    subject: Union[str, BiologicalEntityId] = None
     object: Union[str, OntologyClassId] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -14294,8 +14294,8 @@ class FunctionalAssociation(Association):
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, MacromolecularMachineMixin):
-            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
+        if not isinstance(self.subject, BiologicalEntityId):
+            self.subject = BiologicalEntityId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -14326,7 +14326,7 @@ class MacromolecularMachineToMolecularActivityAssociation(FunctionalAssociation)
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[dict, MacromolecularMachineMixin] = None
+    subject: Union[str, BiologicalEntityId] = None
     object: Union[str, MolecularActivityId] = None
     species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
 
@@ -14338,8 +14338,8 @@ class MacromolecularMachineToMolecularActivityAssociation(FunctionalAssociation)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, MacromolecularMachineMixin):
-            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
+        if not isinstance(self.subject, BiologicalEntityId):
+            self.subject = BiologicalEntityId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -14373,7 +14373,7 @@ class MacromolecularMachineToBiologicalProcessAssociation(FunctionalAssociation)
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[dict, MacromolecularMachineMixin] = None
+    subject: Union[str, BiologicalEntityId] = None
     object: Union[str, BiologicalProcessId] = None
     species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
 
@@ -14385,8 +14385,8 @@ class MacromolecularMachineToBiologicalProcessAssociation(FunctionalAssociation)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, MacromolecularMachineMixin):
-            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
+        if not isinstance(self.subject, BiologicalEntityId):
+            self.subject = BiologicalEntityId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -14420,7 +14420,7 @@ class MacromolecularMachineToCellularComponentAssociation(FunctionalAssociation)
     predicate: Union[str, URIorCURIE] = None
     knowledge_level: Union[str, "KnowledgeLevelEnum"] = None
     agent_type: Union[str, "AgentTypeEnum"] = None
-    subject: Union[dict, MacromolecularMachineMixin] = None
+    subject: Union[str, BiologicalEntityId] = None
     object: Union[str, CellularComponentId] = None
     species_context_qualifier: Optional[Union[str, OrganismTaxonId]] = None
 
@@ -14432,8 +14432,8 @@ class MacromolecularMachineToCellularComponentAssociation(FunctionalAssociation)
 
         if self._is_empty(self.subject):
             self.MissingRequiredField("subject")
-        if not isinstance(self.subject, MacromolecularMachineMixin):
-            self.subject = MacromolecularMachineMixin(**as_dict(self.subject))
+        if not isinstance(self.subject, BiologicalEntityId):
+            self.subject = BiologicalEntityId(self.subject)
 
         if self._is_empty(self.object):
             self.MissingRequiredField("object")
@@ -19404,25 +19404,25 @@ slots.sequence_variant_modulates_treatment_association_object = Slot(uri=RDF.obj
                    model_uri=BIOLINK.sequence_variant_modulates_treatment_association_object, domain=SequenceVariantModulatesTreatmentAssociation, range=Union[str, TreatmentId])
 
 slots.functional_association_subject = Slot(uri=RDF.subject, name="functional association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.functional_association_subject, domain=FunctionalAssociation, range=Union[dict, MacromolecularMachineMixin])
+                   model_uri=BIOLINK.functional_association_subject, domain=FunctionalAssociation, range=Union[str, BiologicalEntityId])
 
 slots.functional_association_object = Slot(uri=RDF.object, name="functional association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.functional_association_object, domain=FunctionalAssociation, range=Union[str, OntologyClassId])
 
 slots.macromolecular_machine_to_molecular_activity_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to molecular activity association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.macromolecular_machine_to_molecular_activity_association_subject, domain=MacromolecularMachineToMolecularActivityAssociation, range=Union[dict, MacromolecularMachineMixin])
+                   model_uri=BIOLINK.macromolecular_machine_to_molecular_activity_association_subject, domain=MacromolecularMachineToMolecularActivityAssociation, range=Union[str, BiologicalEntityId])
 
 slots.macromolecular_machine_to_molecular_activity_association_object = Slot(uri=RDF.object, name="macromolecular machine to molecular activity association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_molecular_activity_association_object, domain=MacromolecularMachineToMolecularActivityAssociation, range=Union[str, MolecularActivityId])
 
 slots.macromolecular_machine_to_biological_process_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to biological process association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.macromolecular_machine_to_biological_process_association_subject, domain=MacromolecularMachineToBiologicalProcessAssociation, range=Union[dict, MacromolecularMachineMixin])
+                   model_uri=BIOLINK.macromolecular_machine_to_biological_process_association_subject, domain=MacromolecularMachineToBiologicalProcessAssociation, range=Union[str, BiologicalEntityId])
 
 slots.macromolecular_machine_to_biological_process_association_object = Slot(uri=RDF.object, name="macromolecular machine to biological process association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_biological_process_association_object, domain=MacromolecularMachineToBiologicalProcessAssociation, range=Union[str, BiologicalProcessId])
 
 slots.macromolecular_machine_to_cellular_component_association_subject = Slot(uri=RDF.subject, name="macromolecular machine to cellular component association_subject", curie=RDF.curie('subject'),
-                   model_uri=BIOLINK.macromolecular_machine_to_cellular_component_association_subject, domain=MacromolecularMachineToCellularComponentAssociation, range=Union[dict, MacromolecularMachineMixin])
+                   model_uri=BIOLINK.macromolecular_machine_to_cellular_component_association_subject, domain=MacromolecularMachineToCellularComponentAssociation, range=Union[str, BiologicalEntityId])
 
 slots.macromolecular_machine_to_cellular_component_association_object = Slot(uri=RDF.object, name="macromolecular machine to cellular component association_object", curie=RDF.curie('object'),
                    model_uri=BIOLINK.macromolecular_machine_to_cellular_component_association_object, domain=MacromolecularMachineToCellularComponentAssociation, range=Union[str, CellularComponentId])
