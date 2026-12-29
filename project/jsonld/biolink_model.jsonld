@@ -15996,6 +15996,21 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "abstract",
+      "definition_uri": "https://w3id.org/biolink/vocab/abstract",
+      "description": "The body of the abstract describing a study.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "study_metadata",
+      "domain": "NamedThing",
+      "slot_uri": "https://w3id.org/biolink/vocab/abstract",
+      "owner": "Study",
+      "domain_of": [
+        "Study"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "study_size",
       "definition_uri": "https://w3id.org/biolink/vocab/study_size",
       "description": "The sample size used in a study (e.g. 'n' of a cohort for a clinical study).",
@@ -31081,6 +31096,7 @@
         "information_content",
         "taxon",
         "named_thing_category",
+        "abstract",
         "has_study_results",
         "study_method_types",
         "study_method_description",
@@ -37418,6 +37434,7 @@
         "information_content",
         "taxon",
         "named_thing_category",
+        "abstract",
         "has_study_results",
         "study_method_types",
         "study_method_description",
@@ -48267,8 +48284,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-29T22:56:47",
-  "source_file_size": 552479,
+  "source_file_date": "2026-12-29T23:17:53",
+  "source_file_size": 552623,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

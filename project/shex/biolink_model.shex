@@ -9020,6 +9020,7 @@ linkml:Sparqlpath xsd:string
     CLOSED {
        (  $<Study_tes> (  &<Activity_tes> ;
              rdf:type [ <Activity> ] ? ;
+             <abstract> @<String> ? ;
              <has_study_results> @<StudyResult> * ;
              <study_method_types> @<Uriorcurie> * ;
              <study_method_description> @<Uriorcurie> ? ;
