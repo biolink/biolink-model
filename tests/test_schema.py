@@ -130,6 +130,26 @@ def test_participation_predicate_domains_and_ranges():
     assert has_participant.domain == participates_in.range
     assert has_participant.range == participates_in.domain
 
+
+def test_predisposition_predicates_allow_varied_risk_factors():
+    schema = schema_view()
+
+    for forward, inverse in (
+        ("promotes condition", "condition promoted by"),
+        ("predisposes to condition", "condition predisposed by"),
+    ):
+        predicate = schema.induced_slot(forward)
+        inverse_predicate = schema.induced_slot(inverse)
+        assert predicate.domain == inverse_predicate.range == "named thing"
+        assert predicate.range == inverse_predicate.domain == "disease or phenotypic feature"
+        assert inverse_predicate.inverse == forward
+        for factor in ("sequence variant", "disease", "chemical entity", "procedure", "exposure event"):
+            assert predicate.domain in schema.class_ancestors(factor)
+
+    assert "promotes condition" in schema.slot_ancestors("predisposes to condition")
+    assert schema.induced_slot("exacerbates condition").domain == "chemical or drug or treatment"
+
+
 def test_substrate_predicates_describe_entities_not_processes():
     schema = schema_view()
 
