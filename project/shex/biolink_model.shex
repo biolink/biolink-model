@@ -380,8 +380,8 @@ linkml:Sparqlpath xsd:string
           ) ;
           rdf:type [ <Attribute> ]
        )
-    } OR @<BiologicalSex> OR @<ChemicalRole> OR @<ClinicalAttribute> OR @<OrganismAttribute> OR @<SeverityValue> OR
-    @<SocioeconomicAttribute> OR @<Zygosity>
+    } OR @<BiologicalSex> OR @<ChemicalRole> OR @<ClinicalAttribute> OR @<GeneticCode> OR @<OrganismAttribute> OR @<SeverityValue>
+    OR @<SocioeconomicAttribute> OR @<Zygosity>
 )
 
 <Bacterium> CLOSED {
@@ -1587,8 +1587,8 @@ linkml:Sparqlpath xsd:string
              <genetically_associated_with> <genetically_interacts_with> <habitat_of> <has_active_component> <has_active_ingredient>
              <has_adverse_event> <has_author> <has_biomarker> <has_catalyst> <has_completed> <has_contraindication>
              <has_contributor> <has_decreased_amount> <has_editor> <has_excipient> <has_food_component> <has_frameshift_variant>
-             <has_gene_product> <has_habitat> <has_increased_amount> <has_input> <has_manifestation> <has_metabolite>
-             <has_missense_variant> <has_mode_of_inheritance> <has_molecular_consequence> <has_nearby_variant>
+             <has_gene_product> <has_genetic_code> <has_habitat> <has_increased_amount> <has_input> <has_manifestation>
+             <has_metabolite> <has_missense_variant> <has_mode_of_inheritance> <has_molecular_consequence> <has_nearby_variant>
              <has_negative_upstream_actor> <has_negative_upstream_or_within_actor> <has_non_coding_variant> <has_nonsense_variant>
              <has_not_completed> <has_nutrient> <has_output> <has_part> <has_participant> <has_phenotype>
              <has_plasma_membrane_part> <has_positive_upstream_actor> <has_positive_upstream_or_within_actor>
@@ -5982,6 +5982,14 @@ linkml:Sparqlpath xsd:string
           <has_percentage> @<Double> ?
        ) ;
        rdf:type [ <GeneToPhenotypicFeatureAssociation> ]
+    )
+}
+
+<GeneticCode> CLOSED {
+    (  $<GeneticCode_tes> (  &<Attribute_tes> ;
+          rdf:type [ <Attribute> ] ?
+       ) ;
+       rdf:type [ <GeneticCode> ]
     )
 }
 

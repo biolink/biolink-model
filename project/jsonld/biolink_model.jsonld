@@ -186,6 +186,10 @@
       "prefix_reference": "http://purl.obolibrary.org/obo/FYPO_"
     },
     {
+      "prefix_prefix": "GC",
+      "prefix_reference": "https://bioregistry.io/ncbi.gc:"
+    },
+    {
       "prefix_prefix": "gff3",
       "prefix_reference": "https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#"
     },
@@ -11296,6 +11300,34 @@
       "owner": "location_of",
       "inverse": "located_in",
       "range": "NamedThing",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "has_genetic_code",
+      "definition_uri": "https://w3id.org/biolink/vocab/has_genetic_code",
+      "annotations": [
+        {
+          "tag": "canonical_predicate",
+          "value": true,
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Relates an organism taxon to a genetic code used to translate its nucleotide sequences. A taxon may use different genetic codes for nuclear and organellar genomes.",
+      "examples": [
+        {
+          "value": "biolink:has_genetic_code",
+          "description": "NCBITaxon:2 has genetic code GC:11 (Bacterial, Archaeal and Plant Plastid Code).",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "related_to_at_instance_level",
+      "domain": "OrganismTaxon",
+      "slot_uri": "https://w3id.org/biolink/vocab/has_genetic_code",
+      "inherited": true,
+      "owner": "has_genetic_code",
+      "range": "GeneticCode",
       "multivalued": true,
       "@type": "SlotDefinition"
     },
@@ -30249,6 +30281,51 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "GeneticCode",
+      "id_prefixes": [
+        "GC"
+      ],
+      "definition_uri": "https://w3id.org/biolink/vocab/GeneticCode",
+      "description": "A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.",
+      "examples": [
+        {
+          "value": "GC:11",
+          "description": "Bacterial, Archaeal and Plant Plastid Code",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "Attribute",
+      "slots": [
+        "id",
+        "type",
+        "description",
+        "has_attribute",
+        "deprecated",
+        "provided_by",
+        "xref",
+        "full_name",
+        "synonym",
+        "exact_synonym",
+        "broad_synonym",
+        "narrow_synonym",
+        "related_synonym",
+        "equivalent_identifiers",
+        "information_content",
+        "taxon",
+        "named_thing_category",
+        "attribute_name",
+        "has_attribute_type",
+        "has_quantitative_value",
+        "has_qualitative_value",
+        "iri",
+        "subsets"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/biolink/vocab/GeneticCode",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "ChemicalRole",
       "id_prefixes": [
         "CHEBI"
@@ -48300,8 +48377,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-30T07:50:59",
-  "source_file_size": 552800,
+  "source_file_date": "2026-12-30T08:17:31",
+  "source_file_size": 553661,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
