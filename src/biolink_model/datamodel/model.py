@@ -3766,6 +3766,7 @@ class Study(Activity):
 
     id: Union[str, StudyId] = None
     category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+    abstract: Optional[str] = None
     has_study_results: Optional[Union[dict[Union[str, StudyResultId], Union[dict, StudyResult]], list[Union[dict, StudyResult]]]] = empty_dict()
     study_method_types: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
     study_method_description: Optional[Union[str, URIorCURIE]] = None
@@ -3779,6 +3780,9 @@ class Study(Activity):
             self.MissingRequiredField("id")
         if not isinstance(self.id, StudyId):
             self.id = StudyId(self.id)
+
+        if self.abstract is not None and not isinstance(self.abstract, str):
+            self.abstract = str(self.abstract)
 
         self._normalize_inlined_as_list(slot_name="has_study_results", slot_type=StudyResult, key_name="id", keyed=True)
 
@@ -18385,6 +18389,9 @@ slots.study_method_types = Slot(uri=BIOLINK.study_method_types, name="study meth
 
 slots.study_method_description = Slot(uri=BIOLINK.study_method_description, name="study method description", curie=BIOLINK.curie('study_method_description'),
                    model_uri=BIOLINK.study_method_description, domain=NamedThing, range=Optional[Union[str, URIorCURIE]])
+
+slots.abstract = Slot(uri=BIOLINK.abstract, name="abstract", curie=BIOLINK.curie('abstract'),
+                   model_uri=BIOLINK.abstract, domain=NamedThing, range=Optional[str])
 
 slots.study_size = Slot(uri=BIOLINK.study_size, name="study size", curie=BIOLINK.curie('study_size'),
                    model_uri=BIOLINK.study_size, domain=NamedThing, range=Optional[int])
