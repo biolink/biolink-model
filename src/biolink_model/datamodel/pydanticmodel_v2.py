@@ -2969,6 +2969,7 @@ class Study(Activity):
     """
     a detailed investigation and/or analysis
     """
+    abstract: Optional[str] = Field(default=None, description="""The body of the abstract describing a study.""")
     has_study_results: Optional[list[Union[ConceptCountAnalysisResult,ObservedExpectedFrequencyAnalysisResult,RelativeFrequencyAnalysisResult,ChiSquaredAnalysisResult,LogOddsAnalysisResult,TextMiningStudyResult,IceesStudyResult,ProteinLigandAssayResult]]] = Field(default=None, description="""Connects an study to instances of its study result""")
     study_method_types: Optional[list[str]] = Field(default=None, description="""Type(s) of methods that were applied in a study (e.g. a type of experimental assay, or statistical calculation, or computational analysis).""")
     study_method_description: Optional[str] = Field(default=None, description="""A uri or curie pointing to information about the methodology used to generate the data produced by a study.""")
@@ -5790,6 +5791,7 @@ class ClinicalTrial(Study):
     clinical_trial_interventions: Optional[list[str]] = Field(default=None, description="""connects a clinical trial to one or more interventions being tested in the trial""")
     clinical_trial_conditions: Optional[list[str]] = Field(default=None, description="""connects a clinical trial to one or more conditions being studied in the trial""")
     creation_date: Optional[date] = Field(default=None, description="""date on which an entity was created. This can be applied to nodes or edges""")
+    abstract: Optional[str] = Field(default=None, description="""The body of the abstract describing a study.""")
     has_study_results: Optional[list[Union[ConceptCountAnalysisResult,ObservedExpectedFrequencyAnalysisResult,RelativeFrequencyAnalysisResult,ChiSquaredAnalysisResult,LogOddsAnalysisResult,TextMiningStudyResult,IceesStudyResult,ProteinLigandAssayResult]]] = Field(default=None, description="""Connects an study to instances of its study result""")
     study_method_types: Optional[list[str]] = Field(default=None, description="""Type(s) of methods that were applied in a study (e.g. a type of experimental assay, or statistical calculation, or computational analysis).""")
     study_method_description: Optional[str] = Field(default=None, description="""A uri or curie pointing to information about the methodology used to generate the data produced by a study.""")
