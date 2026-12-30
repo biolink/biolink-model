@@ -6050,48 +6050,50 @@ message ClinicalTrial {
   string taxon = 18;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 19;
+  // The body of the abstract describing a study.
+  string abstract = 20;
   // Connects an study to instances of its study result
-  repeated StudyResult has_study_results = 20;
+  repeated StudyResult has_study_results = 21;
   // Type(s) of methods that were applied in a study (e.g. a type of experimental assay, or statistical calculation, or computational analysis).
-  repeated string study_method_types = 21;
+  repeated string study_method_types = 22;
   // A uri or curie pointing to information about the methodology used to generate the data produced by a study.
-  string study_method_description = 22;
+  string study_method_description = 23;
   // The sample size used in a study (e.g. 'n' of a cohort for a clinical study).
-  int32 study_size = 23;
+  int32 study_size = 24;
   // A description of the study population/cohort that was interrogated by a study.
-  string study_cohort = 24;
+  string study_cohort = 25;
   // The date range over which data was collected in a study.
-  string study_date_range = 25;
+  string study_date_range = 26;
   // A term or terms describing the experimental setting/context in which a study was carried out ('context' may be defined by many factors, including taxon, model system, tissue type, disease, etc.).
-  string study_context = 26;
+  string study_context = 27;
   // The phase that a clinical trials study represents
-  ResearchPhaseEnum clinical_trial_phase = 27;
+  ResearchPhaseEnum clinical_trial_phase = 28;
   // The primary purpose of a clinical trial as determined by clinicaltrials.gov.  The most common values are TREATMENT and PREVENTION. Other possible values include BASIC_SCIENCE, SUPPORTIVE_CARE, DIAGNOSTIC, HEALTH_SERVICES_RESEARCH, SCREENING, DEVICE_FEASIBILITY, OTHER, and (null).
-  string clinical_trial_primary_purpose = 28;
+  string clinical_trial_primary_purpose = 29;
   // The intervention model of a clinical trial as determined by clinicaltrials.gov.  The most common values are SINGLE_GROUP, PARALLEL, CROSSOVER, FACTORIAL, and (null).
-  string clinical_trial_intervention_model = 29;
+  string clinical_trial_intervention_model = 30;
   // The overall status of a clinical trial as determined by clinicaltrials.gov
-  ClinicalTrialStatusEnum clinical_trial_overall_status = 30;
+  ClinicalTrialStatusEnum clinical_trial_overall_status = 31;
   // The brief title of a clinical trial as determined by clinicaltrials.gov
-  string clinical_trial_brief_title = 31;
+  string clinical_trial_brief_title = 32;
   // The enrollment type of a clinical trial as determined by clinicaltrials.gov (actual, anticipated, or estimated)
-  string clinical_trial_enrollment_type = 32;
+  string clinical_trial_enrollment_type = 33;
   // The start date of a clinical trial as determined by clinicaltrials.gov
-  string clinical_trial_start_date = 33;
+  string clinical_trial_start_date = 34;
   // The enrollment number of a clinical trial as determined by clinicaltrials.gov
-  int32 clinical_trial_enrollment = 34;
+  int32 clinical_trial_enrollment = 35;
   // The age stage of a clinical trial as determined by clinicaltrials.gov (adult, child, older adult)
-  repeated ClinicalTrialAgeStageEnum clinical_trial_age_stage = 35;
+  repeated ClinicalTrialAgeStageEnum clinical_trial_age_stage = 36;
   // The age range of a clinical trial as determined by clinicaltrials.gov
-  string clinical_trial_age_range = 36;
+  string clinical_trial_age_range = 37;
   // Records whether the clinical trials are testing the intervention.
-  string clinical_trial_tested_intervention = 37;
+  string clinical_trial_tested_intervention = 38;
   // connects a clinical trial to one or more interventions being tested in the trial
-  repeated ClinicalIntervention clinical_trial_interventions = 38;
+  repeated ClinicalIntervention clinical_trial_interventions = 39;
   // connects a clinical trial to one or more conditions being studied in the trial
-  repeated DiseaseOrPhenotypicFeature clinical_trial_conditions = 39;
+  repeated DiseaseOrPhenotypicFeature clinical_trial_conditions = 40;
   // date on which an entity was created. This can be applied to nodes or edges
-  string creation_date = 40;
+  string creation_date = 41;
 }
 // A mixin providing the clinical trial and regulatory approval context of an association between an entity (typically a chemical, drug, or treatment) and the disease or phenotypic feature it is used, or is being studied, to treat. These slots are association-scoped: they describe the entity's status with respect to this particular indication. For the entity's overall regulatory status independent of any one indication, see the node properties 'highest FDA approval status' and 'drug regulatory status world wide'.
 message ClinicalTrialAndRegulatoryApprovalContextMixin {
@@ -12615,6 +12617,55 @@ message GeneToPhenotypicFeatureAssociation {
   double has_quotient = 76;
   // equivalent to has quotient multiplied by 100
   double has_percentage = 77;
+}
+// A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.
+message GeneticCode {
+  // A unique identifier for an entity. Must be either a CURIE shorthand for a URI or a complete URI
+  string id = 1;
+  // An rdf:type property asserting that an entity is an instance of a particular class. In Biolink the value is typically used to indicate the most specific category of which the entity is an instance.
+  repeated string type = 2;
+  // a human-readable description of an entity
+  string description = 3;
+  // connects any entity to an attribute
+  repeated Attribute has_attribute = 4;
+  // A boolean flag indicating that an entity is no longer considered current or valid.
+  bool deprecated = 5;
+  // The value in this node property represents the knowledge provider that created or assembled the node and all of its attributes.  Used internally to represent how a particular node made its way into a knowledge provider or graph.
+  repeated string provided_by = 6;
+  // A database cross reference or alternative identifier for a NamedThing or edge between two NamedThings.  This property should point to a database record or webpage that supports the existence of the edge, or gives more detail about the edge. This property can be used on a node or edge to provide multiple URIs or CURIE cross references.
+  repeated string xref = 7;
+  // a long-form human readable name for a thing
+  string full_name = 8;
+  // Alternate human-readable names for a thing
+  repeated string synonym = 9;
+  // An alternate label for an entity that denotes exactly the same meaning as the primary label and is interchangeable with it in all contexts.
+  repeated string exact_synonym = 10;
+  // An alternate label for an entity whose meaning is broader (more general) than the primary label but is still useful as a lexical alternative.
+  repeated string broad_synonym = 11;
+  // An alternate label for an entity whose meaning is narrower (more specific) than the primary label, for example naming a particular sub-type.
+  repeated string narrow_synonym = 12;
+  // An alternate label that is related to the primary label but is neither exactly synonymous nor cleanly broader or narrower; useful as a lexical pointer but not for strict equivalence. Corresponds to oboInOwl:hasRelatedSynonym.
+  repeated string related_synonym = 13;
+  // A set of identifiers that are considered equivalent to the primary identifier of the entity. This attribute is used to represent a collection of identifiers that are considered equivalent to the primary identifier of an entity. These equivalent identifiers may come from different databases, ontologies, or naming conventions, but they all refer to the same underlying concept or entity. This attribute is particularly useful in data integration and interoperability scenarios, where it is important to recognize and link different representations of the same entity across various sources.
+  repeated string equivalent_identifiers = 14;
+  // Information content (IC) value for a term, primarily from Automats.
+  float information_content = 15;
+  // A property that indicates the taxonomic classification of an entity. Values for this slot should be from the NCBITaxon ontology.
+  string taxon = 16;
+  // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
+  repeated string category = 17;
+  // The human-readable 'attribute name' can be set to a string which reflects its context of interpretation, e.g. SEPIO evidence/provenance/confidence annotation or it can default to the name associated with the 'has attribute type' slot ontology term.
+  string name = 18;
+  // connects an attribute to a class that describes it
+  OntologyClass has_attribute_type = 19;
+  // connects an attribute to a value
+  repeated QuantityValue has_quantitative_value = 20;
+  // connects an attribute to a value
+  NamedThing has_qualitative_value = 21;
+  // An IRI for an entity. This is determined by the id using expansion rules.
+  string iri = 22;
+  // The set of ontology subsets a term belongs to (e.g. GO slim subsets, MONDO rare disease subset). Carries the values of `oboInOwl:inSubset` annotations from source ontologies through to downstream knowledge graphs.
+  repeated string subsets = 23;
 }
 // The pattern or 'mode' in which a particular genetic trait or disorder is passed from one generation to the next.
 message GeneticInheritance {
@@ -21187,20 +21238,22 @@ message Study {
   string taxon = 18;
   // Name of the high level ontology class in which this entity is categorized. Corresponds to the label for the biolink entity type class. In a neo4j database this MAY correspond to the neo4j label tag. In an RDF database it should be a biolink model class URI. This field is multi-valued. It should include values for ancestors of the biolink class; for example, a protein such as Shh would have category values `biolink:Protein`, `biolink:GeneProduct`, `biolink:MolecularEntity`. In an RDF database, nodes will typically have an rdf:type triples. This can be to the most specific biolink class, or potentially to a class more specific than something in biolink. For example, a sequence feature `f` may have a rdf:type assertion to a SO class such as TF_binding_site, which is more specific than anything in biolink. Here we would have categories {biolink:GenomicEntity, biolink:MolecularEntity, biolink:NamedThing}
   repeated string category = 19;
+  // The body of the abstract describing a study.
+  string abstract = 20;
   // Connects an study to instances of its study result
-  repeated StudyResult has_study_results = 20;
+  repeated StudyResult has_study_results = 21;
   // Type(s) of methods that were applied in a study (e.g. a type of experimental assay, or statistical calculation, or computational analysis).
-  repeated string study_method_types = 21;
+  repeated string study_method_types = 22;
   // A uri or curie pointing to information about the methodology used to generate the data produced by a study.
-  string study_method_description = 22;
+  string study_method_description = 23;
   // The sample size used in a study (e.g. 'n' of a cohort for a clinical study).
-  int32 study_size = 23;
+  int32 study_size = 24;
   // A description of the study population/cohort that was interrogated by a study.
-  string study_cohort = 24;
+  string study_cohort = 25;
   // The date range over which data was collected in a study.
-  string study_date_range = 25;
+  string study_date_range = 26;
   // A term or terms describing the experimental setting/context in which a study was carried out ('context' may be defined by many factors, including taxon, model system, tissue type, disease, etc.).
-  string study_context = 26;
+  string study_context = 27;
 }
 // A group of people banded together or treated as a group as participants in a research study.
 message StudyPopulation {

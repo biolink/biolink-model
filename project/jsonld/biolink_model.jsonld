@@ -22,6 +22,10 @@
       "prefix_reference": "https://bioregistry.io/aspgd.locus:"
     },
     {
+      "prefix_prefix": "ATC",
+      "prefix_reference": "http://purl.bioontology.org/ontology/ATC/"
+    },
+    {
       "prefix_prefix": "biolink",
       "prefix_reference": "https://w3id.org/biolink/vocab/"
     },
@@ -48,6 +52,10 @@
     {
       "prefix_prefix": "CHEMBL.MECHANISM",
       "prefix_reference": "https://www.ebi.ac.uk/chembl/mechanism/inspect/"
+    },
+    {
+      "prefix_prefix": "CHV",
+      "prefix_reference": "http://purl.bioontology.org/ontology/CHV/"
     },
     {
       "prefix_prefix": "CID",
@@ -176,6 +184,10 @@
     {
       "prefix_prefix": "FYPO",
       "prefix_reference": "http://purl.obolibrary.org/obo/FYPO_"
+    },
+    {
+      "prefix_prefix": "GC",
+      "prefix_reference": "https://bioregistry.io/ncbi.gc:"
     },
     {
       "prefix_prefix": "gff3",
@@ -402,6 +414,10 @@
       "prefix_reference": "http://purl.org/pav/"
     },
     {
+      "prefix_prefix": "PDQ",
+      "prefix_reference": "http://purl.bioontology.org/ontology/PDQ/"
+    },
+    {
       "prefix_prefix": "PHARMGKB.DRUG",
       "prefix_reference": "https://www.pharmgkb.org/chemical/"
     },
@@ -432,6 +448,10 @@
     {
       "prefix_prefix": "prov",
       "prefix_reference": "http://www.w3.org/ns/prov#"
+    },
+    {
+      "prefix_prefix": "PSY",
+      "prefix_reference": "http://purl.bioontology.org/ontology/PSY/"
     },
     {
       "prefix_prefix": "qud",
@@ -523,7 +543,7 @@
     },
     {
       "prefix_prefix": "VANDF",
-      "prefix_reference": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/"
+      "prefix_reference": "http://purl.bioontology.org/ontology/VANDF/"
     },
     {
       "prefix_prefix": "UO-PROPERTY",
@@ -7390,7 +7410,7 @@
         "http://purl.obolibrary.org/obo/GO_inverse_isa",
         "http://purl.bioontology.org/ontology/RXNORM/inverse_isa",
         "http://id.nlm.nih.gov/mesh/inverse_isa",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/inverse_isa"
+        "http://purl.bioontology.org/ontology/VANDF/inverse_isa"
       ],
       "narrow_mappings": [
         "http://purl.obolibrary.org/obo/NCIT_cdrh_parent_of",
@@ -7433,7 +7453,7 @@
         "http://purl.obolibrary.org/obo/GO_isa",
         "http://id.nlm.nih.gov/mesh/isa",
         "http://purl.bioontology.org/ontology/RXNORM/isa",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/isa"
+        "http://purl.bioontology.org/ontology/VANDF/isa"
       ],
       "close_mappings": [
         "http://loinc.org/rdf/class_of",
@@ -11284,6 +11304,34 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "has_genetic_code",
+      "definition_uri": "https://w3id.org/biolink/vocab/has_genetic_code",
+      "annotations": [
+        {
+          "tag": "canonical_predicate",
+          "value": true,
+          "@type": "Annotation"
+        }
+      ],
+      "description": "Relates an organism taxon to a genetic code used to translate its nucleotide sequences. A taxon may use different genetic codes for nuclear and organellar genomes.",
+      "examples": [
+        {
+          "value": "biolink:has_genetic_code",
+          "description": "NCBITaxon:2 has genetic code GC:11 (Bacterial, Archaeal and Plant Plastid Code).",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "related_to_at_instance_level",
+      "domain": "OrganismTaxon",
+      "slot_uri": "https://w3id.org/biolink/vocab/has_genetic_code",
+      "inherited": true,
+      "owner": "has_genetic_code",
+      "range": "GeneticCode",
+      "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "has_habitat",
       "definition_uri": "https://w3id.org/biolink/vocab/has_habitat",
       "annotations": [
@@ -11765,7 +11813,7 @@
         "http://identifiers.org/umls/component_of",
         "http://identifiers.org/umls/has_owning_affiliate",
         "http://identifiers.org/umls/owning_subsection_of",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/ingredient_of"
+        "http://purl.bioontology.org/ontology/VANDF/ingredient_of"
       ],
       "broad_mappings": [
         "http://purl.obolibrary.org/obo/RO_0001018",
@@ -15993,6 +16041,21 @@
         "Study"
       ],
       "range": "uriorcurie",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "abstract",
+      "definition_uri": "https://w3id.org/biolink/vocab/abstract",
+      "description": "The body of the abstract describing a study.",
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "study_metadata",
+      "domain": "NamedThing",
+      "slot_uri": "https://w3id.org/biolink/vocab/abstract",
+      "owner": "Study",
+      "domain_of": [
+        "Study"
+      ],
+      "range": "string",
       "@type": "SlotDefinition"
     },
     {
@@ -30218,6 +30281,51 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "GeneticCode",
+      "id_prefixes": [
+        "GC"
+      ],
+      "definition_uri": "https://w3id.org/biolink/vocab/GeneticCode",
+      "description": "A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.",
+      "examples": [
+        {
+          "value": "GC:11",
+          "description": "Bacterial, Archaeal and Plant Plastid Code",
+          "@type": "Example"
+        }
+      ],
+      "from_schema": "https://w3id.org/biolink/vocab/",
+      "is_a": "Attribute",
+      "slots": [
+        "id",
+        "type",
+        "description",
+        "has_attribute",
+        "deprecated",
+        "provided_by",
+        "xref",
+        "full_name",
+        "synonym",
+        "exact_synonym",
+        "broad_synonym",
+        "narrow_synonym",
+        "related_synonym",
+        "equivalent_identifiers",
+        "information_content",
+        "taxon",
+        "named_thing_category",
+        "attribute_name",
+        "has_attribute_type",
+        "has_quantitative_value",
+        "has_qualitative_value",
+        "iri",
+        "subsets"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/biolink/vocab/GeneticCode",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "ChemicalRole",
       "id_prefixes": [
         "CHEBI"
@@ -31081,6 +31189,7 @@
         "information_content",
         "taxon",
         "named_thing_category",
+        "abstract",
         "has_study_results",
         "study_method_types",
         "study_method_description",
@@ -37418,6 +37527,7 @@
         "information_content",
         "taxon",
         "named_thing_category",
+        "abstract",
         "has_study_results",
         "study_method_types",
         "study_method_description",
@@ -48267,8 +48377,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-29T22:56:47",
-  "source_file_size": 552479,
+  "source_file_date": "2026-12-30T08:17:31",
+  "source_file_size": 553661,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",

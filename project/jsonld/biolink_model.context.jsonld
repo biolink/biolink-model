@@ -7,6 +7,7 @@
          "@id": "http://purl.obolibrary.org/obo/APO_",
          "@prefix": true
       },
+      "ATC": "http://purl.bioontology.org/ontology/ATC/",
       "AspGD": "https://bioregistry.io/aspgd.locus:",
       "BFO": {
          "@id": "http://purl.obolibrary.org/obo/BFO_",
@@ -45,6 +46,7 @@
          "@id": "http://purl.obolibrary.org/obo/CHMO_",
          "@prefix": true
       },
+      "CHV": "http://purl.bioontology.org/ontology/CHV/",
       "CID": "http://pubchem.ncbi.nlm.nih.gov/compound/",
       "CIO": {
          "@id": "http://purl.obolibrary.org/obo/CIO_",
@@ -169,6 +171,7 @@
          "@id": "http://purl.obolibrary.org/obo/FYPO_",
          "@prefix": true
       },
+      "GC": "https://bioregistry.io/ncbi.gc:",
       "GENEPIO": {
          "@id": "http://purl.obolibrary.org/obo/GENEPIO_",
          "@prefix": true
@@ -359,6 +362,7 @@
          "@id": "http://purl.obolibrary.org/obo/PCO_",
          "@prefix": true
       },
+      "PDQ": "http://purl.bioontology.org/ontology/PDQ/",
       "PECO": {
          "@id": "http://purl.obolibrary.org/obo/PECO_",
          "@prefix": true
@@ -395,6 +399,7 @@
       "PRINTS": "http://identifiers.org/prints/",
       "PRODOM": "http://identifiers.org/prodom/",
       "PROSITE": "http://identifiers.org/prosite/",
+      "PSY": "http://purl.bioontology.org/ontology/PSY/",
       "PUBCHEM.COMPOUND": "http://identifiers.org/pubchem.compound/",
       "PUBCHEM.SUBSTANCE": "http://identifiers.org/pubchem.substance/",
       "PW": {
@@ -487,7 +492,7 @@
          "@prefix": true
       },
       "UniProtKB": "http://purl.uniprot.org/uniprot/",
-      "VANDF": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/",
+      "VANDF": "http://purl.bioontology.org/ontology/VANDF/",
       "VBO": "http://example.org/UNKNOWN/VBO/",
       "VMC": "https://github.com/ga4gh/vr-spec/",
       "WB": "http://identifiers.org/wb/",
@@ -592,6 +597,9 @@
          "@prefix": true
       },
       "@vocab": "https://w3id.org/biolink/vocab/",
+      "abstract": {
+         "@id": "abstract"
+      },
       "active_in": {
          "@type": "@id",
          "@id": "active_in"
@@ -1525,6 +1533,10 @@
       "has_gene_product": {
          "@type": "@id",
          "@id": "has_gene_product"
+      },
+      "has_genetic_code": {
+         "@type": "@id",
+         "@id": "has_genetic_code"
       },
       "has_habitat": {
          "@type": "@id",
@@ -3486,6 +3498,9 @@
                "@id": "rdf:predicate"
             }
          }
+      },
+      "GeneticCode": {
+         "@id": "GeneticCode"
       },
       "GeneticInheritance": {
          "@id": "GeneticInheritance"

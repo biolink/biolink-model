@@ -65,6 +65,7 @@ version = "4.6.0"
 AGRKB = CurieNamespace('AGRKB', 'https://www.alliancegenome.org/')
 AISM = CurieNamespace('AISM', 'http://example.org/UNKNOWN/AISM/')
 APO = CurieNamespace('APO', 'http://purl.obolibrary.org/obo/APO_')
+ATC = CurieNamespace('ATC', 'http://purl.bioontology.org/ontology/ATC/')
 ASPGD = CurieNamespace('AspGD', 'https://bioregistry.io/aspgd.locus:')
 BFO = CurieNamespace('BFO', 'http://purl.obolibrary.org/obo/BFO_')
 BIGG_METABOLITE = CurieNamespace('BIGG_METABOLITE', 'http://identifiers.org/bigg.metabolite/')
@@ -85,6 +86,7 @@ CHEMBL_COMPOUND = CurieNamespace('CHEMBL_COMPOUND', 'http://identifiers.org/chem
 CHEMBL_MECHANISM = CurieNamespace('CHEMBL_MECHANISM', 'https://www.ebi.ac.uk/chembl/mechanism/inspect/')
 CHEMBL_TARGET = CurieNamespace('CHEMBL_TARGET', 'http://identifiers.org/chembl.target/')
 CHMO = CurieNamespace('CHMO', 'http://purl.obolibrary.org/obo/CHMO_')
+CHV = CurieNamespace('CHV', 'http://purl.bioontology.org/ontology/CHV/')
 CID = CurieNamespace('CID', 'http://pubchem.ncbi.nlm.nih.gov/compound/')
 CIO = CurieNamespace('CIO', 'http://purl.obolibrary.org/obo/CIO_')
 CL = CurieNamespace('CL', 'http://purl.obolibrary.org/obo/CL_')
@@ -134,6 +136,7 @@ FMA = CurieNamespace('FMA', 'http://purl.obolibrary.org/obo/FMA_')
 FOODON = CurieNamespace('FOODON', 'http://purl.obolibrary.org/obo/FOODON_')
 FYECO = CurieNamespace('FYECO', 'https://www.pombase.org/term/')
 FYPO = CurieNamespace('FYPO', 'http://purl.obolibrary.org/obo/FYPO_')
+GC = CurieNamespace('GC', 'https://bioregistry.io/ncbi.gc:')
 GENEPIO = CurieNamespace('GENEPIO', 'http://purl.obolibrary.org/obo/GENEPIO_')
 GENO = CurieNamespace('GENO', 'http://purl.obolibrary.org/obo/GENO_')
 GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
@@ -222,6 +225,7 @@ PANTHER_PATHWAY = CurieNamespace('PANTHER_PATHWAY', 'http://identifiers.org/pant
 PATO = CurieNamespace('PATO', 'http://purl.obolibrary.org/obo/PATO_')
 PCL = CurieNamespace('PCL', 'http://example.org/UNKNOWN/PCL/')
 PCO = CurieNamespace('PCO', 'http://purl.obolibrary.org/obo/PCO_')
+PDQ = CurieNamespace('PDQ', 'http://purl.bioontology.org/ontology/PDQ/')
 PECO = CurieNamespace('PECO', 'http://purl.obolibrary.org/obo/PECO_')
 PFAM = CurieNamespace('PFAM', 'http://identifiers.org/pfam/')
 PHARMGKB_DISEASE = CurieNamespace('PHARMGKB_DISEASE', 'https://www.pharmgkb.org/disease/')
@@ -240,6 +244,7 @@ PR = CurieNamespace('PR', 'http://purl.obolibrary.org/obo/PR_')
 PRINTS = CurieNamespace('PRINTS', 'http://identifiers.org/prints/')
 PRODOM = CurieNamespace('PRODOM', 'http://identifiers.org/prodom/')
 PROSITE = CurieNamespace('PROSITE', 'http://identifiers.org/prosite/')
+PSY = CurieNamespace('PSY', 'http://purl.bioontology.org/ontology/PSY/')
 PUBCHEM_COMPOUND = CurieNamespace('PUBCHEM_COMPOUND', 'http://identifiers.org/pubchem.compound/')
 PUBCHEM_SUBSTANCE = CurieNamespace('PUBCHEM_SUBSTANCE', 'http://identifiers.org/pubchem.substance/')
 PW = CurieNamespace('PW', 'http://purl.obolibrary.org/obo/PW_')
@@ -290,7 +295,7 @@ UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
 UO_PROPERTY = CurieNamespace('UO-PROPERTY', 'http://purl.obolibrary.org/obo/uo#')
 UPHENO = CurieNamespace('UPHENO', 'http://purl.obolibrary.org/obo/UPHENO_')
 UNIPROTKB = CurieNamespace('UniProtKB', 'http://purl.uniprot.org/uniprot/')
-VANDF = CurieNamespace('VANDF', 'https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/')
+VANDF = CurieNamespace('VANDF', 'http://purl.bioontology.org/ontology/VANDF/')
 VBO = CurieNamespace('VBO', 'http://example.org/UNKNOWN/VBO/')
 VMC = CurieNamespace('VMC', 'https://github.com/ga4gh/vr-spec/')
 WB = CurieNamespace('WB', 'http://identifiers.org/wb/')
@@ -467,6 +472,10 @@ class NamedThingId(EntityId):
 
 
 class AttributeId(NamedThingId):
+    pass
+
+
+class GeneticCodeId(AttributeId):
     pass
 
 
@@ -2171,6 +2180,36 @@ class Attribute(NamedThing):
 
 
 @dataclass(repr=False)
+class GeneticCode(Attribute):
+    """
+    A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["GeneticCode"]
+    class_class_curie: ClassVar[str] = "biolink:GeneticCode"
+    class_name: ClassVar[str] = "genetic code"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.GeneticCode
+
+    id: Union[str, GeneticCodeId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+    has_attribute_type: Union[str, OntologyClassId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, GeneticCodeId):
+            self.id = GeneticCodeId(self.id)
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
 class ChemicalRole(Attribute):
     """
     A role played by the molecular entity or part thereof within a chemical context.
@@ -3766,6 +3805,7 @@ class Study(Activity):
 
     id: Union[str, StudyId] = None
     category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+    abstract: Optional[str] = None
     has_study_results: Optional[Union[dict[Union[str, StudyResultId], Union[dict, StudyResult]], list[Union[dict, StudyResult]]]] = empty_dict()
     study_method_types: Optional[Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]]] = empty_list()
     study_method_description: Optional[Union[str, URIorCURIE]] = None
@@ -3779,6 +3819,9 @@ class Study(Activity):
             self.MissingRequiredField("id")
         if not isinstance(self.id, StudyId):
             self.id = StudyId(self.id)
+
+        if self.abstract is not None and not isinstance(self.abstract, str):
+            self.abstract = str(self.abstract)
 
         self._normalize_inlined_as_list(slot_name="has_study_results", slot_type=StudyResult, key_name="id", keyed=True)
 
@@ -17767,6 +17810,9 @@ slots.located_in = Slot(uri=BIOLINK.located_in, name="located in", curie=BIOLINK
 slots.location_of = Slot(uri=BIOLINK.location_of, name="location of", curie=BIOLINK.curie('location_of'),
                    model_uri=BIOLINK.location_of, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
+slots.has_genetic_code = Slot(uri=BIOLINK.has_genetic_code, name="has genetic code", curie=BIOLINK.curie('has_genetic_code'),
+                   model_uri=BIOLINK.has_genetic_code, domain=OrganismTaxon, range=Optional[Union[Union[str, GeneticCodeId], list[Union[str, GeneticCodeId]]]])
+
 slots.has_habitat = Slot(uri=BIOLINK.has_habitat, name="has habitat", curie=BIOLINK.curie('has_habitat'),
                    model_uri=BIOLINK.has_habitat, domain=OrganismTaxon, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
 
@@ -18385,6 +18431,9 @@ slots.study_method_types = Slot(uri=BIOLINK.study_method_types, name="study meth
 
 slots.study_method_description = Slot(uri=BIOLINK.study_method_description, name="study method description", curie=BIOLINK.curie('study_method_description'),
                    model_uri=BIOLINK.study_method_description, domain=NamedThing, range=Optional[Union[str, URIorCURIE]])
+
+slots.abstract = Slot(uri=BIOLINK.abstract, name="abstract", curie=BIOLINK.curie('abstract'),
+                   model_uri=BIOLINK.abstract, domain=NamedThing, range=Optional[str])
 
 slots.study_size = Slot(uri=BIOLINK.study_size, name="study size", curie=BIOLINK.curie('study_size'),
                    model_uri=BIOLINK.study_size, domain=NamedThing, range=Optional[int])
