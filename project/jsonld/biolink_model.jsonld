@@ -22,6 +22,10 @@
       "prefix_reference": "https://bioregistry.io/aspgd.locus:"
     },
     {
+      "prefix_prefix": "ATC",
+      "prefix_reference": "http://purl.bioontology.org/ontology/ATC/"
+    },
+    {
       "prefix_prefix": "biolink",
       "prefix_reference": "https://w3id.org/biolink/vocab/"
     },
@@ -48,6 +52,10 @@
     {
       "prefix_prefix": "CHEMBL.MECHANISM",
       "prefix_reference": "https://www.ebi.ac.uk/chembl/mechanism/inspect/"
+    },
+    {
+      "prefix_prefix": "CHV",
+      "prefix_reference": "http://purl.bioontology.org/ontology/CHV/"
     },
     {
       "prefix_prefix": "CID",
@@ -402,6 +410,10 @@
       "prefix_reference": "http://purl.org/pav/"
     },
     {
+      "prefix_prefix": "PDQ",
+      "prefix_reference": "http://purl.bioontology.org/ontology/PDQ/"
+    },
+    {
       "prefix_prefix": "PHARMGKB.DRUG",
       "prefix_reference": "https://www.pharmgkb.org/chemical/"
     },
@@ -432,6 +444,10 @@
     {
       "prefix_prefix": "prov",
       "prefix_reference": "http://www.w3.org/ns/prov#"
+    },
+    {
+      "prefix_prefix": "PSY",
+      "prefix_reference": "http://purl.bioontology.org/ontology/PSY/"
     },
     {
       "prefix_prefix": "qud",
@@ -523,7 +539,7 @@
     },
     {
       "prefix_prefix": "VANDF",
-      "prefix_reference": "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/"
+      "prefix_reference": "http://purl.bioontology.org/ontology/VANDF/"
     },
     {
       "prefix_prefix": "UO-PROPERTY",
@@ -7390,7 +7406,7 @@
         "http://purl.obolibrary.org/obo/GO_inverse_isa",
         "http://purl.bioontology.org/ontology/RXNORM/inverse_isa",
         "http://id.nlm.nih.gov/mesh/inverse_isa",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/inverse_isa"
+        "http://purl.bioontology.org/ontology/VANDF/inverse_isa"
       ],
       "narrow_mappings": [
         "http://purl.obolibrary.org/obo/NCIT_cdrh_parent_of",
@@ -7433,7 +7449,7 @@
         "http://purl.obolibrary.org/obo/GO_isa",
         "http://id.nlm.nih.gov/mesh/isa",
         "http://purl.bioontology.org/ontology/RXNORM/isa",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/isa"
+        "http://purl.bioontology.org/ontology/VANDF/isa"
       ],
       "close_mappings": [
         "http://loinc.org/rdf/class_of",
@@ -11765,7 +11781,7 @@
         "http://identifiers.org/umls/component_of",
         "http://identifiers.org/umls/has_owning_affiliate",
         "http://identifiers.org/umls/owning_subsection_of",
-        "https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/ingredient_of"
+        "http://purl.bioontology.org/ontology/VANDF/ingredient_of"
       ],
       "broad_mappings": [
         "http://purl.obolibrary.org/obo/RO_0001018",
@@ -48284,8 +48300,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "biolink_model.yaml",
-  "source_file_date": "2026-12-29T23:17:53",
-  "source_file_size": 552623,
+  "source_file_date": "2026-12-30T07:50:59",
+  "source_file_size": 552800,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/biolink_model.context.jsonld",
