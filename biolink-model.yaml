@@ -943,20 +943,26 @@ slots:
       a point in time
 
   creation date:
-    is_a: node property
     aliases: ['publication date', 'date started']
     range: date
     description: >-
-      date on which an entity was created. This can be applied to nodes or edges
+      Date on which the entity or association was created in its primary knowledge
+      source. This can be applied to nodes or edges. Aggregators should propagate this
+      value from the primary source rather than replacing it with the date of their
+      own ingest or load.
     exact_mappings:
       - dct:createdOn
       - WIKIDATA_PROPERTY:P577
 
   update date:
-    is_a: node property
     range: date
     description: >-
-      date on which an entity was updated. This can be applied to nodes or edges
+      Date on which the entity or association was most recently updated in its primary
+      knowledge source. This can be applied to nodes or edges. Aggregators should
+      propagate this value from the primary source rather than replacing it with the
+      date of their own ingest or load.
+    exact_mappings:
+      - dct:modified
 
    ## Statistics
 
@@ -7813,6 +7819,8 @@ classes:
       - description
       - has attribute
       - deprecated
+      - creation date
+      - update date
        # evidence code(s)?
 
   named thing:
@@ -8120,7 +8128,6 @@ classes:
       - license
       - rights
       - format
-      - creation date
     id_prefixes:
       - doi
     exact_mappings:
@@ -10751,7 +10758,6 @@ classes:
       - clinical trial tested intervention
       - clinical trial interventions
       - clinical trial conditions
-      - creation date
     id_prefixes:
       - CLINICALTRIALS
 
@@ -11152,7 +11158,6 @@ classes:
       - effect type
       - supporting text
       - has supporting studies
-      - update date
       - has confidence score
       - stringdb combined score
       - stringdb experimental score
