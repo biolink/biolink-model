@@ -1,7 +1,6 @@
 @prefix UMLSSG: <https://lhncbc.nlm.nih.gov/semanticnetwork/download/sg_archive/SemGroups-v04.txt> .
 @prefix gpi: <https://github.com/geneontology/go-annotation/blob/master/specs/gpad-gpi-2-0.md#> .
 @prefix gff3: <https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md#> .
-@prefix VANDF: <https://www.nlm.nih.gov/research/umls/sourcereleasedocs/current/VANDF/> .
 @prefix os: <https://github.com/cmungall/owlstar/blob/master/owlstar.ttl> .
 @prefix CPT: <https://www.ama-assn.org/practice-management/cpt/> .
 @prefix UBERGRAPH: <http://translator.renci.org/ubergraph-axioms.ofn#> .
@@ -10,6 +9,7 @@
 @prefix RXNORM: <http://purl.bioontology.org/ontology/RXNORM/> .
 @prefix HCPCS: <http://purl.bioontology.org/ontology/HCPCS/> .
 @prefix UBERON_CORE: <http://purl.obolibrary.org/obo/uberon/core#> .
+@prefix VANDF: <http://purl.bioontology.org/ontology/VANDF/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix NDDF: <http://purl.bioontology.org/ontology/NDDF/> .
 @prefix HANCESTRO: <http://purl.obolibrary.org/obo/HANCESTRO_> .
@@ -6459,7 +6459,7 @@ biolink:part_of a owl:DatatypeProperty ;
 	skos:definition "holds between parts and wholes (material entities or processes)" ;
 	skos:exactMatch RXNORM:constitutes , RXNORM:part_of , <http://purl.obolibrary.org/obo/BFO_0000050> , FMA:part_of , SEMMEDDB:PART_OF , WIKIDATA_PROPERTY:P361 ;
 	skos:inScheme biolink: ;
-	skos:narrowMatch <http://identifiers.org/drugbank/component_of> , <http://identifiers.org/meddra/member_of> , <http://identifiers.org/umls/component_of> , <http://identifiers.org/umls/has_owning_affiliate> , <http://identifiers.org/umls/owning_subsection_of> , LOINC:component_of , LOINC:has_supersystem , LOINC:member_of , LOINC:multipart_of , NDDF:ingredient_of , RXNORM:ingredient_of , RXNORM:ingredients_of , RXNORM:precise_ingredient_of , <http://purl.obolibrary.org/obo/BSPO_0001106> , <http://purl.obolibrary.org/obo/BSPO_0001108> , <http://purl.obolibrary.org/obo/BSPO_0001113> , <http://purl.obolibrary.org/obo/BSPO_0001115> , <http://purl.obolibrary.org/obo/CHEBI_is_substituent_group_from> , FMA:constitutional_part_of , FMA:member_of , FMA:regional_part_of , FMA:related_developmental_entity_of , <http://purl.obolibrary.org/obo/MONDO_part_of_progression_of_disease> , <http://purl.obolibrary.org/obo/NCIT_R27> , <http://purl.obolibrary.org/obo/NCIT_R82> , <http://purl.obolibrary.org/obo/NCIT_is_component_of_chemotherapy_regimen> , RO:0002007 , RO:0002350 , RO:0002376 , RO:0002380 , RO:0002571 , RO:0002572 , RO:0002576 , <http://purl.obolibrary.org/obo/SNOMED_active_ingredient_of> , <http://purl.obolibrary.org/obo/SNOMED_basis_of_strength_substance_of> , <http://purl.obolibrary.org/obo/SNOMED_component_of> , <http://purl.obolibrary.org/obo/SNOMED_direct_substance_of> , <http://purl.obolibrary.org/obo/SNOMED_during> , <http://purl.obolibrary.org/obo/SNOMED_focus_of> , <http://purl.obolibrary.org/obo/SNOMED_has_dependent> , <http://purl.obolibrary.org/obo/SNOMED_part_anatomy_structure_of> , <http://purl.obolibrary.org/obo/SNOMED_precise_active_ingredient_of> , <http://purl.obolibrary.org/obo/UBERON_subdivision_of> , UBERON_CORE:layer_part_of , UBERON_CORE:subdivision_of , UBERON_CORE:trunk_part_of , CPT:panel_element_of , CPT:panel_element_of_possibly_included , VANDF:ingredient_of .
+	skos:narrowMatch <http://identifiers.org/drugbank/component_of> , <http://identifiers.org/meddra/member_of> , <http://identifiers.org/umls/component_of> , <http://identifiers.org/umls/has_owning_affiliate> , <http://identifiers.org/umls/owning_subsection_of> , LOINC:component_of , LOINC:has_supersystem , LOINC:member_of , LOINC:multipart_of , NDDF:ingredient_of , RXNORM:ingredient_of , RXNORM:ingredients_of , RXNORM:precise_ingredient_of , VANDF:ingredient_of , <http://purl.obolibrary.org/obo/BSPO_0001106> , <http://purl.obolibrary.org/obo/BSPO_0001108> , <http://purl.obolibrary.org/obo/BSPO_0001113> , <http://purl.obolibrary.org/obo/BSPO_0001115> , <http://purl.obolibrary.org/obo/CHEBI_is_substituent_group_from> , FMA:constitutional_part_of , FMA:member_of , FMA:regional_part_of , FMA:related_developmental_entity_of , <http://purl.obolibrary.org/obo/MONDO_part_of_progression_of_disease> , <http://purl.obolibrary.org/obo/NCIT_R27> , <http://purl.obolibrary.org/obo/NCIT_R82> , <http://purl.obolibrary.org/obo/NCIT_is_component_of_chemotherapy_regimen> , RO:0002007 , RO:0002350 , RO:0002376 , RO:0002380 , RO:0002571 , RO:0002572 , RO:0002576 , <http://purl.obolibrary.org/obo/SNOMED_active_ingredient_of> , <http://purl.obolibrary.org/obo/SNOMED_basis_of_strength_substance_of> , <http://purl.obolibrary.org/obo/SNOMED_component_of> , <http://purl.obolibrary.org/obo/SNOMED_direct_substance_of> , <http://purl.obolibrary.org/obo/SNOMED_during> , <http://purl.obolibrary.org/obo/SNOMED_focus_of> , <http://purl.obolibrary.org/obo/SNOMED_has_dependent> , <http://purl.obolibrary.org/obo/SNOMED_part_anatomy_structure_of> , <http://purl.obolibrary.org/obo/SNOMED_precise_active_ingredient_of> , <http://purl.obolibrary.org/obo/UBERON_subdivision_of> , UBERON_CORE:layer_part_of , UBERON_CORE:subdivision_of , UBERON_CORE:trunk_part_of , CPT:panel_element_of , CPT:panel_element_of_possibly_included .
 biolink:part_qualifier a owl:DatatypeProperty ;
 	rdfs:label "part qualifier" ;
 	rdfs:subPropertyOf biolink:qualifier ;
@@ -7115,7 +7115,7 @@ biolink:subclass_of a owl:ObjectProperty ;
 	rdfs:subPropertyOf biolink:related_to_at_concept_level ;
 	skos:closeMatch LOINC:class_of , LOINC:has_class ;
 	skos:definition "holds between two classes where the domain class is a specialization of the range class" ;
-	skos:exactMatch MESH:isa , RXNORM:isa , <http://purl.obolibrary.org/obo/GO_isa> , rdfs:subClassOf , SEMMEDDB:ISA , CHEMBL.MECHANISM:subset_of , VANDF:isa , WIKIDATA_PROPERTY:P279 ;
+	skos:exactMatch MESH:isa , RXNORM:isa , VANDF:isa , <http://purl.obolibrary.org/obo/GO_isa> , rdfs:subClassOf , SEMMEDDB:ISA , CHEMBL.MECHANISM:subset_of , WIKIDATA_PROPERTY:P279 ;
 	skos:inScheme biolink: ;
 	skos:narrowMatch LOINC:has_archetype , LOINC:has_parent_group , LOINC:is_presence_guidance_for , NDDF:has_dose_form , RXNORM:has_dose_form , RXNORM:has_doseformgroup , <http://purl.obolibrary.org/obo/CHEBI_has_parent_hydride> , <http://purl.obolibrary.org/obo/NCIT_A11> , <http://purl.obolibrary.org/obo/NCIT_A14> , <http://purl.obolibrary.org/obo/NCIT_A16> , <http://purl.obolibrary.org/obo/NCIT_A3> , <http://purl.obolibrary.org/obo/NCIT_R36> , <http://purl.obolibrary.org/obo/NCIT_R42> , <http://purl.obolibrary.org/obo/NCIT_gene_product_has_chemical_classification> , <http://purl.obolibrary.org/obo/SNOMED_entire_anatomy_structure_of> , <http://purl.obolibrary.org/obo/SNOMED_has_dose_form> , rdfs:subPropertyOf ;
 	biolink:canonical_predicate true .
@@ -7263,7 +7263,7 @@ biolink:superclass_of a owl:ObjectProperty ;
 	rdfs:subPropertyOf biolink:related_to_at_concept_level ;
 	owl:inverseOf biolink:subclass_of ;
 	skos:definition "holds between two classes where the domain class is a super class of the range class" ;
-	skos:exactMatch MESH:inverse_isa , RXNORM:inverse_isa , <http://purl.obolibrary.org/obo/GO_inverse_isa> , CHEMBL.MECHANISM:superset_of , VANDF:inverse_isa , WIKIDATA:Q66088480 ;
+	skos:exactMatch MESH:inverse_isa , RXNORM:inverse_isa , VANDF:inverse_isa , <http://purl.obolibrary.org/obo/GO_inverse_isa> , CHEMBL.MECHANISM:superset_of , WIKIDATA:Q66088480 ;
 	skos:inScheme biolink: ;
 	skos:narrowMatch <http://identifiers.org/umls/RB> , <http://purl.obolibrary.org/obo/NCIT_cdrh_parent_of> , <http://purl.obolibrary.org/obo/NCIT_ctcae_5_parent_of> , <http://purl.obolibrary.org/obo/NCIT_subset_includes_concept> , <http://purl.obolibrary.org/obo/OMIM_has_manifestation> , <http://purl.obolibrary.org/obo/SNOMED_has_basic_dose_form> .
 biolink:support_graphs a owl:DatatypeProperty ;
