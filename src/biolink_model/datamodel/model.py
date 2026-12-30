@@ -136,6 +136,7 @@ FMA = CurieNamespace('FMA', 'http://purl.obolibrary.org/obo/FMA_')
 FOODON = CurieNamespace('FOODON', 'http://purl.obolibrary.org/obo/FOODON_')
 FYECO = CurieNamespace('FYECO', 'https://www.pombase.org/term/')
 FYPO = CurieNamespace('FYPO', 'http://purl.obolibrary.org/obo/FYPO_')
+GC = CurieNamespace('GC', 'https://bioregistry.io/ncbi.gc:')
 GENEPIO = CurieNamespace('GENEPIO', 'http://purl.obolibrary.org/obo/GENEPIO_')
 GENO = CurieNamespace('GENO', 'http://purl.obolibrary.org/obo/GENO_')
 GO = CurieNamespace('GO', 'http://purl.obolibrary.org/obo/GO_')
@@ -471,6 +472,10 @@ class NamedThingId(EntityId):
 
 
 class AttributeId(NamedThingId):
+    pass
+
+
+class GeneticCodeId(AttributeId):
     pass
 
 
@@ -2165,6 +2170,36 @@ class Attribute(NamedThing):
         if not isinstance(self.subsets, list):
             self.subsets = [self.subsets] if self.subsets is not None else []
         self.subsets = [v if isinstance(v, str) else str(v) for v in self.subsets]
+
+        super().__post_init__(**kwargs)
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, list):
+            self.category = [self.category] if self.category is not None else []
+        self.category = [v if isinstance(v, URIorCURIE) else URIorCURIE(v) for v in self.category]
+
+
+@dataclass(repr=False)
+class GeneticCode(Attribute):
+    """
+    A set of rules specifying how nucleotide codons are translated into amino acids or stop signals.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = BIOLINK["GeneticCode"]
+    class_class_curie: ClassVar[str] = "biolink:GeneticCode"
+    class_name: ClassVar[str] = "genetic code"
+    class_model_uri: ClassVar[URIRef] = BIOLINK.GeneticCode
+
+    id: Union[str, GeneticCodeId] = None
+    category: Union[Union[str, URIorCURIE], list[Union[str, URIorCURIE]]] = None
+    has_attribute_type: Union[str, OntologyClassId] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, GeneticCodeId):
+            self.id = GeneticCodeId(self.id)
 
         super().__post_init__(**kwargs)
         if self._is_empty(self.category):
@@ -17774,6 +17809,9 @@ slots.located_in = Slot(uri=BIOLINK.located_in, name="located in", curie=BIOLINK
 
 slots.location_of = Slot(uri=BIOLINK.location_of, name="location of", curie=BIOLINK.curie('location_of'),
                    model_uri=BIOLINK.location_of, domain=NamedThing, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])
+
+slots.has_genetic_code = Slot(uri=BIOLINK.has_genetic_code, name="has genetic code", curie=BIOLINK.curie('has_genetic_code'),
+                   model_uri=BIOLINK.has_genetic_code, domain=OrganismTaxon, range=Optional[Union[Union[str, GeneticCodeId], list[Union[str, GeneticCodeId]]]])
 
 slots.has_habitat = Slot(uri=BIOLINK.has_habitat, name="has habitat", curie=BIOLINK.curie('has_habitat'),
                    model_uri=BIOLINK.has_habitat, domain=OrganismTaxon, range=Optional[Union[Union[str, NamedThingId], list[Union[str, NamedThingId]]]])

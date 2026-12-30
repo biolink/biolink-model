@@ -171,6 +171,7 @@
          "@id": "http://purl.obolibrary.org/obo/FYPO_",
          "@prefix": true
       },
+      "GC": "https://bioregistry.io/ncbi.gc:",
       "GENEPIO": {
          "@id": "http://purl.obolibrary.org/obo/GENEPIO_",
          "@prefix": true
@@ -1532,6 +1533,10 @@
       "has_gene_product": {
          "@type": "@id",
          "@id": "has_gene_product"
+      },
+      "has_genetic_code": {
+         "@type": "@id",
+         "@id": "has_genetic_code"
       },
       "has_habitat": {
          "@type": "@id",
@@ -3493,6 +3498,9 @@
                "@id": "rdf:predicate"
             }
          }
+      },
+      "GeneticCode": {
+         "@id": "GeneticCode"
       },
       "GeneticInheritance": {
          "@id": "GeneticInheritance"
