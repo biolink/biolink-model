@@ -28,9 +28,9 @@ def test_ordo_prefix():
 def test_obo_prefix_mapping(prefix):
     expected = f"http://purl.obolibrary.org/obo/{prefix}_"
     schema = schema_dict()
-    with open("src/biolink_model/prefixmaps/biolink-model-prefix-map.json") as prefix_map_file:
+    with open("src/biolink_model/prefixmaps/biolink-model-prefix-map.json", encoding="utf-8") as prefix_map_file:
         prefix_map = json.load(prefix_map_file)
-    with open("project/jsonld/biolink_model.context.jsonld") as context_file:
+    with open("project/jsonld/biolink_model.context.jsonld", encoding="utf-8") as context_file:
         context = json.load(context_file)
 
     assert schema["prefixes"][prefix] == expected
@@ -80,7 +80,7 @@ def test_persistent_prefix_expansions():
         if path == "biolink-model.yaml":
             prefixes = schema_dict()["prefixes"]
         else:
-            with open(path) as schema_file:
+            with open(path, encoding="utf-8") as schema_file:
                 prefixes = yaml.safe_load(schema_file)["prefixes"]
         assert {prefix: prefixes[prefix] for prefix in expected} == expected
         for prefix, uri in prefixes.items():
